@@ -1,0 +1,33 @@
+{
+  "schemaVersion": 1,
+  "pages": {
+    "/openwiki/architecture/current-app.md": {
+      "pageVersion": "sha256:f61ccde975400ca5641f56b447f3a3dc5bcc71d5d3dbd82b994f0329e0683daf",
+      "completedBy": "openwiki/0.9.0",
+      "completedRunId": "d05c8ca3-1fc0-4c72-ae21-9a0bff21def1",
+      "gitHead": "03bc1c33cd686c3a5d285fc256dc4f85a58ab730",
+      "sourceFingerprint": "sha256:bec073c661382f308e9335ffd6fa060ef1e7b1b02b1f7fae648c70a2c12d5541"
+    },
+    "/openwiki/design/brand-and-design-system.md": {
+      "pageVersion": "sha256:66b9acd992ff40c844576877122e87fdbc10a37043e46fe8ee3167b2a2810eba",
+      "completedBy": "openwiki/0.9.0",
+      "completedRunId": "d05c8ca3-1fc0-4c72-ae21-9a0bff21def1",
+      "gitHead": "03bc1c33cd686c3a5d285fc256dc4f85a58ab730",
+      "sourceFingerprint": "sha256:bec073c661382f308e9335ffd6fa060ef1e7b1b02b1f7fae648c70a2c12d5541"
+    },
+    "/openwiki/domain/data-model.md": {
+      "pageVersion": "sha256:2a4f0e799598c73eae7ac1238d898fa4b0c91e4de8953e4b58c81cdd2ec4f682",
+      "completedBy": "openwiki/0.9.0",
+      "completedRunId": "d05c8ca3-1fc0-4c72-ae21-9a0bff21def1",
+      "gitHead": "03bc1c33cd686c3a5d285fc256dc4f85a58ab730",
+      "sourceFingerprint": "sha256:bec073c661382f308e9335ffd6fa060ef1e7b1b02b1f7fae648c70a2c12d5541"
+    },
+    "/openwiki/quickstart.md": {
+      "pageVersion": "sha256:570d6ade2e47cf5db06b1c5237e965fa88ccfd45dda4474649fa4e0dc8273864",
+      "completedBy": "openwiki/0.9.0",
+      "completedRunId": "d05c8ca3-1fc0-4c72-ae21-9a0bff21def1",
+      "gitHead": "03bc1c33cd686c3a5d285fc256dc4f85a58ab730",
+      "sourceFingerprint": "sha256:bec073c661382f308e9335ffd6fa060ef1e7b1b02b1f7fae648c70a2c12d5541"
+    }
+  }
+}

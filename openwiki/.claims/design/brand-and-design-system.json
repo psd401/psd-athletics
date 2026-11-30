@@ -1,0 +1,186 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:66b9acd992ff40c844576877122e87fdbc10a37043e46fe8ee3167b2a2810eba",
+  "claims": [
+    {
+      "id": "claim_c8f9c67ce15a4fcb9be0277b414e3327",
+      "statement": "Athletics Studio uses the Nexus design system from vendor/nexus/tokens.css with the Nexus theme by default and must work in all five Nexus themes, while public school sites use a separate athletics system with per-school theme tokens layered on Nexus rather than Nexus itself.",
+      "evidence": [
+        {
+          "resource": "repo://docs/BRAND.md#L1-L9",
+          "version": "repo-lines-v1:sha256:8d95921dac3e6776902908b1813d3b12bc0508872def59573c6194d044b1c807:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNmViNGE3ZGFmMjJkMzQyNzZlZmVlMjk2ZmVkOWQxODE2MDFlNzQwOGRiM2ZiMjJiOWU1NDBhM2JmOWFiNmRmZiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiM2FjZTJiNGRjMmM0NzQzNTgzNzRhZTBlZWQ3ZjQ0MDEzZWM4ZTFmNTU3Mzg5YTVlNjdkMzY1NmJlZmRkM2M5YyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNzk0ZjdmYmJhZmZjMDE5MTgxNmJhM2M2NDJkZTFlN2RiNGFkYjk2ODY2Yzg3MDNiNTMyOThhNDFlOGJkMjU3NCJ9"
+        },
+        {
+          "resource": "repo://docs/BRAND.md#L68-L71",
+          "version": "repo-lines-v1:sha256:effe37d88e1dc7884b828ecc839e70a73a2f6b049b1ecb959b9e92020b58e5ec:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZjZmMThhMjU5OTcxMjI0YWNhZjIyNjgyOTMxNzFmOTNkZjEyNmY2ODJmZWZkNjBiNTU4NTBjZjRiZTJjYTE3ZCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOGNhYmIxNTNhNDA1ZTE5M2M2NTI4ZmY0ZTg5NmQ2NzM2YzQwYTBhZjRmZGI1MGNkMDhkMTI3ODk4YmE3NzcyZCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMmRjNDk3ZGZjZjhiNDYzNWU5ODhhMjA5ZmZlNjQ2ZjhlNzc2Zjc3MjgxNjA3MjBkZjM2ZDk5MzRkNmZhOGU3NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjIsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNWRkNDAyNDIzZjBjZTg5NjE2NzllYWFhYmNhM2Q1NzhiZDdhODJjNjdkZjUyZjM1NzQyM2MzMTQ1ZGZmNTU0OSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_44459240049440d1be09762251675d7a",
+      "statement": "Public school themes are defined as theme tokens (CSS variables) layered on Nexus: Nexus supplies spacing, radii, motion, breakpoints and z-index, and each school's colours and athletics typefaces are defined once as theme tokens, never as raw values in components; this reading is pending Technology Services sign-off.",
+      "evidence": [
+        {
+          "resource": "repo://docs/BRAND.md#L9-L9",
+          "version": "repo-lines-v1:sha256:3ace2b4dc2c474358374ae0eed7f44013ec8e1f557389a5e67d3656befdd3c9c:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiM2FjZTJiNGRjMmM0NzQzNTgzNzRhZTBlZWQ3ZjQ0MDEzZWM4ZTFmNTU3Mzg5YTVlNjdkMzY1NmJlZmRkM2M5YyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiM2FjZTJiNGRjMmM0NzQzNTgzNzRhZTBlZWQ3ZjQ0MDEzZWM4ZTFmNTU3Mzg5YTVlNjdkMzY1NmJlZmRkM2M5YyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMzBlOWIwNjZkZDllMDJjOGU0Yzg0MDUyNjY5YTVhYzUxNDhhMzBmYjk3MjQzMmVhYTA1NzBiZWUwMmUyMWJlYyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNzk0ZjdmYmJhZmZjMDE5MTgxNmJhM2M2NDJkZTFlN2RiNGFkYjk2ODY2Yzg3MDNiNTMyOThhNDFlOGJkMjU3NCJ9"
+        },
+        {
+          "resource": "repo://docs/DECISIONS.md#L13-L13",
+          "version": "repo-lines-v1:sha256:df241cceedf7cf5fe1fc2b97d2eda92edf49548e13123005df9c876081969e5f:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZGYyNDFjY2VlZGY3Y2Y1ZmUxZmMyYjk3ZDJlZGE5MmVkZjQ5NTQ4ZTEzMTIzMDA1ZGY5Yzg3NjA4MTk2OWU1ZiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZGYyNDFjY2VlZGY3Y2Y1ZmUxZmMyYjk3ZDJlZGE5MmVkZjQ5NTQ4ZTEzMTIzMDA1ZGY5Yzg3NjA4MTk2OWU1ZiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZGMwOWQ0MzA1NWQ5YzNlN2YwYmU1YmIxMjQzYjdkYTZiYzhiMDVkZmI5N2U5Njc0ZTk3ZGJjN2M2N2MxNDBiMiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNjlkNjE0NDgzNTFkZmE4MzEwMDMyNGFmOGMwNjZjOWQ4MTBhNTJkNGNhOWQ1OTgwYWIxZjJkNjE0NjNhODU3OSJ9"
+        },
+        {
+          "resource": "repo://docs/QUESTIONS.md#L26-L26",
+          "version": "repo-lines-v1:sha256:9309534cb9813678f7705beaec1cf63c2b73aad619a395955a60848f1ea316d9:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOTMwOTUzNGNiOTgxMzY3OGY3NzA1YmVhZWMxY2Y2M2MyYjczYWFkNjE5YTM5NTk1NWE2MDg0OGYxZWEzMTZkOSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOTMwOTUzNGNiOTgxMzY3OGY3NzA1YmVhZWMxY2Y2M2MyYjczYWFkNjE5YTM5NTk1NWE2MDg0OGYxZWEzMTZkOSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZmY0ZWQ3YWIxNDU4ZDVlMjViN2U2YzFmNTY4MzU1YWFhNmY5NDAwOWY2ZjVhN2FkYjk2MGYyZTRlOGJlODA5OSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTMzMDY5MWJhM2Y1YjczNzE5OWViNjc4ODVkMDdlN2ZlMDU2Njk5YzU0NjQxYTA3M2UyMzkzMzc2NmNhNDM3YyJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_275769c573d24157a729d974f208829e",
+      "statement": "The no-raw-values rule is an explicit repository convention: components must not use hex colours, font families or px spacing where a token covers the value, and school themes are tokens too.",
+      "evidence": [
+        {
+          "resource": "repo://AGENTS.md#L57-L57",
+          "version": "repo-lines-v1:sha256:b24d2e0f200c9ae35d36af9ad3670a061f701e7ab35adcf83c681035fe67d20f:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYjI0ZDJlMGYyMDBjOWFlMzVkMzZhZjlhZDM2NzBhMDYxZjcwMWU3YWIzNWFkY2Y4M2M2ODEwMzVmZTY3ZDIwZiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYjI0ZDJlMGYyMDBjOWFlMzVkMzZhZjlhZDM2NzBhMDYxZjcwMWU3YWIzNWFkY2Y4M2M2ODEwMzVmZTY3ZDIwZiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMDdjMzk5MTJiNzJiOWY3N2M2NDRhYjU4NGQ5NDdiMDlhMTllNjQyYjJjNGE3OTE0ODljNTk4ZjI1OWYzNjEzYiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTMxNzVkNThiMzkxZWEwMmYzMGRmYTM3YzAwNjY3YjAwNjc0MGUzNzkyYjgzMTA5YjI3OGRkMjkyYzI0OGVmMiJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_5a4c1cf1ac9d4366b22f6cb7e5ccb9c8",
+      "statement": "vendor/nexus is a read-only vendored copy of Nexus that is never edited, is owned by CODEOWNERS, and is excluded from lint and from the wiki; before writing Studio UI, the Nexus README and index.d.ts must be read.",
+      "evidence": [
+        {
+          "resource": "repo://AGENTS.md#L28-L33",
+          "version": "repo-lines-v1:sha256:d1a849b6784900fa1d2345a6fc998e45aa3ece2ded6da663008e483df007cf6a:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNWRlMmY1MzI4ZWU2ZTgwNTBlOGFhZmQ4ZGM4NjlhMDY5Y2Q5NTg0ZWRhYWY1NGZlNTg5ZDczYzNiN2RjZDc5OSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMGIxMzU0YjlmNmM0MmMyYWE3NmUwNjhmODY0ZGUwZDM1OWJjOWQyYjFkNWUyYzdmZWY0YjJjMmYyNjY3ODBjMyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYzE4ODljMjIwODcwNmM3MGFkY2U4ZTBjOWRlNzM2Yzg5MDgxMGE0ODVjYWQ0NThmY2U0MDI3NmIwZWI4NDc0MSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNzcyNWMxYzYxOWRhNTFiY2Y0NDFiYzU4YTIzMzhlZWQ4NjY2ZDBiMjA5ZjI0MWQxZmNlZGFiY2VhYjU0NjJlYSJ9"
+        },
+        {
+          "resource": "repo://AGENTS.md#L53-L53",
+          "version": "repo-lines-v1:sha256:4a456291064cd742f2f713bf2fb057d43654a3e4533660b5e6fd7980fcea989f:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNGE0NTYyOTEwNjRjZDc0MmYyZjcxM2JmMmZiMDU3ZDQzNjU0YTNlNDUzMzY2MGI1ZTZmZDc5ODBmY2VhOTg5ZiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNGE0NTYyOTEwNjRjZDc0MmYyZjcxM2JmMmZiMDU3ZDQzNjU0YTNlNDUzMzY2MGI1ZTZmZDc5ODBmY2VhOTg5ZiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiODNmMTJiZWVhNjI0Mzg2YjZkMzcwNjFhOWFkNjU5YTM3ZmFjMGE3MWE4MmZlNWYwNmFiNmRiNGZmMzRjYzY1NiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMDdjMzk5MTJiNzJiOWY3N2M2NDRhYjU4NGQ5NDdiMDlhMTllNjQyYjJjNGE3OTE0ODljNTk4ZjI1OWYzNjEzYiJ9"
+        },
+        {
+          "resource": "repo://docs/DECISIONS.md#L12-L12",
+          "version": "repo-lines-v1:sha256:5934aca7ca7792a03724ea64cbe826d7e021c8468366b0154d019517f5ee1de7:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNTkzNGFjYTdjYTc3OTJhMDM3MjRlYTY0Y2JlODI2ZDdlMDIxYzg0NjgzNjZiMDE1NGQwMTk1MTdmNWVlMWRlNyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNTkzNGFjYTdjYTc3OTJhMDM3MjRlYTY0Y2JlODI2ZDdlMDIxYzg0NjgzNjZiMDE1NGQwMTk1MTdmNWVlMWRlNyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNjdiZjhkOTFhOGI0ZmQ2ODgwNTMzYWU3ZTVlNzJhNTMyYzhjNTA1YzQwMzJkZjU0YjI5NjgzZmYzMmNjMzVkYiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNTNjNGIzYWViYjM1MDI1N2NlOWEyNGM1MGU2MmZlYjkzMzNiMzY1OTBmYTNjMzAyNjJmOWQ1NzE3YTdkNzdhNSJ9"
+        },
+        {
+          "resource": "repo://eslint.config.mjs#L5-L5",
+          "version": "repo-lines-v1:sha256:01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZGE2MmM1NThiYTUzOTg0YTVlOGUxZGU3ZDEwOTE1ZDMyZWRjZWQyMTQ1N2FiNmRkODk3MzkzNzdiNTYyNWY2NyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMWRlOGY0YTE2MGU0YmY1NjJiMTA3MDgwMjc4NjQ4ZWVkNDUzMzZhMDI5ZjQ0YTRkNzA5YTdjYmEyYzAzZmM4NSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_ca5a6e0c31ef48ad84ca4e7ebd9365e7",
+      "statement": "The accessibility floor for every screen is WCAG 2.1 AA: text contrast of at least 4.5:1, touch targets of at least 44px, keyboard and screen reader support with real interactive elements, and reduced motion respected.",
+      "evidence": [
+        {
+          "resource": "repo://AGENTS.md#L45-L45",
+          "version": "repo-lines-v1:sha256:c08daeca12e231928111ae7fd8e3eed75a14746439fc7912d2d4dd046681b94e:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYzA4ZGFlY2ExMmUyMzE5MjgxMTFhZTdmZDhlM2VlZDc1YTE0NzQ2NDM5ZmM3OTEyZDJkNGRkMDQ2NjgxYjk0ZSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYzA4ZGFlY2ExMmUyMzE5MjgxMTFhZTdmZDhlM2VlZDc1YTE0NzQ2NDM5ZmM3OTEyZDJkNGRkMDQ2NjgxYjk0ZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZmU2NDA2YWI0YTM2MzdjY2ZmMzllMzQ0YTU0Y2NkNGUzOTFlZjA5NzA4MDQyYjM5ZDE4ZDljOThjZTBkZGRiZSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMTRmM2UzMjI1NjVmZTc2NDViOGNiNDg1NjJjNWEyMjhkMDIxZWQyMTdmNDZiOWQ0ZmQ3OGU2OTYxYzNjODA1NSJ9"
+        },
+        {
+          "resource": "repo://docs/SPEC.md#L192-L192",
+          "version": "repo-lines-v1:sha256:d3541c7140c1391701b88794f567c886370cab55b23a0cabc0c2ad2caf1a7b16:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZDM1NDFjNzE0MGMxMzkxNzAxYjg4Nzk0ZjU2N2M4ODYzNzBjYWI1NWIyM2EwY2FiYzBjMmFkMmNhZjFhN2IxNiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZDM1NDFjNzE0MGMxMzkxNzAxYjg4Nzk0ZjU2N2M4ODYzNzBjYWI1NWIyM2EwY2FiYzBjMmFkMmNhZjFhN2IxNiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiODI4N2UwNjAyNzMxNTAzMDAwZWUxYmI0ZjBhNWFlMDFjZjExZjU1ZWRhNjY5NjVkODUwY2IxZTdlNzBlMzMzMSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOWYzMDNjM2Q3NjdjODNiOTQ2NzdiNDUwYWZkMzBhMDBhNmQyODg3NDA3MzdmYjkwODNjNGFiMzc1MzlmOWEwNSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_23ca4bb5d73c40f6ba219706e26e587c",
+      "statement": "Motion that is decorative (score ticker, wave drift and pulses) must stop under prefers-reduced-motion, and the Nexus token set includes motion duration tokens and a 44px --touch-min token.",
+      "evidence": [
+        {
+          "resource": "repo://design/nexus-theme.css#L4-L4",
+          "version": "repo-lines-v1:sha256:8d1071f37c48a3ece3040a320fc59eb176a15dc385f4c5e05014fcd44f250e26:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOGQxMDcxZjM3YzQ4YTNlY2UzMDQwYTMyMGZjNTllYjE3NmExNWRjMzg1ZjRjNWUwNTAxNGZjZDQ0ZjI1MGUyNiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOGQxMDcxZjM3YzQ4YTNlY2UzMDQwYTMyMGZjNTllYjE3NmExNWRjMzg1ZjRjNWUwNTAxNGZjZDQ0ZjI1MGUyNiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOWExM2MxODA0ZTA5NzRmMmYwMjFkMWFkOWFhY2IxZmY4ZGViYzkwODc0ODMwZGFhN2M5YTBiODAzZGE5YmU5ZCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZWZjZjI4MWEzM2I4MDg2NjQ1ZWUyMGY1NDQzYjU1MmQ0N2VlZWZmODRjNWI2M2RkYTA0MmUzYzBiYzU4ZWZkYyJ9"
+        },
+        {
+          "resource": "repo://docs/SPEC.md#L78-L78",
+          "version": "repo-lines-v1:sha256:d06d52a810b28f9674b24fcb5381e319a6f8b95a0540b3eb15b5e3a34c5bacf3:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZDA2ZDUyYTgxMGIyOGY5Njc0YjI0ZmNiNTM4MWUzMTlhNmY4Yjk1YTA1NDBiM2ViMTViNWUzYTM0YzViYWNmMyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZDA2ZDUyYTgxMGIyOGY5Njc0YjI0ZmNiNTM4MWUzMTlhNmY4Yjk1YTA1NDBiM2ViMTViNWUzYTM0YzViYWNmMyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiODY3Zjk0MDAyODU4OGZiN2UxZjBhNDI1OTM3YzU5ZmI5MDM0MzZjYzVkMWJkOGM2YmE5NjBjMGJmZDAwZjcxZCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOTcwN2FmM2NjZjQ3NDZjMjE1NDI0ZWQwZTZkMGI0ZjhiMzRmNWIxYWY4ODE3YjNhNTRhMjdkNjRiYjMwZTU4ZSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_19301113f10e4b59842a8625919b4949",
+      "statement": "Each school palette is a fixed token set: Gig Harbor Tides uses navy and columbia blue with a wave-contour motif, Peninsula Seahawks uses green and silver with a chevron motif, and the District hub uses neutral night and paper tones with both palettes side by side.",
+      "evidence": [
+        {
+          "resource": "repo://docs/BRAND.md#L17-L58",
+          "version": "repo-lines-v1:sha256:b6377cb8fabd1d44be2232fd2a04f62f0dbdc484f495d20b4c3aea67f34bd49f:eyJzZWxlY3RlZExpbmVDb3VudCI6NDIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM0ZTM3Njg5MzQ3ZGRjMDQxNjdlMWQxY2RhNWUxZTA5NzE1YTFjNGZiYjVjNWY5NGM5ODI2ZDZiMDM1YTk2ODciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImM5Y2EzODQwMzVhMGU2ZWQ1NjFjNGFhNzViMmM0YzQxMWUxOGJmYjM5NmJlM2Y2MTU0ZjYzOGQ3Nzk5ZWJlMDkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjMyMmY0Y2ZmYzQ0MTM0MTdmMzg3YmE0OTk1NDhhMzdjYjQxZmJmNzZlY2FmYWFiZmRlZjMzNmE2NjFmZjBiNjkifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_9418e22d76ec49ed9d2b77f835861282",
+      "statement": "Peninsula's palette follows the official logo colours (green #194746 with silver), not the bright green used by MaxPreps, so theme tokens must not take the external colour.",
+      "evidence": [
+        {
+          "resource": "repo://docs/BRAND.md#L46-L48",
+          "version": "repo-lines-v1:sha256:9962683c7c2287aef3e07b05529287104105e39d584c2ef54a5396962f744b61:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNDFhNGExNTJjYmQ2OWI1YzMxYmRlODdkNjg2ODc2YmIzYTc5ZTgwMzM4MDhiM2YwMzRjZTg0NDdhYWRmZjQ4MiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMjdjZTI5NjM4NTQ1OWJkYjlkMDg3NWY4NTA3YzdlM2U3ZWU1ZjI5MmM5MmYzODNkODA4MTYzNjZhNzBkMDY3MCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYTFjYjI3NDJiNjg4NDJlYWZmNjYyMzc3OWI3MjJhYzBkNDM1ZTM3NjEzYzg4ZDlmMzdhN2U0MmFlZDUxMWVkNiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNTgwYTNjNmUzZTFlZGZhOTM1NWQzYWJkMzNjNTA5MjJmMDU4NTE4MTZlZjc3MGUyNzE1MmFkMDVjZDczOGEwOCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_a4543a7b6fab4fbca3f23bb43603be45",
+      "statement": "Logos come only from official files and are never redrawn, recoloured or AI-generated; the current GH and P logo files were cut from school sites and are pending replacement with official sources.",
+      "evidence": [
+        {
+          "resource": "repo://design/README.md#L1-L3",
+          "version": "repo-lines-v1:sha256:4e309f97326b443e92f3cf3ab5e68d3eb614719c4bbcbbdf49c43c11d7b853a9:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMzMyODY5MzAwNTIzNmZkNWY2ZDEyNGU5NTQ2OTIwNDI5ZDhlNGVlNTU5ZjM1ZjZlOWFjNTY5OTE5YjBlYThhMCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNTUxNWRiYzg2NTJjYWEyYjU5ZDg0YTkyOTRjNjA3ZTA4NmFhYjNiNGZiMTg4NGZlNjU3ZTE2NWRmOThjM2VlZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYzMzNjJiMGVhYzBkY2Y1MGIzOGJlMDJhZTc2OTM1ZTIyNTliZTY0MWI4NDAxNzI5YjBjM2MzMGI5MjE4ZDJlZSJ9"
+        },
+        {
+          "resource": "repo://docs/BRAND.md#L64-L64",
+          "version": "repo-lines-v1:sha256:59163839a7b2a8affc73c8d33195cb895db188542c891295ae4b385e5e2c8636:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNTkxNjM4MzlhN2IyYThhZmZjNzNjOGQzMzE5NWNiODk1ZGIxODg1NDJjODkxMjk1YWU0YjM4NWU1ZTJjODYzNiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNTkxNjM4MzlhN2IyYThhZmZjNzNjOGQzMzE5NWNiODk1ZGIxODg1NDJjODkxMjk1YWU0YjM4NWU1ZTJjODYzNiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTY2N2ZkZGUwOWMxZTY5MTMxYjQ5YzUzOGJmYjhjZDE3MGQ0ZDZhZDIyZGRkNDZiY2UxN2FmNmI1N2VlNzI0ZiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMmRjNDk3ZGZjZjhiNDYzNWU5ODhhMjA5ZmZlNjQ2ZjhlNzc2Zjc3MjgxNjA3MjBkZjM2ZDk5MzRkNmZhOGU3NSJ9"
+        },
+        {
+          "resource": "repo://docs/BRAND.md#L72-L72",
+          "version": "repo-lines-v1:sha256:d7e0835e01f05978142ff84873b978b5f86526d4d6de834cc464bfdf9c11d1fc:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZDdlMDgzNWUwMWYwNTk3ODE0MmZmODQ4NzNiOTc4YjVmODY1MjZkNGQ2ZGU4MzRjYzQ2NGJmZGY5YzExZDFmYyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZDdlMDgzNWUwMWYwNTk3ODE0MmZmODQ4NzNiOTc4YjVmODY1MjZkNGQ2ZGU4MzRjYzQ2NGJmZGY5YzExZDFmYyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMjBjNTZkY2IzMTkzYjgyMTFkNDNiN2NmYjk2Y2EzMzZhZmUwNjAzYjAyZjdjODNkYmQ4NjEwYTVhODdkNzAwNCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjEsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiY2Q0ZjZlZWRhYWUzZjEwOWYxMmIxM2FkNzIzOTU2ODY0MmY2MGJlYTgxNWRkZmRhNjM1NDA1ZTI5ZWUwNjBkOCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_13dce6cb80054778ae0abf80c0403806",
+      "statement": "Status is always shown as a word (Live, Tonight, Final, Updated, Home, Away) and never by colour alone, and photos never carry text directly unless they are tinted over the darkest school colour.",
+      "evidence": [
+        {
+          "resource": "repo://docs/BRAND.md#L62-L63",
+          "version": "repo-lines-v1:sha256:fb18ec8920700625300064631c96cc3aa20d6f5704955dab8fa542379e28b395:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYWQ2NjgzNThjMTBjMTQ0OWUyOTdlYmI0MmNmYWUyNjA0YjZkNmM3ZjA0YzhiMzA0ZTMwZTZlNzhhZDhhZTMyNiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZDcxY2YwYjAzZWI4MDZiZGRiNTAwNTUxYTM5ZmY2ZjZmOThhZWM5NTBiZDc5OWU1NzZhODkzYzhmNzQ0NDA1YyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMzIyZjRjZmZjNDQxMzQxN2YzODdiYTQ5OTU0OGEzN2NiNDFmYmY3NmVjYWZhYWJmZGVmMzM2YTY2MWZmMGI2OSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZDJmYTEwODQ5Yjk2ZjhhN2QxMjJiNzM4YjYwMmQyMWY2NGIzNzg5NzY0YTU2MTJlN2FkMmY3ZmY5YWNlYjAyMCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_9e0eba594d5f42c4947aa535937137ac",
+      "statement": "Design comps in design/*.dc.html are references rather than production code and the app does not import from design/; the comps' Nexus token copy in design/nexus-theme.css is for the comps only, and the app uses vendor/nexus/tokens.css.",
+      "evidence": [
+        {
+          "resource": "repo://AGENTS.md#L36-L36",
+          "version": "repo-lines-v1:sha256:01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZDkxYTZmMmI1OGEyMDQ1MzllYjVjN2FiMDA0OGMzYWIxMWJmMGUxMmZiZDAzZjY3MzU3MTk3ZjcxMzY0N2Y1YiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZDM5Y2NhNDVlZGI5NGUxYTVhZDJjOGJlZTZhZjQyMGRjM2MyODc1NjAwMTJkMjZjYmExODQ1ZTIwOTZhYjBhOCJ9"
+        },
+        {
+          "resource": "repo://design/README.md#L3-L5",
+          "version": "repo-lines-v1:sha256:147d53e1cba97d1aa160140edf9474d464e976245d4cee46e92e2214245323c4:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNTUxNWRiYzg2NTJjYWEyYjU5ZDg0YTkyOTRjNjA3ZTA4NmFhYjNiNGZiMTg4NGZlNjU3ZTE2NWRmOThjM2VlZSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjIsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMTk3NjY2MGRlOWM4OGJlZjNhOTZiNTVlYzNhODc4YTkzYjMwZmExOWMyNjI0ZDFjMmI0ZTc5OTlmMzU2MzA1YSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYTA5OTE1NWVkYzMwMDM5MjIwNzRkNzMwMGEzMmExNGVkYmE1MGUxOGY4MThhMTBmZWY5YjYxZjFjNzY2NmZjNCJ9"
+        },
+        {
+          "resource": "repo://design/nexus-theme.css#L1-L1",
+          "version": "repo-lines-v1:sha256:523b76667f0fb9c9824f3a0c86dbaf1aec6b59d2d2f5e384cf723edae6f37af8:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNTIzYjc2NjY3ZjBmYjljOTgyNGYzYTBjODZkYmFmMWFlYzZiNTlkMmQyZjVlMzg0Y2Y3MjNlZGFlNmYzN2FmOCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNTIzYjc2NjY3ZjBmYjljOTgyNGYzYTBjODZkYmFmMWFlYzZiNTlkMmQyZjVlMzg0Y2Y3MjNlZGFlNmYzN2FmOCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZDQ4YTEyZDE4OGMxZThmZGZjYzEyMjQ1YmYzMTc4Y2YyOTAzNWU2ZTgzM2ZlZmNlNzAwYzFiZTI2NzZmYzUxYyJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_638fb361373f48368e1e747dac1042bd",
+      "statement": "Lint does not yet enforce the token rule or any accessibility check: the ESLint config ignores design/ and vendor/ and only adds test-quality rules, and Playwright and axe are planned for Phase 1 rather than present in the package.",
+      "evidence": [
+        {
+          "resource": "repo://docs/KICKOFF.md#L14-L14",
+          "version": "repo-lines-v1:sha256:fd30903de08fac8672287595bbf681c3756ffb78d370b7572f968972a0c836a8:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZmQzMDkwM2RlMDhmYWM4NjcyMjg3NTk1YmJmNjgxYzM3NTZmZmI3OGQzNzBiNzU3MmY5Njg5NzJhMGM4MzZhOCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZmQzMDkwM2RlMDhmYWM4NjcyMjg3NTk1YmJmNjgxYzM3NTZmZmI3OGQzNzBiNzU3MmY5Njg5NzJhMGM4MzZhOCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNjYzNTNiNTUyMDAzY2Y2M2Q1ZDBjY2ZhYTllYThhOWEzNzliZDMyNGI4Nzc3NmU2MmE1OTYxYTcyMDY3YzU5MSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZjA0YTk2ZWMyZWZlYzBkNjY4ODkyODliMjk5MGM2NWJmMTRjY2VlMjMyYTMzZTg0ZTg3OWRmNzBhYzQ0ZTU3YyJ9"
+        },
+        {
+          "resource": "repo://eslint.config.mjs#L1-L21",
+          "version": "repo-lines-v1:sha256:3e8beb578124424f1bd7200d762c013466976d903c73b49c31555755f0179e70:eyJzZWxlY3RlZExpbmVDb3VudCI6MjEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijc1OWVmZTY5OGU1ZjUyYzQ5NjM5NTljZGVkYzM4MTg1ODBlMzJiNjk0ZDliYjAyYWI0ODM1NWY3N2VhMTU0NDYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU1ZTI2Y2Q5MjM2NmY2MGQ4ZWQ5MmQwMjM5ZjA3ZmVmNzRjYWMxNGFhNjlhZGRmOWMyY2MwZDExZWIwMGE0NjMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://package.json#L1-L33",
+          "version": "repo-lines-v1:sha256:12cbb51a4521e7e8c9aa2e00050ace987f4849098c2406c3a94047fc30316d59:eyJzZWxlY3RlZExpbmVDb3VudCI6MzMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE2ZmIwOGZkYTFhY2I5NTdiNjExNmJkMzc4MTFhMWZlNDFhMDE2MTFjMDYzMWVkYmY3ODZkNjg4OWEyN2E1NWMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.9.0",
+    "at": "2026-11-30T08:18:57.389Z"
+  }
+}
