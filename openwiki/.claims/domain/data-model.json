@@ -1,0 +1,238 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:2a4f0e799598c73eae7ac1238d898fa4b0c91e4de8953e4b58c81cdd2ec4f682",
+  "claims": [
+    {
+      "id": "claim_bad7fe2911ee42ffa73a194e9d843f81",
+      "statement": "The repository has no database layer yet: package.json lists no ORM or database dependency, there are no schema or migration files, and docs/PLAN.md does not exist, so the data model is planned rather than implemented.",
+      "evidence": [
+        {
+          "resource": "repo://docs/KICKOFF.md#L12-L12",
+          "version": "repo-lines-v1:sha256:fd2199ab80c6ac61040769843b2ce377040cd330d8543bbd215c34ed4e6e63fb:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZmQyMTk5YWI4MGM2YWM2MTA0MDc2OTg0M2IyY2UzNzcwNDBjZDMzMGQ4NTQzYmJkMjE1YzM0ZWQ0ZTZlNjNmYiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZmQyMTk5YWI4MGM2YWM2MTA0MDc2OTg0M2IyY2UzNzcwNDBjZDMzMGQ4NTQzYmJkMjE1YzM0ZWQ0ZTZlNjNmYiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNWFhMmQ0MzYwMjA1YjczNDg3ZDNjOTJkZTgzMTg5ZjJjZWQ4NTVmZjdkMTQwOWRhZDY5NmU4YzYyZTZmM2RiMCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiN2E1MzAzYWZiOTZjYjYyMDFjMWRlZWIwZDI1NmQ0MzE4ZDkxYjA3ODM4ZmJlN2NiMmI0M2I1YzZkYTJmZTZjYSJ9"
+        },
+        {
+          "resource": "repo://package.json",
+          "version": "repo-file-v1:sha256:12cbb51a4521e7e8c9aa2e00050ace987f4849098c2406c3a94047fc30316d59"
+        }
+      ]
+    },
+    {
+      "id": "claim_b902ddece1f24a7b93bb71c6ce1dbbc3",
+      "statement": "The database and typed-ORM choice (Postgres with committed migrations) is still pending and is to be recorded in docs/PLAN.md; migrations must be committed once the ORM is chosen.",
+      "evidence": [
+        {
+          "resource": "repo://AGENTS.md#L23-L23",
+          "version": "repo-lines-v1:sha256:5ba64d7a4f5384e6b067eba39564c59ee7ac4f15b82e4b59f4ad235314d42e86:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNWJhNjRkN2E0ZjUzODRlNmIwNjdlYmEzOTU2NGM1OWVlN2FjNGYxNWI4MmU0YjU5ZjRhZDIzNTMxNGQ0MmU4NiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNWJhNjRkN2E0ZjUzODRlNmIwNjdlYmEzOTU2NGM1OWVlN2FjNGYxNWI4MmU0YjU5ZjRhZDIzNTMxNGQ0MmU4NiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOTQ1OWNhYzA2OWYzMzdkZWMxMmE1ZmFmZWU0ZTlkNGE0ZjM3MTVmOTA0ZTQ3NTkxYzFjMGM4YTZlYjM4MjgxYiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOWE2ZTg4Yzg4MTQ2Mjk1NzIxNDhmY2U5NTQ4OTU1OGYwZDY5M2I5YzFlNTlhZjYwZTczNTFhYzAxN2JjZDg3MiJ9"
+        },
+        {
+          "resource": "repo://docs/KICKOFF.md#L12-L12",
+          "version": "repo-lines-v1:sha256:fd2199ab80c6ac61040769843b2ce377040cd330d8543bbd215c34ed4e6e63fb:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZmQyMTk5YWI4MGM2YWM2MTA0MDc2OTg0M2IyY2UzNzcwNDBjZDMzMGQ4NTQzYmJkMjE1YzM0ZWQ0ZTZlNjNmYiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZmQyMTk5YWI4MGM2YWM2MTA0MDc2OTg0M2IyY2UzNzcwNDBjZDMzMGQ4NTQzYmJkMjE1YzM0ZWQ0ZTZlNjNmYiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNWFhMmQ0MzYwMjA1YjczNDg3ZDNjOTJkZTgzMTg5ZjJjZWQ4NTVmZjdkMTQwOWRhZDY5NmU4YzYyZTZmM2RiMCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiN2E1MzAzYWZiOTZjYjYyMDFjMWRlZWIwZDI1NmQ0MzE4ZDkxYjA3ODM4ZmJlN2NiMmI0M2I1YzZkYTJmZTZjYSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_e574b9000f774feaab1b3a34ef968462",
+      "statement": "Phase 1 delivers a typed-ORM schema with committed migrations and a seed script that loads fixtures/fall-2026-snapshot.json.",
+      "evidence": [
+        {
+          "resource": "repo://docs/KICKOFF.md#L14-L14",
+          "version": "repo-lines-v1:sha256:fd30903de08fac8672287595bbf681c3756ffb78d370b7572f968972a0c836a8:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZmQzMDkwM2RlMDhmYWM4NjcyMjg3NTk1YmJmNjgxYzM3NTZmZmI3OGQzNzBiNzU3MmY5Njg5NzJhMGM4MzZhOCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZmQzMDkwM2RlMDhmYWM4NjcyMjg3NTk1YmJmNjgxYzM3NTZmZmI3OGQzNzBiNzU3MmY5Njg5NzJhMGM4MzZhOCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNjYzNTNiNTUyMDAzY2Y2M2Q1ZDBjY2ZhYTllYThhOWEzNzliZDMyNGI4Nzc3NmU2MmE1OTYxYTcyMDY3YzU5MSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZjA0YTk2ZWMyZWZlYzBkNjY4ODkyODliMjk5MGM2NWJmMTRjY2VlMjMyYTMzZTg0ZTg3OWRmNzBhYzQ0ZTU3YyJ9"
+        },
+        {
+          "resource": "repo://docs/SPEC.md#L199-L202",
+          "version": "repo-lines-v1:sha256:38ca00f63da053bd2c0df96119c4b51e13f14378b798b106555ff87b6174b090:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNTUwODA3YzczYTVlMzY4ZmI0YWU4YWVmYWRiODZkOTBhMjI2NjYxYzRjMWE2ODQ4Yzg0M2QzZDBhYWQxMDNhZSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMTdjM2RjZWRlZjkwMjU2ZmVhYTg4N2U4YjY5NDQyYjQ3OGY2MzRlYTE2Yzk2Y2I2Njg4YmJjZjI0ZTBlNDdhYyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNmUzZTc0Y2YyZGZjNTlkNmU0NWVlMDUxYTk2NmYxZDg1NGY0ZGNmNGJhOTVhZmNkN2Y5NGI3NmMwODI4OGVkNSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOWVmMmJjOWFiYWQ2ZTY5N2U0MWU3N2FjOWNmZjg1N2I3ZDg0MDkyNDE0N2VhMmFkNzljOTk1MzlhYjNkYWQ1NSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_2e6e105041c442d4833ae9668df0f0b6",
+      "statement": "The entity list is the starting point in SPEC section 5; the ER relationships are inferred from its field references, and Follower.teams[] and FeedPost.photos[] are array fields rather than join tables.",
+      "evidence": [
+        {
+          "resource": "repo://docs/SPEC.md#L92-L111",
+          "version": "repo-lines-v1:sha256:91b4cfe59571295f2fa4b47b582406f8e41ef4147458279ec5d4dc6259695995:eyJzZWxlY3RlZExpbmVDb3VudCI6MjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE0ZTUwM2U4ODc5MDU5ZWU1NWJlOGQ5YjY4NjkzMTA1ZmFkNDAzNTk1OTg5NDlhMWU2ZTVkNmVhMzViMDcyMjciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFiNDQ3Y2FkZjJhZTlmMjhlZThiYzc4YTk3MTI4ZDQyYWU0YTdjZDRmZjAwYmExNWM4ZTQ5NjZhOTA2ZjkyY2IiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjNlNTQyMjgyNzdiN2EzMjA5OWM0ZjMwZTE0YjE1OThmNGM0YTRlNmZlOGY1MDhlM2EzMjE4ODkwNDhjMmMxNGEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjE3NjhlYWU3NmU0NjBmZWM5YWE3OTg1NDM5ZjI5MjgzZjNhNjY3YjEyYWEzY2UwNzUyODZkNzRmY2U1ZmVhZjMifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_715a996f1a93428b8ad954e019a1232f",
+      "statement": "fixtures/ is excluded from the generated wiki by .openwikiignore, so the data model page does not describe the seed snapshot's contents.",
+      "evidence": [
+        {
+          "resource": "repo://.openwikiignore#L1-L5",
+          "version": "repo-lines-v1:sha256:ef144209084582e8f0f726aa3c01af8225c169e2a5e1cf74c9a39378a7d43a16:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDEwYWQxOWQ2NTY0NjllZTFhNmYyNTUyNmZjYTlkZjg1Nzk1MWFjMTFkZTYwOTE3NWE1YjdjMGUyZWRmNjEwNCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMTg5MzI2YTA1NjUzMmU5OGFhYjU5NDZmN2M5ZjBiOWY0YWYxMDVkMjk2YzlkYjNmYTRmNjFlMjUyZmRiYjI2ZCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMmZiOWZhYjIyNDJiOGYxNjUwN2Q3OWYyMzgyOWU4YWRmOTNhMzBhNDA0ZGU3MThiODk4Y2U0YWFhMWU0OTlkOCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_ab80497d54714eb1afcb53e214b8af45",
+      "statement": "Game rows carry an arbiter_id; Arbiter is the source of truth and the platform never writes to it, while Phases 1-2 run on seed fixtures instead of Arbiter data.",
+      "evidence": [
+        {
+          "resource": "repo://AGENTS.md#L54-L54",
+          "version": "repo-lines-v1:sha256:e6e653b40e7626aac97554f53430b72d0433d4b3ed0c2104aa12d201cfcb1e7c:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZTZlNjUzYjQwZTc2MjZhYWM5NzU1NGY1MzQzMGI3MmQwNDMzZDRiM2VkMGMyMTA0YWExMmQyMDFjZmNiMWU3YyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZTZlNjUzYjQwZTc2MjZhYWM5NzU1NGY1MzQzMGI3MmQwNDMzZDRiM2VkMGMyMTA0YWExMmQyMDFjZmNiMWU3YyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMzBjNDIzMmJjMWY2ZTc0YzRkNTgxZjk2YTU0YjdmYTA2ZDc5YTQ2N2I3YzAwNDczYTIxNzJhOTAxNjMzMDljMyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYzY0ZDZkYWRiNTM2YjQyYzMzYWFjYzFkMmVlMTE3ZDg0NzIyYTIwOWEwNDk3MmYwNTI2YmEyODllOGFmZTY0ZCJ9"
+        },
+        {
+          "resource": "repo://AGENTS.md#L74-L74",
+          "version": "repo-lines-v1:sha256:922a2f3eb3f4dea79c7b8853b5a99f5cb64c1d5dd653a543b2e5a983cb52fd85:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOTIyYTJmM2ViM2Y0ZGVhNzljN2I4ODUzYjVhOTlmNWNiNjRjMWQ1ZGQ2NTNhNTQzYjJlNWE5ODNjYjUyZmQ4NSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOTIyYTJmM2ViM2Y0ZGVhNzljN2I4ODUzYjVhOTlmNWNiNjRjMWQ1ZGQ2NTNhNTQzYjJlNWE5ODNjYjUyZmQ4NSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNDI5YmM4ZGQzNGRjYzJlMDc4Y2Y2OGZiNmMxODFiOTk1ZmY4ZDQ5ZGY1YTFmNjVlODEwN2MyZGZlYTAxMDMzNiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZWZmN2FjNGFlNzQyNWI2MzNiZjA1ZGVjNTRlZTU3ZDY3MmZmMjIyMmUyYWFkNGRmZDRmN2NkNzM4OWE5MWJiNCJ9"
+        },
+        {
+          "resource": "repo://docs/SPEC.md#L92-L111",
+          "version": "repo-lines-v1:sha256:91b4cfe59571295f2fa4b47b582406f8e41ef4147458279ec5d4dc6259695995:eyJzZWxlY3RlZExpbmVDb3VudCI6MjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE0ZTUwM2U4ODc5MDU5ZWU1NWJlOGQ5YjY4NjkzMTA1ZmFkNDAzNTk1OTg5NDlhMWU2ZTVkNmVhMzViMDcyMjciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFiNDQ3Y2FkZjJhZTlmMjhlZThiYzc4YTk3MTI4ZDQyYWU0YTdjZDRmZjAwYmExNWM4ZTQ5NjZhOTA2ZjkyY2IiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjNlNTQyMjgyNzdiN2EzMjA5OWM0ZjMwZTE0YjE1OThmNGM0YTRlNmZlOGY1MDhlM2EzMjE4ODkwNDhjMmMxNGEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjE3NjhlYWU3NmU0NjBmZWM5YWE3OTg1NDM5ZjI5MjgzZjNhNjY3YjEyYWEzY2UwNzUyODZkNzRmY2U1ZmVhZjMifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_9db03b0b35c54db8b07b09d849b6dc52",
+      "statement": "ScheduleChange tracks pending, applied and held statuses and a rule; under SPEC section 6 sync rules, any change within 2 hours of game time is held for a person, JV and C-team changes can publish automatically, and changes not confirmed by the league site are held.",
+      "evidence": [
+        {
+          "resource": "repo://docs/SPEC.md#L128-L128",
+          "version": "repo-lines-v1:sha256:b20644c85eee39b9e8d7150fe0886594b1ff2c3aa723ece698358a4c09eb3e6f:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYjIwNjQ0Yzg1ZWVlMzliOWU4ZDcxNTBmZTA4ODY1OTRiMWZmMmMzYWE3MjNlY2U2OTgzNThhNGMwOWViM2U2ZiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYjIwNjQ0Yzg1ZWVlMzliOWU4ZDcxNTBmZTA4ODY1OTRiMWZmMmMzYWE3MjNlY2U2OTgzNThhNGMwOWViM2U2ZiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMWZmMzEwMTJjYzdkMTM5MGJmZDljMTVmZThmMGM4YWI2ZmU5YzZiMzVhMjg0ZGNlNGQ1ZDA5MDNjY2FiMmQwMCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMjliYmVlNDQzYmNkMmQ5NDFhMTNlYmQzMDRkZTAyZWVkM2Q2NzUzY2NkYmMzNzhkNWJkZTg0Y2UwMjRiMTBiZCJ9"
+        },
+        {
+          "resource": "repo://docs/SPEC.md#L92-L111",
+          "version": "repo-lines-v1:sha256:91b4cfe59571295f2fa4b47b582406f8e41ef4147458279ec5d4dc6259695995:eyJzZWxlY3RlZExpbmVDb3VudCI6MjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE0ZTUwM2U4ODc5MDU5ZWU1NWJlOGQ5YjY4NjkzMTA1ZmFkNDAzNTk1OTg5NDlhMWU2ZTVkNmVhMzViMDcyMjciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFiNDQ3Y2FkZjJhZTlmMjhlZThiYzc4YTk3MTI4ZDQyYWU0YTdjZDRmZjAwYmExNWM4ZTQ5NjZhOTA2ZjkyY2IiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjNlNTQyMjgyNzdiN2EzMjA5OWM0ZjMwZTE0YjE1OThmNGM0YTRlNmZlOGY1MDhlM2EzMjE4ODkwNDhjMmMxNGEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjE3NjhlYWU3NmU0NjBmZWM5YWE3OTg1NDM5ZjI5MjgzZjNhNjY3YjEyYWEzY2UwNzUyODZkNzRmY2U1ZmVhZjMifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_cc1c918381964e2ba1ae8d3588446c74",
+      "statement": "Game stores last_synced_at and updated_fields[], which drive the Updated tag on schedule pages.",
+      "evidence": [
+        {
+          "resource": "repo://docs/SPEC.md#L56-L56",
+          "version": "repo-lines-v1:sha256:4330f9b0b925c9c3607dc2df9c828e254572ced04e2fe7814785f035b24bc09a:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNDMzMGY5YjBiOTI1YzljMzYwN2RjMmRmOWM4MjhlMjU0NTcyY2VkMDRlMmZlNzgxNDc4NWYwMzViMjRiYzA5YSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDMzMGY5YjBiOTI1YzljMzYwN2RjMmRmOWM4MjhlMjU0NTcyY2VkMDRlMmZlNzgxNDc4NWYwMzViMjRiYzA5YSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNzNhNzY1NWQwNjZiNGYyYWNmZTY2OWM5ZjFhM2FhMjBjZWU2M2NjYTYzYTIzZjU2OGNkYzY5ODNjMTI1YTk5NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiODdhODA0MThhMmMwNmQ5YTAzMWNiMzMwNzI1MmExNTNlNjM3YWViOWY1YjBkY2NhMTAxOWY1OTI5M2VjOGNhZCJ9"
+        },
+        {
+          "resource": "repo://docs/SPEC.md#L92-L111",
+          "version": "repo-lines-v1:sha256:91b4cfe59571295f2fa4b47b582406f8e41ef4147458279ec5d4dc6259695995:eyJzZWxlY3RlZExpbmVDb3VudCI6MjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE0ZTUwM2U4ODc5MDU5ZWU1NWJlOGQ5YjY4NjkzMTA1ZmFkNDAzNTk1OTg5NDlhMWU2ZTVkNmVhMzViMDcyMjciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFiNDQ3Y2FkZjJhZTlmMjhlZThiYzc4YTk3MTI4ZDQyYWU0YTdjZDRmZjAwYmExNWM4ZTQ5NjZhOTA2ZjkyY2IiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjNlNTQyMjgyNzdiN2EzMjA5OWM0ZjMwZTE0YjE1OThmNGM0YTRlNmZlOGY1MDhlM2EzMjE4ODkwNDhjMmMxNGEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjE3NjhlYWU3NmU0NjBmZWM5YWE3OTg1NDM5ZjI5MjgzZjNhNjY3YjEyYWEzY2UwNzUyODZkNzRmY2U1ZmVhZjMifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_1ceb1204d8f7441089f5560d78305381",
+      "statement": "A Photo must have alt_text before it can be published; EXIF and location data are stripped before anything is stored publicly, and original files stay private.",
+      "evidence": [
+        {
+          "resource": "repo://AGENTS.md#L55-L55",
+          "version": "repo-lines-v1:sha256:7c98f507dc51dcdd294d5f0bd89b4c418997d54649a0e0a7e0e30a7ea1657d60:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiN2M5OGY1MDdkYzUxZGNkZDI5NGQ1ZjBiZDg5YjRjNDE4OTk3ZDU0NjQ5YTBlMGE3ZTBlMzBhN2VhMTY1N2Q2MCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiN2M5OGY1MDdkYzUxZGNkZDI5NGQ1ZjBiZDg5YjRjNDE4OTk3ZDU0NjQ5YTBlMGE3ZTBlMzBhN2VhMTY1N2Q2MCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiODIzMzgwMzBlMDM1NTQwNWJmZGVmNjU1NmE2Yjc3YTU2NjViNjgxZDg4OTJkZThhNDdiNTczZDY0M2Y4ZTYwZCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMDA0NTM2YjgxYjYyNGI0MmVkZDExNmJkZDliZDBlMGQ2MzcwMTVjOGNlMzk3MjBjYTJlN2UyNDg5MGJkMDg4OSJ9"
+        },
+        {
+          "resource": "repo://docs/SPEC.md#L136-L136",
+          "version": "repo-lines-v1:sha256:6f1ffa851ce3da38fd361e06262c9867cbd932e7eeb3d1b52f3219cafffeae3b:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNmYxZmZhODUxY2UzZGEzOGZkMzYxZTA2MjYyYzk4NjdjYmQ5MzJlN2VlYjNkMWI1MmYzMjE5Y2FmZmZlYWUzYiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNmYxZmZhODUxY2UzZGEzOGZkMzYxZTA2MjYyYzk4NjdjYmQ5MzJlN2VlYjNkMWI1MmYzMjE5Y2FmZmZlYWUzYiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNWU5NTYwNzU4YTRiMzUyN2I4NjkzNzg2NDNjYjA1OTMyMTQ3ZTFhYzI2NjllYjk4OWVmZWI3YzczMjViNjEwZSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOTAwMWYxYTRlZjdjYjEyYWI5MmUwOTNiMjEyNGFjNGI2Y2I0NDkxNTJiMjI4YzU2ODg1NTE1ZjY2MTgzZjU3MiJ9"
+        },
+        {
+          "resource": "repo://docs/SPEC.md#L142-L142",
+          "version": "repo-lines-v1:sha256:dbeb8af1ecb50243bf642931d8144794171d8ed6c1231d386a25ccb211b85d2e:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZGJlYjhhZjFlY2I1MDI0M2JmNjQyOTMxZDgxNDQ3OTQxNzFkOGVkNmMxMjMxZDM4NmEyNWNjYjIxMWI4NWQyZSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZGJlYjhhZjFlY2I1MDI0M2JmNjQyOTMxZDgxNDQ3OTQxNzFkOGVkNmMxMjMxZDM4NmEyNWNjYjIxMWI4NWQyZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNjQ5MjA1ODcyNzI2OGJlNjFjMDYzMjIzOGFjZWM1MDM5N2E1ZGVjY2EyNDY2OTI3OTQ4MWYyZDg5ODQwMWU1MCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOTQ4ZDkxNWQ5N2U5YTE0NTBjODQxM2Y4ZjM0MjkyNjhiNzgwOWZjZDBiMjg2MjQ2YTViOGQyYWFlNmI0MmQyMSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_2eaa2fbf7901421baba3e57417494200",
+      "statement": "Photos whose visible jersey numbers match a RosterEntry with photo_release_opt_out are held (Photo.held_reason), and face recognition is never used.",
+      "evidence": [
+        {
+          "resource": "repo://docs/SPEC.md#L143-L143",
+          "version": "repo-lines-v1:sha256:346badebc8be5051d0e7a888406a065d8ec659dcf389991474fd06eda3f2f7f5:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMzQ2YmFkZWJjOGJlNTA1MWQwZTdhODg4NDA2YTA2NWQ4ZWM2NTlkY2YzODk5OTE0NzRmZDA2ZWRhM2YyZjdmNSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMzQ2YmFkZWJjOGJlNTA1MWQwZTdhODg4NDA2YTA2NWQ4ZWM2NTlkY2YzODk5OTE0NzRmZDA2ZWRhM2YyZjdmNSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiN2M5OGQ3OTZmZDQyNGM4Yzk5YTA2OTI2M2ExMzEzNjFjMTc0OWQwZTc2NmNkYzQ0MjA0MjBiNzhiODc3MGRhOCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZjQ3ZTJiNzRkYjRjZWEyNGVjOTRhZDk4MGE0MjQ0NzFkMDMzOThkYmFkM2RlMzJiNzdkYjgzNjFiOWM5ZThkNCJ9"
+        },
+        {
+          "resource": "repo://docs/SPEC.md#L92-L111",
+          "version": "repo-lines-v1:sha256:91b4cfe59571295f2fa4b47b582406f8e41ef4147458279ec5d4dc6259695995:eyJzZWxlY3RlZExpbmVDb3VudCI6MjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE0ZTUwM2U4ODc5MDU5ZWU1NWJlOGQ5YjY4NjkzMTA1ZmFkNDAzNTk1OTg5NDlhMWU2ZTVkNmVhMzViMDcyMjciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFiNDQ3Y2FkZjJhZTlmMjhlZThiYzc4YTk3MTI4ZDQyYWU0YTdjZDRmZjAwYmExNWM4ZTQ5NjZhOTA2ZjkyY2IiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjNlNTQyMjgyNzdiN2EzMjA5OWM0ZjMwZTE0YjE1OThmNGM0YTRlNmZlOGY1MDhlM2EzMjE4ODkwNDhjMmMxNGEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjE3NjhlYWU3NmU0NjBmZWM5YWE3OTg1NDM5ZjI5MjgzZjNhNjY3YjEyYWEzY2UwNzUyODZkNzRmY2U1ZmVhZjMifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_e74eebad55cd43979e54904592750223",
+      "statement": "RosterEntry stores only directory-information name fields and photo_release_opt_out; the schema must not store student contact, medical or eligibility data, and no student records belong in migrations, seeds, tests or logs.",
+      "evidence": [
+        {
+          "resource": "repo://AGENTS.md#L55-L55",
+          "version": "repo-lines-v1:sha256:7c98f507dc51dcdd294d5f0bd89b4c418997d54649a0e0a7e0e30a7ea1657d60:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiN2M5OGY1MDdkYzUxZGNkZDI5NGQ1ZjBiZDg5YjRjNDE4OTk3ZDU0NjQ5YTBlMGE3ZTBlMzBhN2VhMTY1N2Q2MCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiN2M5OGY1MDdkYzUxZGNkZDI5NGQ1ZjBiZDg5YjRjNDE4OTk3ZDU0NjQ5YTBlMGE3ZTBlMzBhN2VhMTY1N2Q2MCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiODIzMzgwMzBlMDM1NTQwNWJmZGVmNjU1NmE2Yjc3YTU2NjViNjgxZDg4OTJkZThhNDdiNTczZDY0M2Y4ZTYwZCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMDA0NTM2YjgxYjYyNGI0MmVkZDExNmJkZDliZDBlMGQ2MzcwMTVjOGNlMzk3MjBjYTJlN2UyNDg5MGJkMDg4OSJ9"
+        },
+        {
+          "resource": "repo://docs/SPEC.md#L92-L111",
+          "version": "repo-lines-v1:sha256:91b4cfe59571295f2fa4b47b582406f8e41ef4147458279ec5d4dc6259695995:eyJzZWxlY3RlZExpbmVDb3VudCI6MjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE0ZTUwM2U4ODc5MDU5ZWU1NWJlOGQ5YjY4NjkzMTA1ZmFkNDAzNTk1OTg5NDlhMWU2ZTVkNmVhMzViMDcyMjciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFiNDQ3Y2FkZjJhZTlmMjhlZThiYzc4YTk3MTI4ZDQyYWU0YTdjZDRmZjAwYmExNWM4ZTQ5NjZhOTA2ZjkyY2IiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjNlNTQyMjgyNzdiN2EzMjA5OWM0ZjMwZTE0YjE1OThmNGM0YTRlNmZlOGY1MDhlM2EzMjE4ODkwNDhjMmMxNGEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjE3NjhlYWU3NmU0NjBmZWM5YWE3OTg1NDM5ZjI5MjgzZjNhNjY3YjEyYWEzY2UwNzUyODZkNzRmY2U1ZmVhZjMifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_6196b1c3b8e64e979a03f68e703a0813",
+      "statement": "Whether rosters carry jersey numbers and where photo-release opt-outs live are open questions (QUESTIONS #4), and SPEC section 5 lists more roster columns than this model commits to.",
+      "evidence": [
+        {
+          "resource": "repo://docs/QUESTIONS.md#L12-L12",
+          "version": "repo-lines-v1:sha256:772c1d6c594c3aa5e81138437c4546313150f26fd38007bc21d01dac7502fab5:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNzcyYzFkNmM1OTRjM2FhNWU4MTEzODQzN2M0NTQ2MzEzMTUwZjI2ZmQzODAwN2JjMjFkMDFkYWM3NTAyZmFiNSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNzcyYzFkNmM1OTRjM2FhNWU4MTEzODQzN2M0NTQ2MzEzMTUwZjI2ZmQzODAwN2JjMjFkMDFkYWM3NTAyZmFiNSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZDRhMDEzNjQzNDc5ZTdiYzBhYmIwNGJmNTk2NDM5N2EwMDI1MzdiMzk5MGYwOTE2YTQwNTQ1YTJhNWI0NDYxOCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOGNhY2RhM2E1ZTAzOTcxZTQwMzRlYWEwYmQ5YmQ2ZGQ0ZTdmOGNiYTU1ZjZiMmVhNGI4MmFiYzE5MzRmOTU4OCJ9"
+        },
+        {
+          "resource": "repo://docs/SPEC.md#L92-L111",
+          "version": "repo-lines-v1:sha256:91b4cfe59571295f2fa4b47b582406f8e41ef4147458279ec5d4dc6259695995:eyJzZWxlY3RlZExpbmVDb3VudCI6MjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE0ZTUwM2U4ODc5MDU5ZWU1NWJlOGQ5YjY4NjkzMTA1ZmFkNDAzNTk1OTg5NDlhMWU2ZTVkNmVhMzViMDcyMjciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFiNDQ3Y2FkZjJhZTlmMjhlZThiYzc4YTk3MTI4ZDQyYWU0YTdjZDRmZjAwYmExNWM4ZTQ5NjZhOTA2ZjkyY2IiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjNlNTQyMjgyNzdiN2EzMjA5OWM0ZjMwZTE0YjE1OThmNGM0YTRlNmZlOGY1MDhlM2EzMjE4ODkwNDhjMmMxNGEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjE3NjhlYWU3NmU0NjBmZWM5YWE3OTg1NDM5ZjI5MjgzZjNhNjY3YjEyYWEzY2UwNzUyODZkNzRmY2U1ZmVhZjMifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_7c5f68d06b2945d6bbb5df373723de6c",
+      "statement": "RoleAssignment links a Person to a role with an optional school and team and starts/ends dates; team access ends when the assignment ends.",
+      "evidence": [
+        {
+          "resource": "repo://docs/SPEC.md#L41-L41",
+          "version": "repo-lines-v1:sha256:a49cf6f0a269942bd468addf6d671c497dcc25884d3778e5bca98d5b81309fb2:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYTQ5Y2Y2ZjBhMjY5OTQyYmQ0NjhhZGRmNmQ2NzFjNDk3ZGNjMjU4ODRkMzc3OGU1YmNhOThkNWI4MTMwOWZiMiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYTQ5Y2Y2ZjBhMjY5OTQyYmQ0NjhhZGRmNmQ2NzFjNDk3ZGNjMjU4ODRkMzc3OGU1YmNhOThkNWI4MTMwOWZiMiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYTgwOTBkNzgxODZlZWYyZGNjYjA1MzI1YWI3MmM4YmY3NTk0ZThhMGRhNTk2MzA2MjdlYTYzYWMwZTI3MGM4MSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiM2JlNWNkY2U0YmZkY2VmYjNmMmM4NzlkZjMxNjNhY2ExYjQ5N2M1ZWExN2JkMWJjODdjMjkwNmI3MTdiOTkyYSJ9"
+        },
+        {
+          "resource": "repo://docs/SPEC.md#L92-L111",
+          "version": "repo-lines-v1:sha256:91b4cfe59571295f2fa4b47b582406f8e41ef4147458279ec5d4dc6259695995:eyJzZWxlY3RlZExpbmVDb3VudCI6MjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE0ZTUwM2U4ODc5MDU5ZWU1NWJlOGQ5YjY4NjkzMTA1ZmFkNDAzNTk1OTg5NDlhMWU2ZTVkNmVhMzViMDcyMjciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFiNDQ3Y2FkZjJhZTlmMjhlZThiYzc4YTk3MTI4ZDQyYWU0YTdjZDRmZjAwYmExNWM4ZTQ5NjZhOTA2ZjkyY2IiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjNlNTQyMjgyNzdiN2EzMjA5OWM0ZjMwZTE0YjE1OThmNGM0YTRlNmZlOGY1MDhlM2EzMjE4ODkwNDhjMmMxNGEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjE3NjhlYWU3NmU0NjBmZWM5YWE3OTg1NDM5ZjI5MjgzZjNhNjY3YjEyYWEzY2UwNzUyODZkNzRmY2U1ZmVhZjMifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_3406f2a092f44aeaad5bf41db89c60c5",
+      "statement": "Every tool call writes an AuditLog row, and changes get an undo window of 30 minutes by default; AuditLog records actor, verb, object, scope, before/after, undo_until and undone_by.",
+      "evidence": [
+        {
+          "resource": "repo://AGENTS.md#L53-L53",
+          "version": "repo-lines-v1:sha256:4a456291064cd742f2f713bf2fb057d43654a3e4533660b5e6fd7980fcea989f:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNGE0NTYyOTEwNjRjZDc0MmYyZjcxM2JmMmZiMDU3ZDQzNjU0YTNlNDUzMzY2MGI1ZTZmZDc5ODBmY2VhOTg5ZiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNGE0NTYyOTEwNjRjZDc0MmYyZjcxM2JmMmZiMDU3ZDQzNjU0YTNlNDUzMzY2MGI1ZTZmZDc5ODBmY2VhOTg5ZiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiODNmMTJiZWVhNjI0Mzg2YjZkMzcwNjFhOWFkNjU5YTM3ZmFjMGE3MWE4MmZlNWYwNmFiNmRiNGZmMzRjYzY1NiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMDdjMzk5MTJiNzJiOWY3N2M2NDRhYjU4NGQ5NDdiMDlhMTllNjQyYjJjNGE3OTE0ODljNTk4ZjI1OWYzNjEzYiJ9"
+        },
+        {
+          "resource": "repo://docs/SPEC.md#L172-L172",
+          "version": "repo-lines-v1:sha256:38936c0f58b2c85b254e3abd3b05eaa396134ae82104be69da95b0bc4caa33ae:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMzg5MzZjMGY1OGIyYzg1YjI1NGUzYWJkM2IwNWVhYTM5NjEzNGFlODIxMDRiZTY5ZGE5NWIwYmM0Y2FhMzNhZSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMzg5MzZjMGY1OGIyYzg1YjI1NGUzYWJkM2IwNWVhYTM5NjEzNGFlODIxMDRiZTY5ZGE5NWIwYmM0Y2FhMzNhZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMDRmZDc5MDIzYmE3NWU4ODdkNWJkMGEzYWRlMzBkNDNhYjcwNDNkMDFlODMwNmU0NDBmOTQyMWYzNTIwMmM2MCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMWQyZDQyZTg1MjdkMDkzYjQ2MTM0YjgxMTVkN2NiOTEwOTMyZTI3OGRjZTQxZmQ5YzYxOGNmZmUwYTAyMWZiNyJ9"
+        },
+        {
+          "resource": "repo://docs/SPEC.md#L92-L111",
+          "version": "repo-lines-v1:sha256:91b4cfe59571295f2fa4b47b582406f8e41ef4147458279ec5d4dc6259695995:eyJzZWxlY3RlZExpbmVDb3VudCI6MjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE0ZTUwM2U4ODc5MDU5ZWU1NWJlOGQ5YjY4NjkzMTA1ZmFkNDAzNTk1OTg5NDlhMWU2ZTVkNmVhMzViMDcyMjciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFiNDQ3Y2FkZjJhZTlmMjhlZThiYzc4YTk3MTI4ZDQyYWU0YTdjZDRmZjAwYmExNWM4ZTQ5NjZhOTA2ZjkyY2IiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjNlNTQyMjgyNzdiN2EzMjA5OWM0ZjMwZTE0YjE1OThmNGM0YTRlNmZlOGY1MDhlM2EzMjE4ODkwNDhjMmMxNGEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjE3NjhlYWU3NmU0NjBmZWM5YWE3OTg1NDM5ZjI5MjgzZjNhNjY3YjEyYWEzY2UwNzUyODZkNzRmY2U1ZmVhZjMifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_c06b699e015d443e853779a4dd87f576",
+      "statement": "AgentConnection records the person, client, scopes and expiry that bound each connected agent, and agents never exceed the person who connected them.",
+      "evidence": [
+        {
+          "resource": "repo://docs/SPEC.md#L154-L172",
+          "version": "repo-lines-v1:sha256:af348893d7385235c45b743218979bc3d7803e51a6ec2cc6cc5b81855b6f74f7:eyJzZWxlY3RlZExpbmVDb3VudCI6MTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImYzYzNlYjYxNjdmZWYzYjE1ZTlmYjNhMjg3Njk4MzM1MzE0NThiOGI0MThiMjViODM2ZTYwNDY3N2NmNzQ0YWMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM4OTM2YzBmNThiMmM4NWIyNTRlM2FiZDNiMDVlYWEzOTYxMzRhZTgyMTA0YmU2OWRhOTViMGJjNGNhYTMzYWUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImE0NjFkNjc4YWMzY2ZmOGJmMDIzOTYxMTJiZjJkZTUwNTZjN2M5M2YxM2ZlMmNjYmM5MmRiNzY4NWJkMTg0MWQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjFkMmQ0MmU4NTI3ZDA5M2I0NjEzNGI4MTE1ZDdjYjkxMDkzMmUyNzhkY2U0MWZkOWM2MThjZmZlMGEwMjFmYjcifQ"
+        },
+        {
+          "resource": "repo://docs/SPEC.md#L92-L111",
+          "version": "repo-lines-v1:sha256:91b4cfe59571295f2fa4b47b582406f8e41ef4147458279ec5d4dc6259695995:eyJzZWxlY3RlZExpbmVDb3VudCI6MjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE0ZTUwM2U4ODc5MDU5ZWU1NWJlOGQ5YjY4NjkzMTA1ZmFkNDAzNTk1OTg5NDlhMWU2ZTVkNmVhMzViMDcyMjciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFiNDQ3Y2FkZjJhZTlmMjhlZThiYzc4YTk3MTI4ZDQyYWU0YTdjZDRmZjAwYmExNWM4ZTQ5NjZhOTA2ZjkyY2IiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjNlNTQyMjgyNzdiN2EzMjA5OWM0ZjMwZTE0YjE1OThmNGM0YTRlNmZlOGY1MDhlM2EzMjE4ODkwNDhjMmMxNGEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjE3NjhlYWU3NmU0NjBmZWM5YWE3OTg1NDM5ZjI5MjgzZjNhNjY3YjEyYWEzY2UwNzUyODZkNzRmY2U1ZmVhZjMifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_1c433edf11ea4330913b63f76c3ad977",
+      "statement": "Story has draft or published status and a drafted_by_agent flag; agents propose drafts and people publish.",
+      "evidence": [
+        {
+          "resource": "repo://AGENTS.md#L53-L53",
+          "version": "repo-lines-v1:sha256:4a456291064cd742f2f713bf2fb057d43654a3e4533660b5e6fd7980fcea989f:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNGE0NTYyOTEwNjRjZDc0MmYyZjcxM2JmMmZiMDU3ZDQzNjU0YTNlNDUzMzY2MGI1ZTZmZDc5ODBmY2VhOTg5ZiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNGE0NTYyOTEwNjRjZDc0MmYyZjcxM2JmMmZiMDU3ZDQzNjU0YTNlNDUzMzY2MGI1ZTZmZDc5ODBmY2VhOTg5ZiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiODNmMTJiZWVhNjI0Mzg2YjZkMzcwNjFhOWFkNjU5YTM3ZmFjMGE3MWE4MmZlNWYwNmFiNmRiNGZmMzRjYzY1NiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMDdjMzk5MTJiNzJiOWY3N2M2NDRhYjU4NGQ5NDdiMDlhMTllNjQyYjJjNGE3OTE0ODljNTk4ZjI1OWYzNjEzYiJ9"
+        },
+        {
+          "resource": "repo://docs/SPEC.md#L92-L111",
+          "version": "repo-lines-v1:sha256:91b4cfe59571295f2fa4b47b582406f8e41ef4147458279ec5d4dc6259695995:eyJzZWxlY3RlZExpbmVDb3VudCI6MjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE0ZTUwM2U4ODc5MDU5ZWU1NWJlOGQ5YjY4NjkzMTA1ZmFkNDAzNTk1OTg5NDlhMWU2ZTVkNmVhMzViMDcyMjciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFiNDQ3Y2FkZjJhZTlmMjhlZThiYzc4YTk3MTI4ZDQyYWU0YTdjZDRmZjAwYmExNWM4ZTQ5NjZhOTA2ZjkyY2IiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjNlNTQyMjgyNzdiN2EzMjA5OWM0ZjMwZTE0YjE1OThmNGM0YTRlNmZlOGY1MDhlM2EzMjE4ODkwNDhjMmMxNGEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjE3NjhlYWU3NmU0NjBmZWM5YWE3OTg1NDM5ZjI5MjgzZjNhNjY3YjEyYWEzY2UwNzUyODZkNzRmY2U1ZmVhZjMifQ"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.9.0",
+    "at": "2026-11-30T08:18:57.389Z"
+  }
+}

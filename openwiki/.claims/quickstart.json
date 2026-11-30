@@ -1,0 +1,120 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:570d6ade2e47cf5db06b1c5237e965fa88ccfd45dda4474649fa4e0dc8273864",
+  "claims": [
+    {
+      "id": "claim_4cf5ac4ba8a244adbc692066a3b09109",
+      "statement": "The psd-athletics app is not built; the only application code is the Next.js template starter (app/layout.tsx, app/page.tsx, components/counter.tsx with its test), and the rest of the platform is documented as contract from docs/SPEC.md and AGENTS.md.",
+      "evidence": [
+        {
+          "resource": "repo://AGENTS.md#L8-L10",
+          "version": "repo-lines-v1:sha256:1e2a737e4a2226688c69319264cf255216d0f0bee29347dc81fead1ab966ace9:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYWM3YjcxOWRlM2FjNmI3ZDMzNjM0OGFlZGYxMzVmOTUyZjA1NzQzMzA2ZTBhNGQwOTY5NTllMTYwZWIyYTNhMiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMGEzYmJkNmVjMDcyOGRlOGQ5NmRjNzEyNGNjNGJiNGQ4OWYyMTYyMzQ2YjQ3NTY4MjAyYWNkYTBiYWMzODNkOCJ9"
+        },
+        {
+          "resource": "repo://README.md#L10-L14",
+          "version": "repo-lines-v1:sha256:d17cde89ba03b06d04f38ba71664b658d8e4360901de9978fe6c36aaca2a5cd8:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNjY4NTQ5OTA2ZWJkMTVmNGJkMjMzNTM1Yjg5ZDg2ZWM5OGZiMDUzMzZhM2Q4ZDg0YTM0OGRlODhiYTg0Y2VmZCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZTYwZGExY2UzNDQzN2Y1ZGEzYTcyOWY2ZTM0NDYyYTcxNTM5MjQ1ODZkOGVkYWIwYzc1ZjYzNGYzMTBkNzI4ZiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZDgxOTM5NjM3ZjI0ZDI4MGQyYmQwMTdiOGQzYWI5MDhiYzgxOGNjNzM2OWVlNzUzZDVjOTMwMDg5ZWQzNTRiYSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMWY2NzUwYTdiYzY0Y2UwNWEzYjJlOGZmMzA2NTg3NGE3YTA1NmQ1NzAxNDQ1YTY1NGU5ZmViYjE3ZWZmYmNjMSJ9"
+        },
+        {
+          "resource": "repo://app/page.tsx",
+          "version": "repo-file-v1:sha256:1d0ba8c0c49bf41c3a6aca3f20f1bc888ea8e0f652a9c77dfbcbca65bd57b620"
+        },
+        {
+          "resource": "repo://components/counter.tsx",
+          "version": "repo-file-v1:sha256:0572ee28599fcf375dc58fd582368e3f7a2bd0e223df4c52db940b529805e6d8"
+        }
+      ]
+    },
+    {
+      "id": "claim_4c26dd136891436daf6fdcadbc90fb5d",
+      "statement": "The package.json scripts define the validation commands: test runs vitest run, lint runs eslint ., typecheck runs tsc --noEmit, and build runs next build; the repository requires bun run test rather than bare bun test.",
+      "evidence": [
+        {
+          "resource": "repo://AGENTS.md#L38-L48",
+          "version": "repo-lines-v1:sha256:e759d7b591bcbdf80ce49232e12e4abace828ffff97112f0fa13f64d5ead0f44:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjVmNWNkN2M3MTc4MWRhZjRjNGJlMmYzNTE1YjBjOWExNjUxYzg4MGJlMzM5MGQwYzFhOGY4MDBhM2ViZjJjMTQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQ1NjVmZjRkODUwMmQxZTg3NTNiYjExMjZlYTE3ZDhlMWUyOTc4M2E1YzJjZWZjYjI5ZjZlMjViZTAyYTUwOTMifQ"
+        },
+        {
+          "resource": "repo://package.json#L5-L12",
+          "version": "repo-lines-v1:sha256:e3496e1bc397f350f1a213420985a4d531c378cdaaf7259b622a0237ca55b804:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMzQ4MzNkNTk0OWMwM2E0MGNhOTUyNDkxNjEwYTY2NTk2NDRiM2FhNDY2MzYyZjc5OTAyMGRiZjE5ODE1NDdkYiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYWJhMzI3ZTFmOTU0NTk5YmNmMGU5MWIzZWVkMzc1OGJjOTM1MjU3OTk2NzI1ZDFmZGIyYTczNjE0NmU3NTkwNyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNWY2YzczMjM4MWRkNDZlZDc5MDJjOTJmNjk3ZTFlMjhlOGQ0ZTQ3YmMxMjU4MDZjMGQyMzc4MzY5NTFmNWE1ZiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYjkzMTk2MTA0ZTdjY2E1MjIxY2FmYWFiYzdhYmM0MGI3MzFlOWE3Nzc5YmQ0YjM3YTVlMzkxMzQyY2I4YmUyMCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_d32a4d3703f743b2b15a885334eefd53",
+      "statement": "The PR evidence bar requires tests, lint, typecheck and build to pass, with a failing-then-passing test for bug fixes and desktop and 390px screenshots for UI changes.",
+      "evidence": [
+        {
+          "resource": "repo://AGENTS.md#L93-L99",
+          "version": "repo-lines-v1:sha256:d1289208ca1a4d53b36402fd754251a9ed38b1601cee048caf57e59a3402bdd4:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDc1NTNiMGQ1MmViODI0ZWY0MWU3NmJmNDViNTYyZjFjZTQ4M2ExMjYzZjRmZmI0M2IxMWIwOWEwNzI4NThiYSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNTliNDhjMWM5M2FmNjMyZDBkNTRmMzc1ZjM0YmU2M2JmZTA4NGRhMjFkYmY5OGQ4OWYyYzUxNzRmNGY1NjZlYSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNjZjYjMwYThmOTQ4MTMxNDkwODJmM2RjYjkxOWRiMTJmMjIwYjMxYTI5NWZiZWU5NTM1MWNmOGYxNGJhZGEyZSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_e78c0eee02e343768b78841819590160",
+      "statement": "Vitest is configured for jsdom with globals and a setup file, and includes only **/*.test.{ts,tsx} files, so colocated component tests are the unit-test convention.",
+      "evidence": [
+        {
+          "resource": "repo://vitest.config.ts",
+          "version": "repo-file-v1:sha256:efb405c55d58a388c33841c7ea42896c12c431d8ac659755d74a4abb72eca0a8"
+        }
+      ]
+    },
+    {
+      "id": "claim_3df1b18e91a24f28b193c2ae2e403873",
+      "statement": "ESLint enforces test quality for test files: vitest/expect-expect, vitest/no-focused-tests and vitest/no-disabled-tests are errors, so assertion-free tests and committed .only or .skip are blocked.",
+      "evidence": [
+        {
+          "resource": "repo://eslint.config.mjs#L11-L19",
+          "version": "repo-lines-v1:sha256:0ab648a42f519eb250df6ccf1fa01999be665373ba340eaeaf1c7100a0f68a53:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiODkwNDgzZmU5MmZjOTliMzUwNjk2YTFkYjIwMTNkYzgzMGIyN2U2YzkzNWM5NWVhMGIzMzdlNjI1Zjc4MTZhNyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMWYwY2RiOTcyYTdiZmI3ZWQyNDZmOWZmNjcyMzg1ZTU1ZjQ5NjhmYzExMDQzZGM1YjY4NGQ1MWRmYTMxZGJjYiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNzZjOTQwODFmNGQzMGIzZTlhY2Y0M2EwMDA3M2Q5NzA2YmZhYzMwMzdiNWVmZjdlMTczY2UzYjkxM2Y0NzhhYSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjIsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMTFiNTYyZDRjZDlmMmYzYWE4NjYyMTQ1OWM3MjJlZjAxNDQzMzY2ZDRhMmNkNjZkNDc4OGVhNjZiNGUxODA2ZCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_551bd26888d54ddf95a5818308a08d1a",
+      "statement": "CI is a thin caller: the psd-ci workflow delegates to a pinned PSD401/.github reusable workflow, and CI logic must not be added under .github/workflows/.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/psd-ci.yml",
+          "version": "repo-file-v1:sha256:2b2c88744892a5bcc00f3c3a9fc6c1e980d65b4ddc418f65642223fe8adea417"
+        },
+        {
+          "resource": "repo://AGENTS.md#L28-L28",
+          "version": "repo-lines-v1:sha256:5de2f5328ee6e8050e8aafd8dc869a069cd9584edaaf54fe589d73c3b7dcd799:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNWRlMmY1MzI4ZWU2ZTgwNTBlOGFhZmQ4ZGM4NjlhMDY5Y2Q5NTg0ZWRhYWY1NGZlNTg5ZDczYzNiN2RjZDc5OSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNWRlMmY1MzI4ZWU2ZTgwNTBlOGFhZmQ4ZGM4NjlhMDY5Y2Q5NTg0ZWRhYWY1NGZlNTg5ZDczYzNiN2RjZDc5OSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYzE4ODljMjIwODcwNmM3MGFkY2U4ZTBjOWRlNzM2Yzg5MDgxMGE0ODVjYWQ0NThmY2U0MDI3NmIwZWI4NDc0MSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOGVhNmM2YWVkNDM1Yzc1NGU5N2NlMzEwMWU4Njk3NjY3ZGI0MDkyMDU1MWY1OGJkYzE3MGFlMDE1YThkZDBhZiJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_1c9301437e204460a8643118d6a0041e",
+      "statement": "Permissions must be enforced on the server in one module shared by the web app and the MCP server, every change is audited with an undo window, and agents propose while people publish.",
+      "evidence": [
+        {
+          "resource": "repo://AGENTS.md#L58-L60",
+          "version": "repo-lines-v1:sha256:e3175d58b391ea02f30dfa37c00667b006740e3792b83109b278dd292c248ef2:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZjdiMGRkZmNmMGZmYTZlYTliZGUwYTBiMjc0OGIxZWYxODM0M2FkMzJjOWVkNzMxNzIxYTQ1NTgwODUwNTVlNiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNTZlMGY5MjZmMzZmYjM0YzFjZTA0MDEyMWJhYzlmOGMwM2MwZDdiNTFmYTIyODBiOGUzOWE2NzIyNTNlMTM3ZiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYzY0ZDZkYWRiNTM2YjQyYzMzYWFjYzFkMmVlMTE3ZDg0NzIyYTIwOWEwNDk3MmYwNTI2YmEyODllOGFmZTY0ZCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYmM0NGU5MzBhNGFlYjMyMmRmNTcyMzUyMDRkM2E2ZjNjZjAyYzI3MTc2ZmYxMThjM2FhNjg3OWIzMjEzYWNkMCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_8eea22321f2842269c0643271ef450b3",
+      "statement": "Arbiter is the source of truth for schedules: the platform never writes to Arbiter and never invents schedule data, showing unknown values as unknown.",
+      "evidence": [
+        {
+          "resource": "repo://AGENTS.md#L64-L64",
+          "version": "repo-lines-v1:sha256:358ab8f7f06089eaf38bc0bc956e2112efddc91d6247b9d4827b632796f75c0c:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMzU4YWI4ZjdmMDYwODllYWYzOGJjMGJjOTU2ZTIxMTJlZmRkYzkxZDYyNDdiOWQ0ODI3YjYzMjc5NmY3NWMwYyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMzU4YWI4ZjdmMDYwODllYWYzOGJjMGJjOTU2ZTIxMTJlZmRkYzkxZDYyNDdiOWQ0ODI3YjYzMjc5NmY3NWMwYyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYmM0NGU5MzBhNGFlYjMyMmRmNTcyMzUyMDRkM2E2ZjNjZjAyYzI3MTc2ZmYxMThjM2FhNjg3OWIzMjEzYWNkMCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOTY1YmNkNmY2MmFiOWE3NThhYTQ5N2Q0OTNiYTk5ZDg5ZDI3OWI5Y2U3M2I3NDY5M2VjZDVkNWZkMTkxOTBmOCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_249172aac227455a8b306f11b02e1add",
+      "statement": "The OpenWiki ignore file excludes fixtures/ (staff names and contact data), design/assets/photos/, design/*.dc.html and vendor/ from the generated wiki.",
+      "evidence": [
+        {
+          "resource": "repo://.openwikiignore",
+          "version": "repo-file-v1:sha256:70c78e1e08c8786db2dc82094a9f6ff52aff4e424ac97b659afddfa62275d68a"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.9.0",
+    "at": "2026-11-30T08:18:57.389Z"
+  }
+}
