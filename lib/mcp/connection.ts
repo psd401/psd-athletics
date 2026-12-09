@@ -2,7 +2,7 @@
 // runs as the person with this connection's id on the actor, so the audit log
 // shows which assistant did what, and the person can turn it off (SPEC §2, §8).
 
-import { and, desc, eq, isNull } from "drizzle-orm";
+import { and, desc, eq, isNotNull, isNull } from "drizzle-orm";
 
 import type { Db } from "../db/client";
 import * as s from "../db/schema";
@@ -24,18 +24,28 @@ export async function resolveConnection(db: Db, claims: Claims, now: Date): Prom
   const issuedAt = typeof claims.iat === "number" ? new Date(claims.iat * 1000) : now;
   const expiresAt = typeof claims.exp === "number" ? new Date(claims.exp * 1000) : new Date(now.getTime() + 3600_000);
 
+  const mine = and(eq(s.agentConnection.personId, personId), eq(s.agentConnection.oauthClientId, clientId));
+  // A token issued before any revocation of this person's connection to this client stays refused,
+  // even after they connect the assistant again (which starts a new, unrevoked row).
+  const [lastRevoked] = await db
+    .select({ revokedAt: s.agentConnection.revokedAt })
+    .from(s.agentConnection)
+    .where(and(mine, isNotNull(s.agentConnection.revokedAt)))
+    .orderBy(desc(s.agentConnection.revokedAt))
+    .limit(1);
+  if (lastRevoked?.revokedAt && issuedAt.getTime() <= lastRevoked.revokedAt.getTime()) {
+    return { ok: false, reason: "This assistant was turned off in the Studio. Connect it again to use it." };
+  }
+
   const [latest] = await db
     .select()
     .from(s.agentConnection)
-    .where(and(eq(s.agentConnection.personId, personId), eq(s.agentConnection.oauthClientId, clientId)))
+    .where(mine)
     .orderBy(desc(s.agentConnection.createdAt))
     .limit(1);
   if (latest && !latest.revokedAt) {
     await db.update(s.agentConnection).set({ lastUsedAt: now, expiresAt }).where(eq(s.agentConnection.id, latest.id));
     return { ok: true, connectionId: latest.id, personId };
-  }
-  if (latest?.revokedAt && issuedAt.getTime() <= latest.revokedAt.getTime()) {
-    return { ok: false, reason: "This assistant was turned off in the Studio. Connect it again to use it." };
   }
   const [client] = await db.select({ name: s.oauthClient.name }).from(s.oauthClient).where(eq(s.oauthClient.clientId, clientId));
   const [created] = await db

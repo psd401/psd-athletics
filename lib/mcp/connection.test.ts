@@ -43,6 +43,11 @@ describe("resolveConnection", () => {
     const fresh = { ...old, iat: Math.floor(t("2026-10-09T15:20:00Z").getTime() / 1000) };
     const back = await resolveConnection(db, fresh, t("2026-10-09T15:20:01Z"));
     expect(back.ok && back.connectionId !== conn!.id).toBe(true);
+
+    // The token from before the revocation stays refused after the reconnect.
+    expect(await resolveConnection(db, old, t("2026-10-09T15:21:00Z"))).toEqual({ ok: false, reason: "This assistant was turned off in the Studio. Connect it again to use it." });
+    const again = await resolveConnection(db, fresh, t("2026-10-09T15:22:00Z"));
+    expect(again.ok && back.ok && again.connectionId === back.connectionId).toBe(true);
   });
 
   it("needs a person and a client in the token", async () => {
