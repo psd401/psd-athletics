@@ -2,7 +2,7 @@ import { expect, test, type Page } from "@playwright/test";
 
 import { cameraJpeg } from "../lib/photos/test-images";
 import { axeViolations } from "./axe";
-import { signInAs } from "./studio-helpers";
+import { escapeRegExp, signInAs } from "./studio-helpers";
 
 // Same in-memory server for every project, so album titles carry the project name.
 test.describe.configure({ mode: "serial" });
@@ -45,7 +45,7 @@ test.describe("public photos", () => {
     const filter = page.getByRole("navigation", { name: "Filter albums by team" });
     await filter.getByRole("link", { name: "Girls Soccer" }).click();
     await expect(filter.getByRole("link", { name: "Girls Soccer" })).toHaveAttribute("aria-current", "page");
-    const card = page.getByRole("link", { name: new RegExp(title.replace(/[()]/g, "\\$&")) });
+    const card = page.getByRole("link", { name: new RegExp(escapeRegExp(title)) });
     await expect(card).toContainText("2 photos");
     expect(await axeViolations(page)).toEqual([]);
 
@@ -71,7 +71,7 @@ test.describe("public photos", () => {
 
     await page.goto("/ghh/teams/girls-soccer");
     await page.getByRole("tab", { name: "Photos" }).click();
-    await expect(page.getByRole("tabpanel", { name: "Photos" }).getByRole("link", { name: new RegExp(title.replace(/[()]/g, "\\$&")) })).toContainText("1 photo");
+    await expect(page.getByRole("tabpanel", { name: "Photos" }).getByRole("link", { name: new RegExp(escapeRegExp(title)) })).toContainText("1 photo");
 
     await signInAs(page, "[Dev] Gig Harbor AD", "/studio/photos");
     const decision = page.getByRole("region").filter({ hasText: `"${title}"` }).filter({ hasText: "Please take this one down." });

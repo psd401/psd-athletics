@@ -2,7 +2,7 @@ import { expect, test } from "@playwright/test";
 
 import { cameraJpeg } from "../lib/photos/test-images";
 import { axeViolations } from "./axe";
-import { signInAs } from "./studio-helpers";
+import { escapeRegExp, signInAs } from "./studio-helpers";
 
 // Same in-memory server for every project, so album titles carry the project name.
 test.describe.configure({ mode: "serial" });
@@ -70,7 +70,7 @@ test.describe("photos in the Studio", () => {
     expect(await axeViolations(page)).toEqual([]);
 
     await page.goto("/studio/photos");
-    await expect(page.getByRole("link", { name: new RegExp(title.replace(/[()]/g, "\\$&")) })).toContainText("Published");
+    await expect(page.getByRole("link", { name: new RegExp(escapeRegExp(title)) })).toContainText("Published");
     expect(await axeViolations(page)).toEqual([]);
   });
 

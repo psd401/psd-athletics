@@ -3,7 +3,7 @@ import { createHash, randomBytes } from "node:crypto";
 import { expect, test, type APIRequestContext } from "@playwright/test";
 
 import { axeViolations } from "./axe";
-import { signInAs } from "./studio-helpers";
+import { escapeRegExp, signInAs } from "./studio-helpers";
 
 // One in-memory server for both projects; client names carry the project name.
 test.describe.configure({ mode: "serial" });
@@ -97,7 +97,7 @@ test.describe("AI assistants over MCP", () => {
 
     // The coach sees the draft and the assistant in the Studio, and turns it off.
     await page.goto("/studio/stories");
-    await expect(page.getByRole("link", { name: new RegExp(title.replace(/[()]/g, "\\$&")) })).toBeVisible();
+    await expect(page.getByRole("link", { name: new RegExp(escapeRegExp(title)) })).toBeVisible();
     await page.goto("/studio/activity");
     await expect(page.getByRole("listitem").filter({ hasText: title }).first()).toBeVisible();
     await page.getByRole("navigation", { name: "Studio" }).getByRole("link", { name: "Assistants" }).click();
