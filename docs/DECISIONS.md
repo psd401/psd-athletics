@@ -14,7 +14,7 @@ Choices made while building, newest last. Each entry says what was decided, why,
 8. **MCP tool names follow `psd_<system>_<resource>_<verb>`** (standards/07). The design comps show short names; `docs/SPEC.md` §8 maps them.
 9. **OpenWiki caller added** (required on every repo, standards/06). `.openwikiignore` keeps the fixtures (staff names and emails), photos and the vendored Nexus copy out of the generated wiki.
 10. **CODEOWNERS covers agent config and workflows** (`.claude/`, `.mcp.json`, `.github/`, `CLAUDE.md`, `AGENTS.md`), per standards/02 and /04 rule 13.
-11. **The `mcp-server` property stays `false`** until the MCP server exists. Set it to `true` and add `server.json` in the PR that adds the server.
+11. **The `mcp-server` property stays `false`** until the MCP server exists. Set it to `true` and add `server.json` in the PR that adds the server. Done: `server.json` and `docs/MCP.md` landed with the server in #72, and the property was set to `true` through the repo-properties API on 2026-12-09 (Kris).
 12. **Photos of student athletes in the repo are fine.** Students who take part in athletics waive photo privacy as part of participating (the CIO). This resolves the claude-review finding on PR #2 about the photos in `design/assets/photos/`. The product's opt-out holds in SPEC §7 stay as designed.
 
 ## 2026-10-08 — Build plan (`docs/PLAN.md`)
