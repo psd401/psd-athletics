@@ -14,7 +14,9 @@ jobs:
     permissions:
       contents: read # the reusable only reads with GITHUB_TOKEN; writes use the psd-automation App
       pull-requests: read
-    uses: PSD401/.github/.github/workflows/reusable-openwiki.yml@main
+    uses: PSD401/.github/.github/workflows/reusable-openwiki.yml@fee7c33b6f3f1d4cb522d9a1241862da643d3874 # v1.23.0
     with:
       base_branch: main
-    secrets: inherit
+    secrets:
+      BEDROCK_API_KEY: ${{ secrets.BEDROCK_API_KEY }}
+      PSD_AUTOMATION_APP_PRIVATE_KEY: ${{ secrets.PSD_AUTOMATION_APP_PRIVATE_KEY }}

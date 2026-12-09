@@ -1,0 +1,168 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:f61ccde975400ca5641f56b447f3a3dc5bcc71d5d3dbd82b994f0329e0683daf",
+  "claims": [
+    {
+      "id": "claim_d5dcebbfe57f47d9adb4c91959c4a82f",
+      "statement": "The app router contains only app/layout.tsx and app/page.tsx: RootLayout renders html lang=\"en\" and body with metadata title \"PSD Athletics\", and the Home component is the only route at /; there are no other routes, route handlers or middleware in the repo.",
+      "evidence": [
+        {
+          "resource": "repo://app/layout.tsx#L1-L15",
+          "version": "repo-lines-v1:sha256:c7696e33185976da441cbad366d17632112922b8501b5a6b3eb996341da11a9b:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZlZDAzOWNiMWM0MzA0OTlkYzkyNDZiZTdhNDIyMWYwMDM4NTU4ODhjMjk5YzMzMTk2MmQ1MDAxMWNjZjczM2UiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://app/page.tsx#L1-L11",
+          "version": "repo-lines-v1:sha256:1d0ba8c0c49bf41c3a6aca3f20f1bc888ea8e0f652a9c77dfbcbca65bd57b620:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjgxZmI4MTA2Nzg5ODFmODQyN2U1YTZmNDgxODkyNjRhMjBjNTI2NDY4NTZjZDI3YWY2YWY4ODhkYzEzNzMxNTIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_cd6d511cb1db425e903332b0628be832",
+      "statement": "The home page is a static placeholder that renders an h1, a notice that the site is being built with a pointer to docs/SPEC.md, and an example Counter labelled \"Example counter\".",
+      "evidence": [
+        {
+          "resource": "repo://app/page.tsx#L1-L11",
+          "version": "repo-lines-v1:sha256:1d0ba8c0c49bf41c3a6aca3f20f1bc888ea8e0f652a9c77dfbcbca65bd57b620:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjgxZmI4MTA2Nzg5ODFmODQyN2U1YTZmNDgxODkyNjRhMjBjNTI2NDY4NTZjZDI3YWY2YWY4ODhkYzEzNzMxNTIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_9ef6e9238b4a4bf2a3abaadc3f6b6f54",
+      "statement": "Counter is a \"use client\" component that keeps an in-memory useState count starting at 0, shows it in an output element inside a section labelled by its label prop, and increments it on each click of an Increment button; it has no persistence.",
+      "evidence": [
+        {
+          "resource": "repo://components/counter.tsx#L1-L27",
+          "version": "repo-lines-v1:sha256:0572ee28599fcf375dc58fd582368e3f7a2bd0e223df4c52db940b529805e6d8:eyJzZWxlY3RlZExpbmVDb3VudCI6MjcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ1ZmYzZTg1ZDY3MTVhN2E5ZDBmNmMxYjMyZjMwY2Q4Y2IxNDRjYzc5YzhhYmFlOTUzZWExMzc4ODlmYWUyZGUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_386bd91e49644e11b68f30b229e7f851",
+      "statement": "The Counter test contains two behavior tests: the labelled region is rendered and the status role starts at \"0\", and two clicks on the Increment button produce \"2\"; the tests query by role and interaction, not snapshots.",
+      "evidence": [
+        {
+          "resource": "repo://components/counter.test.tsx#L1-L24",
+          "version": "repo-lines-v1:sha256:57f60916635843569cfd507dd8fde0e3b35ebe912e484699c97595f126fd3e1f:eyJzZWxlY3RlZExpbmVDb3VudCI6MjQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjJmNjY4OGI5MjBhY2RlNTRmNDI0MTMzYmMyZGRmZWFhNzE2YTBkZDMzN2QxMTc3ZjRkYWMwMWZjODllNzY5YjAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY2ZjViNDBiMTU4NDU3ZDE3ODY0ZjIxNzkwNzg2ZGQ1YTJlY2RiNjRiNjZhNjUxZjc4OGQ0ZTI1Y2QzMzAzZDIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_bf2ca836c9cc4bb9b186fce330690c22",
+      "statement": "The template stack is Next.js ^16 (App Router), React and react-dom ^19, TypeScript ~5.9 in strict mode with noUncheckedIndexedAccess, Vitest ^4 with jsdom and @testing-library/react, and ESLint ^9 with flat config; Bun is the package manager with bun.lock committed.",
+      "evidence": [
+        {
+          "resource": "repo://package.json#L1-L33",
+          "version": "repo-lines-v1:sha256:12cbb51a4521e7e8c9aa2e00050ace987f4849098c2406c3a94047fc30316d59:eyJzZWxlY3RlZExpbmVDb3VudCI6MzMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE2ZmIwOGZkYTFhY2I5NTdiNjExNmJkMzc4MTFhMWZlNDFhMDE2MTFjMDYzMWVkYmY3ODZkNjg4OWEyN2E1NWMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://tsconfig.json#L1-L44",
+          "version": "repo-lines-v1:sha256:e34297447c10581be8122ec91d94ba65f4886f22ca0150e1ecf8d1aef881f739:eyJzZWxlY3RlZExpbmVDb3VudCI6NDQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE2ZmIwOGZkYTFhY2I5NTdiNjExNmJkMzc4MTFhMWZlNDFhMDE2MTFjMDYzMWVkYmY3ODZkNjg4OWEyN2E1NWMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_c860e710aba646d8b9e40fec834cdbf8",
+      "statement": "The package.json scripts are dev (next dev), build (next build), start, lint (eslint .), typecheck (tsc --noEmit), test (vitest run) and test:watch (vitest); the AGENTS.md commands bun run dev, build, test, lint and typecheck map onto these scripts.",
+      "evidence": [
+        {
+          "resource": "repo://AGENTS.md#L36-L44",
+          "version": "repo-lines-v1:sha256:ba9389d32399e86f52420d51329660a630b9b1eeea6bf4be363c76df84850f1d:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNjk4ZmRlOTZkMmVlZmQzY2NkYjdiNTdiY2FjYzAxZmVjYTg4MjI1NWE5NWE4ZmJiMzBhMzgzYmE1YmU3NjJjYyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZDkxYTZmMmI1OGEyMDQ1MzllYjVjN2FiMDA0OGMzYWIxMWJmMGUxMmZiZDAzZjY3MzU3MTk3ZjcxMzY0N2Y1YiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNDkzZWQ2ZmE2NTcyNmE1OGU5YmFjOWY4YmUxZDliODA5MTQxN2EwMzg3YmYwYjNhMjhlMWE2MDg5Y2IwOWU1NSJ9"
+        },
+        {
+          "resource": "repo://package.json#L6-L14",
+          "version": "repo-lines-v1:sha256:88cf977a87014dd7d09a5986b3214063c8e6e08f925773da84c17bdf34c31a50:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNTMxY2Q4NjdiYzE0NDM1MTQ3NDhhOTJmNjQ4MmM2ZDg2NjFmZmE3ZjlkZWExYzFmNmUxODMxYmViMjAxNmY5NiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYmEzYjQ2OWQ5ZTA5NzU3MjI0NjY2NzM0YzllZjdiMjU0ZDg4NTM0ZjVkNWJiNzA5ODk2MDgwNWM1NTNkYzMwNyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNjQ3MWNmM2Q4MWNkMDM1YWVjMmZjZWJlYjliMGI2YzVjNWYxZWM1NDlhZGE5NDU1Njk5MDFiZjhjZmMyMGMyNiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOGQ0YWE1MTE1OGRmNTU3NjBmZmJmMjgyN2E2ZjY4NWVmODZiMjc3NmQwMWU2MDhiNTk3ZTFhNWZiZWVhMTM2NyJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_afef0207dd71453abcc5edd17678cf5a",
+      "statement": "The Vitest config uses the React plugin, the jsdom environment, globals: true, the vitest.setup.ts setup file, and includes only **/*.test.{ts,tsx} files while excluding node_modules and .next; the setup file loads the @testing-library/jest-dom/vitest matchers.",
+      "evidence": [
+        {
+          "resource": "repo://vitest.config.ts#L1-L14",
+          "version": "repo-lines-v1:sha256:efb405c55d58a388c33841c7ea42896c12c431d8ac659755d74a4abb72eca0a8:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZlN2Q1ZjFiOWJhMjdhY2U1OTMxYmY5NmRhMmE2ZWZmYTJjYTM0ZjYyNTU3NWFhNjQ3NGE2YTlkM2RkYTg2OTEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY2ZjViNDBiMTU4NDU3ZDE3ODY0ZjIxNzkwNzg2ZGQ1YTJlY2RiNjRiNjZhNjUxZjc4OGQ0ZTI1Y2QzMzAzZDIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://vitest.setup.ts#L1-L1",
+          "version": "repo-lines-v1:sha256:9b328c4843431fa76d8de00008fc159e95f99a840211085ff3b8f25e53d14409:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOWIzMjhjNDg0MzQzMWZhNzZkOGRlMDAwMDhmYzE1OWU5NWY5OWE4NDAyMTEwODVmZjNiOGYyNWU1M2QxNDQwOSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOWIzMjhjNDg0MzQzMWZhNzZkOGRlMDAwMDhmYzE1OWU5NWY5OWE4NDAyMTEwODVmZjNiOGYyNWU1M2QxNDQwOSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_b59503db80524b7d91dbf7da80c92736",
+      "statement": "The ESLint flat config extends eslint-config-next core-web-vitals and TypeScript rules, globally ignores build and dependency output plus design/ and vendor/, and sets vitest/expect-expect, vitest/no-focused-tests and vitest/no-disabled-tests to error for test files, so assertion-free tests and committed .only or .skip fail lint.",
+      "evidence": [
+        {
+          "resource": "repo://eslint.config.mjs#L1-L21",
+          "version": "repo-lines-v1:sha256:3e8beb578124424f1bd7200d762c013466976d903c73b49c31555755f0179e70:eyJzZWxlY3RlZExpbmVDb3VudCI6MjEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijc1OWVmZTY5OGU1ZjUyYzQ5NjM5NTljZGVkYzM4MTg1ODBlMzJiNjk0ZDliYjAyYWI0ODM1NWY3N2VhMTU0NDYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU1ZTI2Y2Q5MjM2NmY2MGQ4ZWQ5MmQwMjM5ZjA3ZmVmNzRjYWMxNGFhNjlhZGRmOWMyY2MwZDExZWIwMGE0NjMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_2cd5e73f15d04fb88f74e715cee4c86e",
+      "statement": "tsconfig.json defines the @/* path alias to the repo root and excludes node_modules, design and vendor from type checking; no current source file uses the alias.",
+      "evidence": [
+        {
+          "resource": "repo://app/page.tsx#L1-L1",
+          "version": "repo-lines-v1:sha256:81fb810678981f8427e5a6f48189264a20c52646856cd27af6af888dc1373152:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiODFmYjgxMDY3ODk4MWY4NDI3ZTVhNmY0ODE4OTI2NGEyMGM1MjY0Njg1NmNkMjdhZjZhZjg4OGRjMTM3MzE1MiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiODFmYjgxMDY3ODk4MWY4NDI3ZTVhNmY0ODE4OTI2NGEyMGM1MjY0Njg1NmNkMjdhZjZhZjg4OGRjMTM3MzE1MiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZjc5NDQwYTA3OTRkNzI2M2IxOGIxNDFiMjI4NDZmZTZjYTc0MWY3MDBiMThhOGQ0YzRmNjA3OTkwZDNlZWIwZSJ9"
+        },
+        {
+          "resource": "repo://tsconfig.json#L11-L44",
+          "version": "repo-lines-v1:sha256:42821e053f4c85f3a5a331549e6c797a842a1927ff89018134805c7db209fa89:eyJzZWxlY3RlZExpbmVDb3VudCI6MzQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjViNWIzYmNjMWFjMTQ2MDRjYjIyOTA5OGU5MTA1YmRiOTczNmEwMjE0Y2RhOWQxNDIwOWU3NWEzNmE1NmIxYzAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjM1YzhkMWYxNWI0ZDk3ZmMxNmQzYjZkMWVkNGE0OTNkMjljMWEzNDU2MjRjM2Y1YWI2MThkYmNhZmE5MDMxNzQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_5df97c91bed74f1fbd1359f7d7cefc7d",
+      "statement": "next.config.ts sets only reactStrictMode: true.",
+      "evidence": [
+        {
+          "resource": "repo://next.config.ts#L1-L7",
+          "version": "repo-lines-v1:sha256:c5efcdb15ee66db5a3a749082d8a2d68abdd0555ce251baee0e3fd920b4c55b5:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYWY2NzkyNzBhYWJkODI3ZDg3OTQ1YzlmYmJjNDc4YjE4Mzk0ZDJlMWZkNTcxNmMzNjVlMmI1ZTJiMTFiZWRkNiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNWNiYzE3Y2E4ZjczNTk0NzY3ODMwYTM2ZWVlYWM0Y2U1ZmVhNWRkMzg3ODU1ZWE3NGY0NTE5MTkxOTVkNWMxMyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_4851e206b60a4d8e90f3bad2aad26bd3",
+      "statement": "The repo policy in AGENTS.md requires running tests through bun run test, which maps to vitest run, and forbids bare bun test because it uses Bun's own runner; bun run build must pass before a PR.",
+      "evidence": [
+        {
+          "resource": "repo://AGENTS.md#L36-L56",
+          "version": "repo-lines-v1:sha256:2048258f5ca94c3c8fe8231dd4e9a14f6fc2efed2b91ca7fb9f1b0fcf71af5c2:eyJzZWxlY3RlZExpbmVDb3VudCI6MjEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjExYjk1NmRiMDNhNzk4ODc2MmRhNjUyMzUyYmEyMTJhYmNkYjBlMDE4YTBmMzE3YTE3OWI0MjhkNjU0MDllN2UiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImQ5MWE2ZjJiNThhMjA0NTM5ZWI1YzdhYjAwNDhjM2FiMTFiZjBlMTJmYmQwM2Y2NzM1NzE5N2Y3MTM2NDdmNWIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjIzMjQ5NjlmMDM0MWIzM2YyYzA2YzdhOTRiYTlmMWY3YjRjYmMzZTE3OTg5YWIwN2IzYTBjNjcwMGQ3YTZmNjIifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_f10b3c54e31f439baed072107d309506",
+      "statement": "The template keeps at least one behavior-asserting test because psd-ci fails repositories with zero tests, and the Counter test is the only test file in the repo.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/psd-ci.yml#L1-L11",
+          "version": "repo-lines-v1:sha256:2b2c88744892a5bcc00f3c3a9fc6c1e980d65b4ddc418f65642223fe8adea417:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA2ZTFiMzJmYTA5MDc5YWUyZjAwMDFmZmYwZWNhMjdiNDk4NTk1N2Q0ZWI0ODU3OTI5YjNjZjA1OGZhYWU1NDEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA2M2MwNTQ2MWZkMWM1MzI0YjJmNzkwN2M0ZWE5OTRkNTgwYjlkYjI5ZDcyMTdjODIzMDRiNWZhOGU4NmJmMzIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://components/counter.test.tsx#L1-L24",
+          "version": "repo-lines-v1:sha256:57f60916635843569cfd507dd8fde0e3b35ebe912e484699c97595f126fd3e1f:eyJzZWxlY3RlZExpbmVDb3VudCI6MjQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjJmNjY4OGI5MjBhY2RlNTRmNDI0MTMzYmMyZGRmZWFhNzE2YTBkZDMzN2QxMTc3ZjRkYWMwMWZjODllNzY5YjAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY2ZjViNDBiMTU4NDU3ZDE3ODY0ZjIxNzkwNzg2ZGQ1YTJlY2RiNjRiNjZhNjUxZjc4OGQ0ZTI1Y2QzMzAzZDIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://components/counter.tsx#L8-L14",
+          "version": "repo-lines-v1:sha256:02955d0c99a02968815b0da89449db50818c475e0bf5098a27c5c5ce061f6016:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiODY3YWRhZTg1OGFmODQ5YjllNDQzZjBjMzQwZTc1N2VhMzcyNjZjODk3ZTE5ZWQ0NzhlNGNmZWEyN2Q2NzdjYSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNjU5NzEyMDYxNzQ3OWEyMWQ2OWQ1MTEyYjcxMTU2ZWY5MWY5M2Y5Zjg4NzVjY2M0Y2M3ZDBjYjFkN2E0ZmE3NCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYjc5MGM5ZTVjYjNjNmY2ZDZhZjM4MjRmN2YwODYwNjM5MTRjNDdhYjViNWJkYWVhMWVjNGYzN2YyYTJhODEwOSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_83bf40b709e646ecb67042618fe85799",
+      "statement": "docs/KICKOFF.md instructs replacing the template's Counter component and its test with real components in Phase 1, so the Counter is placeholder code that is expected to be removed.",
+      "evidence": [
+        {
+          "resource": "repo://docs/KICKOFF.md#L1-L17",
+          "version": "repo-lines-v1:sha256:f0b2abd0cb0eb2ad756d95ab8fbb38301e22258ac7da82ff54fe13cb724b36bb:eyJzZWxlY3RlZExpbmVDb3VudCI6MTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU0ODY5ZDNkOWEzYjc1NmNlMjdlNDA1ZTE4ODc0N2M1ZWYwZDg2YmVkZGM5OTIyMDc1MmE1YzRkMjc2OGQyNzIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZkZmZiNWE0MzJmODVmOTllOTI5Y2IzNWJlNmYyZWM0MWNkMDgwNThkZmZkYjAwNjA3YTI5MTY2MDhkOTc0MWEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.9.0",
+    "at": "2026-11-30T08:18:57.389Z"
+  }
+}

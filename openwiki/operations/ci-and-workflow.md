@@ -6,7 +6,7 @@ tags: [ci, github-actions, standards, pull-requests, codeowners]
 openwiki:
   roles: [delivery, operations]
   change_kinds: [ci, review-process]
-  source_paths: [.github/workflows/psd-ci.yml, .github/workflows/claude-review.yml, .github/workflows/license-check.yml, .github/workflows/openwiki.yml, .github/CODEOWNERS, .github/dependabot.yml, CLAUDE.md, .openwikiignore]
+  source_paths: [.github/workflows/psd-ci.yml, .github/workflows/claude-review.yml, .github/workflows/license-check.yml, .github/workflows/openwiki.yml, .github/workflows/security-scan.yml, .github/CODEOWNERS, .github/dependabot.yml, CLAUDE.md, .openwikiignore]
   invariants: [Workflow files are thin callers of PSD401/.github reusable workflows; never add CI logic here., Tier A requires one human approval other than the author., Zero-test repos fail psd-ci.]
   validation_commands: [bun run test, bun run lint, bun run typecheck, bun run build]
 ---
@@ -19,12 +19,18 @@ openwiki:
 
 | File | Trigger | Delegates to |
 |---|---|---|
-| `psd-ci.yml` | PRs, push to `main` | `PSD401/.github/.github/workflows/reusable-psd-ci.yml@main` |
-| `claude-review.yml` | PR opened/ready/reopened (skipped for Dependabot) | `reusable-claude-review.yml` (needs `id-token: write`) |
-| `license-check.yml` | PRs | `reusable-license-check.yml` |
-| `openwiki.yml` | manual, push to `main` ignoring `openwiki/**`, Monday 08:00 cron | `reusable-openwiki.yml`; refreshes this wiki |
+| `psd-ci.yml` | PRs, push to `main` | `PSD401/.github/.github/workflows/reusable-psd-ci.yml` pinned to `1aa5f5351a78b15f5c71668037f5d35b9613ae41` (`v1.0.0`) |
+| `claude-review.yml` | PR opened, synchronize (new pushes), ready for review, reopened (not Dependabot) | `reusable-claude-review.yml` (needs `id-token: write`) |
+| `claude-review.yml` job `claude-review-dependabot` | Dependabot PRs only | `reusable-claude-review-skip.yml` (no-op, same check name) |
+| `license-check.yml` | PRs | `reusable-license-check.yml` (same pin) |
+| `openwiki.yml` | manual, push to `main` ignoring `openwiki/**`, Monday 08:00 cron | `reusable-openwiki.yml` (same pin); refreshes this wiki. Caller grants only `contents: read` and `pull-requests: read` and passes the `BEDROCK_API_KEY` and `PSD_AUTOMATION_APP_PRIVATE_KEY` secrets; the reusable writes through the psd-automation App, not `GITHUB_TOKEN` |
+| `security-scan.yml` | PRs, push to `main`, Monday 09:00 cron, manual | `reusable-security-scan.yml` (same pin); the SHA pin is annotated `# v1.0.0` |
 
-Never edit workflows to bypass psd-ci. `.github/`, `.claude/`, `.mcp.json`, `CLAUDE.md`, `AGENTS.md` and `vendor/nexus/` require owner review via `.github/CODEOWNERS`. `.github/dependabot.yml` handles dependency updates; adding dependencies requires stating why in the PR body.
+The Dependabot split exists because the reusable review cannot receive `id-token: write` from a Dependabot run, and the skipped caller job would otherwise leave the required `claude-review / claude-review` check unreported. Keep the skip job's `name: claude-review` if you touch that file.
+
+Reusable workflows are pinned to a commit SHA, not a branch. To take a central change, bump the pin in each caller in one PR; `.github/dependabot.yml`'s `github-actions` ecosystem (weekly) is configured to propose these bumps.
+
+Never edit workflows to bypass psd-ci. `.github/`, `.claude/`, `.mcp.json`, `CLAUDE.md`, `AGENTS.md` and `vendor/nexus/` require owner review via `.github/CODEOWNERS`. `.github/dependabot.yml` opens weekly update PRs for the `github-actions` and `bun` ecosystems. Minor and patch bumps are grouped into one PR; major bumps are ignored (including all `typescript` majors), so they are scheduled migration work. Ignore rules do not suppress Dependabot security alerts. The `bun` ecosystem is deliberate: an npm-ecosystem update would edit `package.json` without `bun.lock`, which psd-ci's frozen-lockfile install correctly rejects. Adding dependencies requires stating why in the PR body.
 
 ## Commands
 
@@ -54,3 +60,5 @@ Branch + PR for every change, small and single-purpose. Body follows the org tem
 ## OpenWiki scope
 
 `.openwikiignore` keeps `fixtures/` (staff names/emails), `design/assets/photos/`, `design/*.dc.html` and `vendor/` out of generated wiki (DECISIONS #9). The repo is public (DECISIONS #3): everything committed is permanent.
+
+Agent instructions are split by file: `CLAUDE.md` is the context file, and its OpenWiki block points to `AGENTS.md`. `AGENTS.md` says the wiki is optional just-in-time context, that source and tests are authoritative, and that generated `openwiki/` pages should not be hand-edited: change source or docs and let the scheduled `openwiki.yml` refresh them. Both files are code-owned via CODEOWNERS.

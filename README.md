@@ -48,4 +48,4 @@ This repo follows [psd-dev-standards](https://github.com/psd401/psd-dev-standard
 
 ## Owner
 
-Kris Hagel (@krishagel), Technology Services, Peninsula School District. Security contact: see [SECURITY.md](https://github.com/psd401/.github/blob/main/SECURITY.md), inherited from the org `.github` repo.
+The CIO (@krishagel), Technology Services, Peninsula School District. Security contact: see [SECURITY.md](https://github.com/psd401/.github/blob/main/SECURITY.md), inherited from the org `.github` repo.

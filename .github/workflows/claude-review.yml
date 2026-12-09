@@ -2,7 +2,7 @@ name: Claude Review
 
 on:
   pull_request:
-    types: [opened, ready_for_review, reopened]
+    types: [opened, synchronize, ready_for_review, reopened]
 
 jobs:
   claude-review:
@@ -15,5 +15,15 @@ jobs:
     # `id-token: write` permission, which fails the run at startup before the
     # reusable workflow's own Dependabot guard can evaluate. Skip the call.
     if: github.actor != 'dependabot[bot]'
-    uses: PSD401/.github/.github/workflows/reusable-claude-review.yml@main
-    secrets: inherit
+    uses: PSD401/.github/.github/workflows/reusable-claude-review.yml@fee7c33b6f3f1d4cb522d9a1241862da643d3874 # v1.23.0
+    secrets:
+      BEDROCK_API_KEY: ${{ secrets.BEDROCK_API_KEY }}
+  # Dependabot PRs aren't reviewed, but production repos require a
+  # `claude-review / claude-review` check, and the skipped job above reports
+  # only `claude-review`. This job has the same name and calls a no-op
+  # reusable, so the required context passes (PSD401/.github#27).
+  claude-review-dependabot:
+    name: claude-review
+    permissions: {}
+    if: github.actor == 'dependabot[bot]'
+    uses: PSD401/.github/.github/workflows/reusable-claude-review-skip.yml@fee7c33b6f3f1d4cb522d9a1241862da643d3874 # v1.23.0
