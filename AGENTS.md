@@ -19,9 +19,9 @@ The athletics platform for Peninsula School District: the district hub at `athle
 ## Stack
 
 - Next.js 16 (App Router) · React 19 · TypeScript (strict, `noUncheckedIndexedAccess`) — from `template-nextjs-app`
-- Vitest 4 + @testing-library/react (jsdom) · ESLint flat config · Playwright + axe for smoke and accessibility (add in Phase 1)
-- To choose and record in `docs/PLAN.md`: Postgres with a typed ORM (migrations committed), S3-compatible photo storage, Auth.js with Google limited to `psd401.net`, a job runner for the Arbiter sync and alerts, the official TypeScript MCP SDK.
-- Hosting: AWS `us-west-2`, not yet confirmed. Don't provision anything or add IaC until it is.
+- Vitest 4 + @testing-library/react (jsdom) · ESLint flat config · Playwright + axe for smoke and accessibility (`e2e/`; first run: `bunx playwright install chromium`)
+- Chosen in `docs/PLAN.md` §2: Postgres + Drizzle ORM (SQL migrations in `drizzle/`; PGlite in process when `DATABASE_URL` is unset), S3 for photos (Phase 5), Better Auth with Google limited to `psd401.net`, scheduled job handlers in `jobs/` (Phase 3), the official TypeScript MCP SDK (Phase 7).
+- Hosting: AWS (confirmed 2026-10-09), infrastructure as code in Terraform (the PSD standard). Region `us-west-2` is assumed (QUESTIONS 26). Never apply Terraform or provision anything without the owner's go-ahead.
 
 ## Commands (exact)
 
@@ -32,6 +32,10 @@ bun run build        # production build — must pass before PR
 bun run test         # vitest run (CI gate; a zero-test repo fails psd-ci)
 bun run lint         # eslint . — includes test-quality rules
 bun run typecheck    # tsc --noEmit
+bun run test:e2e     # next build + Playwright + axe (desktop and 390px); not in psd-ci yet (QUESTIONS 18), paste output in PRs
+bun run db:generate  # drizzle-kit: write a new SQL migration in drizzle/ after editing lib/db/schema.ts
+bun run db:migrate   # apply migrations to DATABASE_URL (without it, the app uses in-memory PGlite and migrates itself)
+bun run db:seed      # load fixtures/ into DATABASE_URL (the in-memory dev database seeds itself)
 ```
 
 Always `bun run test` (the package script), never bare `bun test` (bun's own runner).
@@ -39,10 +43,15 @@ Always `bun run test` (the package script), never bare `bun test` (bun's own run
 ## Map
 
 - `app/` — App Router routes. Planned: `/` hub, `/ghh`, `/phs`, `/studio`, `/mcp`.
-- `components/` — shared components, colocated `*.test.tsx` beside each.
+- `components/` — shared components, colocated `*.test.tsx` beside each. Public-site components in `components/athletics/`.
+- `styles/themes.css` — the only place raw colors live: school palettes and `--ath-*` theme tokens (`data-school="hub|ghh|phs"`) over Nexus tokens.
+- `lib/db/schema.ts` — the data model; `drizzle/` — committed migrations (never edit one; generate a new one).
 - `design/` — approved comps (`*.dc.html`) and `assets/` (logos, photos). Reference only; the app doesn't import from here.
 - `docs/` — `SPEC.md`, `BRAND.md`, `KICKOFF.md`, `DECISIONS.md`, `QUESTIONS.md` (`PLAN.md` arrives in Phase 1).
-- `fixtures/fall-2026-snapshot.json` — real fall 2026 games, records and school facts; seed data.
+- `fixtures/fall-2026-snapshot.json` — real fall 2026 games, records and school facts; `fixtures/school-content.json` — honors for the titles bands. Loaded by `lib/db/seed.ts`.
+- `lib/photos/` — photo ingest (`sharp`: strips all metadata), storage (local `.data/photos` now, S3 later), albums, holds and reports. Files are served only through `app/media/[photo]/[size]`.
+- `lib/auth/` — Better Auth (Google, `psd401.net` only; the rule is `domain.ts`). Local secrets: `scripts/with-keychain.sh bun run dev`.
+- `infra/` — Terraform for AWS (`modules/athletics`, `envs/prod`); see `infra/README.md`. Never run `terraform apply` locally.
 - `vendor/nexus/` — read-only copy of Nexus from `psd-dev-standards`. Never edit.
 - `.github/workflows/` — thin callers of `PSD401/.github` reusable workflows. Never add CI logic here.
 
@@ -50,7 +59,7 @@ Always `bun run test` (the package script), never bare `bun test` (bun's own run
 
 - **WCAG 2.1 AA:** 4.5:1 text contrast, 44px targets, keyboard and screen reader support, real `<button>`/`<a>`/`<label>`, reduced motion respected. Every published photo needs an image description.
 - **Permissions live on the server, in one module,** shared by the web app and the MCP server. Coaches publish their own teams; ADs can edit or take down anything at their schools; only the district AD posts to official social accounts; agents never exceed the person who connected them.
-- **Every change is audited** (`AuditLog`) with an undo window. Agents propose; people publish.
+- **Every change is audited** (`AuditLog`) with an undo window, including changes made by a person's AI assistant over MCP, which can do exactly what that person can and nothing more (DECISIONS 112).
 - **Arbiter is the source of truth.** Never write to it. Never invent schedule data; show unknown values as unknown.
 - **Student privacy:** strip photo location data, follow directory-information rules for names, hold photos with opted-out jersey numbers, never use face recognition, never expose student contact, medical or eligibility data (including through MCP). No student records in the repo, fixtures, tests or logs.
 - **Secrets** never go in the repo or in `.env` files in synced folders: macOS Keychain locally, AWS Secrets Manager in the cloud (standards/04, rule 15a).
