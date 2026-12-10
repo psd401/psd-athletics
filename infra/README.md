@@ -1,5 +1,9 @@
 # infra/ — AWS for psd-athletics (Terraform)
 
+> Values in angle brackets (`<aws-account-id>`) stand in for internal names and addresses
+> (standards/22 Part E). This repo is not private, so it keeps no `docs/restricted/`;
+> the values are with each system's owner.
+
 Terraform per `psd-dev-standards/standards/08-iac.md` v0.2 (psd401/psd-dev-standards#42). **Applied 2026-10-09** (bootstrap and `envs/prod`), by Claude Code with Hagel approving each plan before its apply (DECISIONS 116). From here, CI applies through the OIDC role after a human approves the plan (standards/08 PR flow).
 
 ```
@@ -10,7 +14,7 @@ infra/
   .tflint.hcl          tflint with the AWS ruleset
 ```
 
-**Account:** the district account shared with psd401-prr and psd-eoc, `338414773271`, in `us-west-2` (Hagel, 2026-10-09). The app has its own VPC, so it shares no subnets or route tables with those apps.
+**Account:** the district account shared with psd401-prr and psd-eoc, `<aws-account-id>`, in `us-west-2` (Hagel, 2026-10-09). The app has its own VPC, so it shares no subnets or route tables with those apps.
 
 ## What it builds (DECISIONS 107)
 
@@ -38,7 +42,7 @@ The org's reusable IaC workflow (phase 6 plan, `reusable-iac-checks.yml`) doesn'
 ## First apply (done 2026-10-09; kept as the record of how)
 
 1. Create the state bucket once:
-   1. In `infra/bootstrap`, run `terraform init` and `terraform apply` with local state. This creates `psd-athletics-tofu-state-338414773271`, following prr's tofu-state bucket.
+   1. In `infra/bootstrap`, run `terraform init` and `terraform apply` with local state. This creates `psd-athletics-tofu-state-<aws-account-id>`, following prr's tofu-state bucket.
    2. Add a `backend "s3"` block pointing at that bucket (key `bootstrap/terraform.tfstate`).
    3. Run `terraform init -migrate-state` so the bucket holds its own state.
 

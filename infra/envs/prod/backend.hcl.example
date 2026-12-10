@@ -1,5 +1,5 @@
 # CI writes backend.hcl (git-ignored) and runs `terraform init -backend-config=backend.hcl`.
 # The bucket comes from infra/bootstrap (applied once), following psd401-prr's tofu-state bucket.
-bucket = "psd-athletics-tofu-state-338414773271"
+bucket = "psd-athletics-tofu-state-<aws-account-id>"
 key    = "psd-athletics/prod/terraform.tfstate"
 region = "us-west-2"
