@@ -1,7 +1,6 @@
 variable "aws_account_id" {
-  description = "The AWS account this environment lives in: the district account shared with psd401-prr and psd-eoc (Hagel, 2026-10-09). Plans refuse to run against any other."
+  description = "The AWS account this environment lives in: the district account shared with psd401-prr and psd-eoc (Hagel, 2026-10-09). Plans refuse to run against any other. No default: this repo is public, so the id comes from terraform.tfvars (git-ignored) or -var."
   type        = string
-  default     = "338414773271"
   validation {
     condition     = can(regex("^[0-9]{12}$", var.aws_account_id))
     error_message = "A 12-digit AWS account ID."
@@ -45,9 +44,8 @@ variable "route53_zone_id" {
 }
 
 variable "sms_origination_identity_arn" {
-  description = "psd-eoc's End User Messaging pool or phone-number ARN, shared for text alerts (DECISIONS 114). Null keeps texting off."
+  description = "psd-eoc's End User Messaging pool or phone-number ARN, shared for text alerts (DECISIONS 114). Set it to null to keep texting off. No default: the ARN names the AWS account and this repo is public, so it comes from terraform.tfvars (git-ignored) or -var."
   type        = string
-  default     = "arn:aws:sms-voice:us-west-2:338414773271:pool/pool-523bd2d550b44c329698f1400ba9032d"
 }
 
 variable "alarm_email" {
