@@ -251,7 +251,8 @@ League: Puget Sound League, https://www.pugetsoundleague.org/.
 117. **The AWS account id leaves the repo** (Hagel, 2026-12-13; psd-dev-standards 22 Part E: a public repo carries no cloud account id).
    - `aws_account_id` (envs/prod and bootstrap) and `sms_origination_identity_arn` (envs/prod) have no default. Whoever runs Terraform sets them in a git-ignored `terraform.tfvars` (see `terraform.tfvars.example`) or with `-var`; a plan without them stops and asks rather than changing anything. `sms_origination_identity_arn = null` still keeps texting off.
    - The bootstrap's backend bucket is passed at init: `terraform init -backend-config="bucket=psd-athletics-tofu-state-<aws-account-id>"`.
-   - Docs say `<aws-account-id>`. Earlier commits still hold the id; history is not rewritten for it.
+   - Docs say `<aws-account-id>`; entries 113, 115 and 116 now carry the placeholder in place of the id, and say nothing else differently.
+   - **Git history keeps the id; accepted risk** (Kris Hagel, CIO and owner of this repo, 2026-12-13). His ruling for the 2026-12-13 restricted-data cleanup: history is rewritten only for student data and secrets. psd-dev-standards standards/22 Part E row 42 ("restricted detail already in a repo's git history") is not ruled yet; if it is ruled otherwise, this entry is revisited. An account id is not a credential: it grants nothing by itself.
 
 ## 2026-11-26 — Dependabot auto-merge
 

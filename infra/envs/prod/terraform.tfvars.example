@@ -1,6 +1,6 @@
 # Copy to terraform.tfvars (git-ignored) or pass as -var in CI.
 # The shared district account (DECISIONS 113). Required: no default, since this repo is public.
-aws_account_id = "<aws-account-id>"
+aws_account_id = "<aws-account-id>" # replace before use: the 12-digit check refuses the placeholder
 alarm_email = "athletics-alarms@psd401.net"
 # psd-eoc's End User Messaging pool, shared for text alerts (DECISIONS 114). Required; null keeps texting off.
 sms_origination_identity_arn = "arn:aws:sms-voice:us-west-2:<aws-account-id>:pool/<pool-id>"
