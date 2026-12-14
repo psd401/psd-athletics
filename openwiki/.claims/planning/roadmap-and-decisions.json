@@ -1,0 +1,360 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:30c001f05d82ae72d68c6268a86586ef89b18331a5c06390e7a7ce622a5607de",
+  "claims": [
+    {
+      "id": "claim_4b7bda85c2c7449d9693ce69852827be",
+      "statement": "Phases 1 and 2 are built: the public hub, school, schedule, team, game-day, staff and families pages read seeded database content, and the build does not read live Arbiter data.",
+      "evidence": [
+        {
+          "resource": "repo://app/page.tsx",
+          "version": "repo-file-v1:sha256:3047cb28efe9e8f7e6f408bfacad9a673b89eac0a79d74edbbe635d66ae19675"
+        },
+        {
+          "resource": "repo://docs/PLAN.md",
+          "version": "repo-file-v1:sha256:ab5db14b0f04b9b2daa7fb7117ce89974a02a6afaa5d1df68de0d5cf5d0011a8"
+        },
+        {
+          "resource": "repo://scripts/seed.ts",
+          "version": "repo-file-v1:sha256:f1727810f0be8ad2c20194208959106a2bff0d628970a8ed9df94b4bb3a1a6a3"
+        }
+      ]
+    },
+    {
+      "id": "claim_c5cc879640b24cf98c0813958bf3278f",
+      "statement": "Phase 3 (Arbiter sync) is not implemented: the repository has no Arbiter client or change-diff code, the only job is jobs/deliver-alerts.ts, and the schedule_change table defined in the plan is absent from the Drizzle schema.",
+      "evidence": [
+        {
+          "resource": "repo://docs/PLAN.md",
+          "version": "repo-file-v1:sha256:ab5db14b0f04b9b2daa7fb7117ce89974a02a6afaa5d1df68de0d5cf5d0011a8"
+        },
+        {
+          "resource": "repo://jobs/deliver-alerts.ts",
+          "version": "repo-file-v1:sha256:b57ddd3bd6da52a6db756b22100c87a80a9cee5f1536184ebd99314ca47f7bb9"
+        },
+        {
+          "resource": "repo://lib/db/schema.ts",
+          "version": "repo-file-v1:sha256:68c47740c76af232ded33c499c515eb7bfd2fc79995a1747bd8b3f9c0c841e6e"
+        }
+      ]
+    },
+    {
+      "id": "claim_ca17fbb1a89b4b12b0de0137c0c0efbe",
+      "statement": "Every Studio and MCP action is authorized by the single can(actor, action, scope) function in lib/permissions, and each change writes an audit row with before and after snapshots that can be undone within 30 minutes.",
+      "evidence": [
+        {
+          "resource": "repo://docs/DECISIONS.md",
+          "version": "repo-file-v1:sha256:4410870877c68840128c43b604b16b3e6df2ae91369e350b83600dcedf1b2c62"
+        },
+        {
+          "resource": "repo://lib/audit/index.ts",
+          "version": "repo-file-v1:sha256:6a6e0be6fc7cf3a47561229cb80a0ece23bd90c035e386769827e2ae5f7088d7"
+        },
+        {
+          "resource": "repo://lib/permissions/index.ts",
+          "version": "repo-file-v1:sha256:1afdf153681e6700373073f18e07e5fa4d2a0ca574816900c3812771346bf926"
+        }
+      ]
+    },
+    {
+      "id": "claim_77c83690a895412ca049a98bf059cef4",
+      "statement": "Assistant coaches gain story and album publishing only when the team's head coach has set the publish rule (assistantsMayPublish), and an agent connection carries exactly the grants of the person who connected it.",
+      "evidence": [
+        {
+          "resource": "repo://docs/DECISIONS.md",
+          "version": "repo-file-v1:sha256:4410870877c68840128c43b604b16b3e6df2ae91369e350b83600dcedf1b2c62"
+        },
+        {
+          "resource": "repo://lib/permissions/index.ts",
+          "version": "repo-file-v1:sha256:1afdf153681e6700373073f18e07e5fa4d2a0ca574816900c3812771346bf926"
+        },
+        {
+          "resource": "repo://lib/permissions/load-actor.test.ts",
+          "version": "repo-file-v1:sha256:74441f87a053c6c8b8d0e5e510a65fe9d7da9a8139da0de2ae1ac1daba1e6483"
+        }
+      ]
+    },
+    {
+      "id": "claim_20c00b41c6ba46979e2435a28e9caf8d",
+      "statement": "Public content is draft-then-publish: stories and roster entries stay invisible to the public until published, and public queries return only published rows, so unpublished roster entries never appear on team pages.",
+      "evidence": [
+        {
+          "resource": "repo://lib/data/queries.ts",
+          "version": "repo-file-v1:sha256:1c106cec070bc60475d2b2fab368af63528f2dbfaad6493e5d67002bc62f8a2c"
+        },
+        {
+          "resource": "repo://lib/studio/stories.ts",
+          "version": "repo-file-v1:sha256:7973a0630865b538c6442a3111be8ae22b9e3434155af53985450dbc1e0a7fd4"
+        },
+        {
+          "resource": "repo://lib/studio/team-content.ts",
+          "version": "repo-file-v1:sha256:5ee6ff1617d90d456df7445da7707998931dd2906ff29454bba0cdfdce98036c"
+        }
+      ]
+    },
+    {
+      "id": "claim_9c2161e6be03469f9df124244c671a67",
+      "statement": "Uploaded photos are re-encoded with sharp, which drops EXIF, XMP, IPTC and location metadata; the camera's original file is not kept, which departs from SPEC §7 by decision (DECISIONS 86).",
+      "evidence": [
+        {
+          "resource": "repo://docs/DECISIONS.md",
+          "version": "repo-file-v1:sha256:4410870877c68840128c43b604b16b3e6df2ae91369e350b83600dcedf1b2c62"
+        },
+        {
+          "resource": "repo://lib/photos/ingest.ts",
+          "version": "repo-file-v1:sha256:9f1d6ab7741ab056eca0926fe808a1df53e4e86a4040e22d33d171f6dadde0f2"
+        }
+      ]
+    },
+    {
+      "id": "claim_de0f5ff190de40bc9be0f469acb180d1",
+      "statement": "Photo bytes are served only by app/media/[photo]/[size], which never serves the original; a photo is public only when its album is published and the photo is neither held nor hidden, and public responses are cached for five minutes.",
+      "evidence": [
+        {
+          "resource": "repo://app/media/%5Bphoto%5D/%5Bsize%5D/route.test.ts",
+          "version": "repo-file-v1:sha256:84d91ab33e65085b928c038cbfacc7fa733a5c02d325a3ef4e7f4b5d7675bfa4"
+        },
+        {
+          "resource": "repo://app/media/%5Bphoto%5D/%5Bsize%5D/route.ts",
+          "version": "repo-file-v1:sha256:41395f37bb50e1f06eb6b14ad31c9b071a12209f19d324ceff2118ba6f2cfeae"
+        },
+        {
+          "resource": "repo://lib/photos/albums.ts",
+          "version": "repo-file-v1:sha256:b513a738e4bc4df30c0318ea78e95c95eb8de0217b19369653f43d186058390d"
+        }
+      ]
+    },
+    {
+      "id": "claim_cbd65877870a4ca39a3af087ce0ef7f3",
+      "statement": "Publishing an album is refused until every ready photo has an image description, and the photo table has a database check (photo_published_has_alt) that rejects published photos with blank alt text.",
+      "evidence": [
+        {
+          "resource": "repo://drizzle/0000_initial_schema.sql",
+          "version": "repo-file-v1:sha256:1c3b351aa6ff391e0ae63260ef994468d8ba76629150521857f47255ec6d8783"
+        },
+        {
+          "resource": "repo://lib/db/schema.ts",
+          "version": "repo-file-v1:sha256:68c47740c76af232ded33c499c515eb7bfd2fc79995a1747bd8b3f9c0c841e6e"
+        },
+        {
+          "resource": "repo://lib/photos/albums.ts",
+          "version": "repo-file-v1:sha256:b513a738e4bc4df30c0318ea78e95c95eb8de0217b19369653f43d186058390d"
+        }
+      ]
+    },
+    {
+      "id": "claim_d306d6420d59490db1776d1078aba634",
+      "statement": "Alert messages are queued in the alert_message outbox and drained by jobs/deliver-alerts.ts, which honors Pacific quiet hours; nothing in the application calls queueGameChange or queueFinal outside tests, so change and final alerts are not sent yet.",
+      "evidence": [
+        {
+          "resource": "repo://jobs/deliver-alerts.ts",
+          "version": "repo-file-v1:sha256:b57ddd3bd6da52a6db756b22100c87a80a9cee5f1536184ebd99314ca47f7bb9"
+        },
+        {
+          "resource": "repo://lib/alerts/alerts.test.ts",
+          "version": "repo-file-v1:sha256:9f3c9c73296ee8e5f99a656529e329d2a1770400617f6eb361c5a1f7476d0c88"
+        },
+        {
+          "resource": "repo://lib/alerts/outbox.ts",
+          "version": "repo-file-v1:sha256:275ff8b3886ef0d85bd3603670111bc340b65d06201ebd66f361c11ad5b4288e"
+        }
+      ]
+    },
+    {
+      "id": "claim_b1bfbaa6de0c4a6eba08b5c3c5fe88bc",
+      "statement": "Text alerts stay off until athletics has its own carrier registration: texts are sent through psd-eoc's shared End User Messaging pool and sms_origination_identity_arn has no default, so texting is disabled unless it is set.",
+      "evidence": [
+        {
+          "resource": "repo://docs/DECISIONS.md",
+          "version": "repo-file-v1:sha256:4410870877c68840128c43b604b16b3e6df2ae91369e350b83600dcedf1b2c62"
+        },
+        {
+          "resource": "repo://infra/README.md",
+          "version": "repo-file-v1:sha256:e427343e55423a1c5e48e9f056e66fb78eef6638e386975a3251618b9ddab569"
+        }
+      ]
+    },
+    {
+      "id": "claim_ec4615cbe2ce4f1aa239363acd3edd38",
+      "statement": "The MCP server at /mcp exposes seven tools, and psd_athletics_content_publish publishes a story, roster entries or a draft feed post when the connected person is allowed to; this supersedes the earlier never-publish and dry-run-by-default rules (DECISIONS 109 and 112).",
+      "evidence": [
+        {
+          "resource": "repo://docs/DECISIONS.md",
+          "version": "repo-file-v1:sha256:4410870877c68840128c43b604b16b3e6df2ae91369e350b83600dcedf1b2c62"
+        },
+        {
+          "resource": "repo://lib/mcp/server.test.ts",
+          "version": "repo-file-v1:sha256:4365415074155bfa8084cb1dd358f3ffe9e9f05dfb2f64118e82f5be4f97dcfc"
+        },
+        {
+          "resource": "repo://lib/mcp/server.ts",
+          "version": "repo-file-v1:sha256:35e4bb18917203ac1cfad5581dbb94a2d9b5cfc2039ed38089ad3413d95a1d95"
+        }
+      ]
+    },
+    {
+      "id": "claim_f5212f3bd62e44e7b2a4c31aa172d6d4",
+      "statement": "Studio sign-in is limited to verified psd401.net accounts by a domain rule that rejects subdomains, look-alike domains and unverified emails, and Better Auth sign-up is disabled, so person rows come only from an AD invitation or a Google sign-in.",
+      "evidence": [
+        {
+          "resource": "repo://docs/DECISIONS.md",
+          "version": "repo-file-v1:sha256:4410870877c68840128c43b604b16b3e6df2ae91369e350b83600dcedf1b2c62"
+        },
+        {
+          "resource": "repo://lib/auth/domain.ts",
+          "version": "repo-file-v1:sha256:c1ddf49a17f1544f1a431085cfcbe262a83e49eb8f661e9f22ea38a59fe3ff42"
+        },
+        {
+          "resource": "repo://lib/auth/server.ts",
+          "version": "repo-file-v1:sha256:a8b3dc9a2bd3f771c5d1776aa7048bb4210baee790af14f1733d2995bcced18d"
+        }
+      ]
+    },
+    {
+      "id": "claim_d835d3ee05374cf497862ee13dd4b670",
+      "statement": "Production AWS infrastructure (ECS Fargate, single-AZ RDS PostgreSQL, S3, SES and the WAF-protected ALB) was applied on 2026-10-09, but Google sign-in cannot work until real Google OAuth credentials replace the placeholder secrets (QUESTIONS 17).",
+      "evidence": [
+        {
+          "resource": "repo://docs/DECISIONS.md",
+          "version": "repo-file-v1:sha256:4410870877c68840128c43b604b16b3e6df2ae91369e350b83600dcedf1b2c62"
+        },
+        {
+          "resource": "repo://docs/QUESTIONS.md",
+          "version": "repo-file-v1:sha256:6fc353c5d035691252745b15afa908cbaa57a2f39fb1db5b83b8585b3ab577a0"
+        },
+        {
+          "resource": "repo://infra/README.md",
+          "version": "repo-file-v1:sha256:e427343e55423a1c5e48e9f056e66fb78eef6638e386975a3251618b9ddab569"
+        }
+      ]
+    },
+    {
+      "id": "claim_bc27db529fb74fca9c2064edab7a1a50",
+      "statement": "The AWS account id was removed from the repository on 2026-12-13: aws_account_id and sms_origination_identity_arn have no default, so Terraform must be given them outside git, and the id remains in git history as an accepted risk.",
+      "evidence": [
+        {
+          "resource": "repo://docs/DECISIONS.md",
+          "version": "repo-file-v1:sha256:4410870877c68840128c43b604b16b3e6df2ae91369e350b83600dcedf1b2c62"
+        },
+        {
+          "resource": "repo://infra/README.md",
+          "version": "repo-file-v1:sha256:e427343e55423a1c5e48e9f056e66fb78eef6638e386975a3251618b9ddab569"
+        }
+      ]
+    },
+    {
+      "id": "claim_34b99298767c4359b6660d301ee1774a",
+      "statement": "The repository is public, so student data and secrets must never be committed; the publication checklist was passed and student photos are cleared for use (DECISIONS 3 and 12).",
+      "evidence": [
+        {
+          "resource": "repo://docs/DECISIONS.md",
+          "version": "repo-file-v1:sha256:4410870877c68840128c43b604b16b3e6df2ae91369e350b83600dcedf1b2c62"
+        }
+      ]
+    },
+    {
+      "id": "claim_a1207394318742d38ea2e39bad39150e",
+      "statement": "Missing data is shown as missing rather than invented: ticket, watch and directions controls, stories sections and alert forms appear only when their data or phase exists, and the schedule is never filled from guesses (DECISIONS 15 and PLAN §4).",
+      "evidence": [
+        {
+          "resource": "repo://docs/DECISIONS.md",
+          "version": "repo-file-v1:sha256:4410870877c68840128c43b604b16b3e6df2ae91369e350b83600dcedf1b2c62"
+        },
+        {
+          "resource": "repo://docs/PLAN.md",
+          "version": "repo-file-v1:sha256:ab5db14b0f04b9b2daa7fb7117ce89974a02a6afaa5d1df68de0d5cf5d0011a8"
+        }
+      ]
+    },
+    {
+      "id": "claim_f5d284aa149e4b519d77d25750a6e7f2",
+      "statement": "A Playwright and axe E2E suite exists in e2e/ (about 19 spec files), but no workflow runs it: psd-ci only calls the org reusable workflow, so a merge-blocking E2E gate is still pending the proposal in docs/proposals/e2e-ci.md (QUESTIONS 18).",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/psd-ci.yml",
+          "version": "repo-file-v1:sha256:c49a1c68d4048f44665a67d27c69bcf26997c9932bc1b546d04f71c701c50be1"
+        },
+        {
+          "resource": "repo://docs/proposals/e2e-ci.md",
+          "version": "repo-file-v1:sha256:e0088f1ecc90067e840aa9a8f6ce83814c73b63cc55371b063cc830229fe50d1"
+        },
+        {
+          "resource": "repo://e2e/smoke.spec.ts",
+          "version": "repo-file-v1:sha256:4abc0a32eea27b20e3d610c86c6986b720c1a7722f4e5ae254274e16f5794a86"
+        }
+      ]
+    },
+    {
+      "id": "claim_b6c2bcde266e472b901906c65768e26c",
+      "statement": "The Dependabot auto-merge workflow enables auto-merge without human approval only for patch development-dependency updates and patch or minor bumps of PSD401/.github reusable-workflow pins, gated on required checks; every other pull request still needs a person's approval (2026-11-26 decision).",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/dependabot-auto-merge.yml",
+          "version": "repo-file-v1:sha256:eecc38129b177e531623db82cb2afd3478f7841fcfd75574c26e7a8acdd8cbf1"
+        },
+        {
+          "resource": "repo://docs/DECISIONS.md",
+          "version": "repo-file-v1:sha256:4410870877c68840128c43b604b16b3e6df2ae91369e350b83600dcedf1b2c62"
+        }
+      ]
+    },
+    {
+      "id": "claim_40246b5396754df58531559a8f07ad2b",
+      "statement": "The stack decisions are one Next.js app, Postgres with Drizzle and committed SQL migrations, an in-process PGlite database when DATABASE_URL is unset, and Better Auth instead of Auth.js (DECISIONS 4, 13 and 14).",
+      "evidence": [
+        {
+          "resource": "repo://docs/DECISIONS.md",
+          "version": "repo-file-v1:sha256:4410870877c68840128c43b604b16b3e6df2ae91369e350b83600dcedf1b2c62"
+        },
+        {
+          "resource": "repo://docs/PLAN.md",
+          "version": "repo-file-v1:sha256:ab5db14b0f04b9b2daa7fb7117ce89974a02a6afaa5d1df68de0d5cf5d0011a8"
+        },
+        {
+          "resource": "repo://lib/auth/server.ts",
+          "version": "repo-file-v1:sha256:a8b3dc9a2bd3f771c5d1776aa7048bb4210baee790af14f1733d2995bcced18d"
+        },
+        {
+          "resource": "repo://lib/data/db.ts",
+          "version": "repo-file-v1:sha256:926573aec868a626b5d3d5a36def71e8a3b144ac92c2d7fbd6402d154a830568"
+        }
+      ]
+    },
+    {
+      "id": "claim_4967610aee0945848454e8d27ef412b5",
+      "statement": "Phase 8 (migration and launch) has not started: the repository contains no content import for school sites or PlayOn, and its scripts are limited to migrate, seed, job runner and keychain helpers.",
+      "evidence": [
+        {
+          "resource": "repo://docs/PLAN.md",
+          "version": "repo-file-v1:sha256:ab5db14b0f04b9b2daa7fb7117ce89974a02a6afaa5d1df68de0d5cf5d0011a8"
+        },
+        {
+          "resource": "repo://scripts/db-migrate.ts",
+          "version": "repo-file-v1:sha256:23d516d80ce5794110d000222c203fcb8cf3271d7a5725fef904cccb85afd8d3"
+        },
+        {
+          "resource": "repo://scripts/seed.ts",
+          "version": "repo-file-v1:sha256:f1727810f0be8ad2c20194208959106a2bff0d628970a8ed9df94b4bb3a1a6a3"
+        }
+      ]
+    },
+    {
+      "id": "claim_a6a4faea676b4d29b2b44ca5a0171a21",
+      "statement": "Decisions that change build behavior are recorded in docs/DECISIONS.md, and open district questions are recorded in docs/QUESTIONS.md, both in the same pull request as the change.",
+      "evidence": [
+        {
+          "resource": "repo://docs/DECISIONS.md",
+          "version": "repo-file-v1:sha256:4410870877c68840128c43b604b16b3e6df2ae91369e350b83600dcedf1b2c62"
+        },
+        {
+          "resource": "repo://docs/QUESTIONS.md",
+          "version": "repo-file-v1:sha256:6fc353c5d035691252745b15afa908cbaa57a2f39fb1db5b83b8585b3ab577a0"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.9.0",
+    "at": "2026-12-14T08:19:45.764Z"
+  }
+}

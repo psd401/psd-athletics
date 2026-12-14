@@ -1,0 +1,218 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:4da631d6d5d4dcfaa5a530e55b8cc8d5f43bb266f269c4477aa6d5372bc611ed",
+  "claims": [
+    {
+      "id": "claim_1ae6fa5a2dfc4244beb45881ba1f764c",
+      "statement": "The app selects its database from environment variables in this order: DATABASE_URL first, then the RDS settings (DATABASE_HOST, DATABASE_NAME and DATABASE_SECRET_ARN together), and otherwise no target, which means the in-memory database is used.",
+      "evidence": [
+        {
+          "resource": "repo://lib/db/postgres.test.ts#L1-L17",
+          "version": "repo-lines-v1:sha256:ee120640f48cccce351a002a70318601435c5208a946b9a57df35115dbb22131:eyJzZWxlY3RlZExpbmVDb3VudCI6MTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRjZDBkMmE3MjMxZTI2OTRjODhjZGQ1NWNlZTE1OGRmMjUxOTg0YTc5ZjQ0YTUyNTgwYTI3YmUwOWQ5NmIyN2YiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjBlYjBjN2JlZDdmNjgwZTkyMjAzNWRjZWYxMWZhMDljZTY2NGNkN2E4Y2FiZjVhMTkyNThmZWQ4ODYxNGY1YjgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjFlNTU0NTY4YTAyOTk5MTVlYmMwMDNlMmEzY2I3NmU3NDFlZjUzYWFkNWY5OTY3N2FlNzI4NWM1ZTJhMWIyOTMifQ"
+        },
+        {
+          "resource": "repo://lib/db/postgres.ts#L18-L30",
+          "version": "repo-lines-v1:sha256:c386d006f15868a74d5f8c3436bcb7d603ce9684c696bd11df6f0446a5f467d4:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNiZWFlZGFiNWUwZTkzNGViYzE0ZTMzYThkYmRhM2ZjMDU2YzdhZGMyYzUwNjU1NzY4NTI4MGM5YTRmNmRmNTIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQzZDg4NjljYmEyMjJlMDAwM2IwZjI1YmExODMxM2I1Nzc3YTU1MDkxZDdmZjE4NjA5OTZkODg3NzY1OTI0ODgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImRiODMzNGMwYzAzZjQxZjZkMzgxZmQzNTU2NDI2ZDk4OTFiZDVkMmE2MWI2YmU4YTAwMTEwZjU3YTRiYmQxOGEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjVjZGRjMjM1MGM2YmM3M2UzZjJkNjVlOWUwMzVkMWQ0NjA0NTFiYjJkOWMzOThkOGMzMjJjYjU3NjdhMTBiYjQifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_29815766cdfb4e76bf28eddafebe1915",
+      "statement": "When no database is configured, getDb creates a fresh in-memory PGlite database, applies every migration from the drizzle/ folder, and runs the seed once per process; that database is not persisted, so a dev server restart starts empty and is migrated and seeded again.",
+      "evidence": [
+        {
+          "resource": "repo://lib/db/client.ts#L1-L56",
+          "version": "repo-lines-v1:sha256:972eac6f4476395de0bec8e268eed02d5a0588f5bfe4407564e033c8eef25fd7:eyJzZWxlY3RlZExpbmVDb3VudCI6NTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjkyYjRjMDAxZjgzOWQxYTZlM2NmNzY1MDY4YjU0ZWIzZGI3NWUxOGYyODQ3MTAzZjA2OWEzNWJhZGQyZDBjM2MiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_847bc8236c9f4997a4d35fefb2f69452",
+      "statement": "appDb, used by pages and route handlers, seeds the in-memory database from the fixtures on first use and additionally seeds the made-up dev people when development sign-in is enabled.",
+      "evidence": [
+        {
+          "resource": "repo://lib/data/db.ts#L1-L16",
+          "version": "repo-lines-v1:sha256:926573aec868a626b5d3d5a36def71e8a3b144ac92c2d7fbd6402d154a830568:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY3YWJjZjM3ODFjN2ZiMDdiNGEzZWVkNzZlMmE2N2U0M2I0YWViMTQ1MWUxNmQxMzZjMjBmMjRlNGJhMDQxNTIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_24a2ca10553e4ba6a60897be3fccd59f",
+      "statement": "Development password sign-in and the made-up dev people are enabled only when ATHLETICS_DEV_SIGN_IN is 1, the base URL host is localhost or 127.0.0.1, and neither DATABASE_URL nor DATABASE_HOST is set, so setting a real database turns development sign-in off.",
+      "evidence": [
+        {
+          "resource": "repo://lib/auth/dev.ts#L1-L22",
+          "version": "repo-lines-v1:sha256:499e27bd99ffe2ab9515c4cdfe5354bb7caec1b1e0c547e71f6444f06e1af87e:eyJzZWxlY3RlZExpbmVDb3VudCI6MjIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU5MTRmMTk0OGNmNmQ2Njk2NTFlZWU3ZDc4NGFmNzE1ODhhZDU1ZThkNmJmYjY4MGVjY2VlYmZlZTg4OTkyZGUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3ZTU3ODhkNWQ5ZDczZDI0YTgxZGJjMGE1YTc0YmZhODJjOWMzYjNhZjk5ZTUyYWY3OTZlOTBiNDY4YThhM2QiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjVkNWRlZTgxOGViZDViYWJlNjg3NzQzM2RlNDYxN2Y2OGZmZTQwNGU5YmFlYWJjMGVlMTc3YjQwNTFjYjllYzkifQ"
+        },
+        {
+          "resource": "repo://lib/auth/server.ts#L1-L45",
+          "version": "repo-lines-v1:sha256:670f84e3e00dcccc67e963e2bfabb4f01574398c4aa582bbbcced9c129d9821e:eyJzZWxlY3RlZExpbmVDb3VudCI6NDUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE3YjIxYTlkZGYyNGFiMTUyMTkyMGY2Mzg4ZjFkMzJkZTgyMDkyZjM3ZmEzM2QxN2U1NGVjNzU2NjFiYzE2MTgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjEzZDE3ODhkZmU5OTQwY2EwNjU5MWZmMDE0MzE4MzFjZTU0YWEwNjFhOTRiNDBlNmI1OGUzZTI2NDc2NjQ3N2EiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjEwMzY0MzdiZTdlMzFjYzJlODQ3YTczNTBkYTBmYTMzODYzNWYyYzNjMTVlOGFjMWE5Y2ExZDcwNTllNjVlYzEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_ce82e4c0003f456ba8615a68e345311f",
+      "statement": "bun run db:migrate runs scripts/db-migrate.ts, which applies the committed migrations in drizzle/ to the database named by DATABASE_URL or the RDS settings, and exits with status 1 with an error message when no database is configured.",
+      "evidence": [
+        {
+          "resource": "repo://package.json#L1-L55",
+          "version": "repo-lines-v1:sha256:c77b671a95791f28404c5ab3fd7689b03297c663bd02a369904a558d20d46e92:eyJzZWxlY3RlZExpbmVDb3VudCI6NTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE2ZmIwOGZkYTFhY2I5NTdiNjExNmJkMzc4MTFhMWZlNDFhMDE2MTFjMDYzMWVkYmY3ODZkNjg4OWEyN2E1NWMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://scripts/db-migrate.ts#L1-L18",
+          "version": "repo-lines-v1:sha256:23d516d80ce5794110d000222c203fcb8cf3271d7a5725fef904cccb85afd8d3:eyJzZWxlY3RlZExpbmVDb3VudCI6MTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI0YmE0NTYyNjA0MGE2ZDdmZDMwNTBjOGY4ZTEyNjk1OTQzZDRiMzI4MWQ1N2Y1NTRkZmU3YmQ1NzE1ZDRmNjIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY4YzQ3NWRhZGEyYTFjOTUzMDJlZjBjZjI2YTk3NjlmMjdjMWM5MWRjNDI2MDg2MjNjYTc2MWZmMGUwZTlkNGYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_366c23b60fda402e9839cb06f38d7927",
+      "statement": "bun run db:seed loads the fixtures into the configured database through seedFromFixtures; the seed is idempotent because it does nothing when the school table already has rows, and it writes its rows inside a single transaction.",
+      "evidence": [
+        {
+          "resource": "repo://lib/db/seed.ts",
+          "version": "repo-file-v1:sha256:840ddf89c4b99a6f031b86eb29198d43e4f6dfe5a92b3cc43d201cb6812f9280"
+        },
+        {
+          "resource": "repo://scripts/seed.ts#L1-L19",
+          "version": "repo-lines-v1:sha256:f1727810f0be8ad2c20194208959106a2bff0d628970a8ed9df94b4bb3a1a6a3:eyJzZWxlY3RlZExpbmVDb3VudCI6MTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFlOTY2N2Y1M2NjMDIxYWYyYjA5ZjU4ZDE3NTFlMTg3YTMzNzkzMzk2MWIzYzhiYTcwNWMyOWI3MWYxNjY5YjIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjhiZDg0MDY4ODQ5ZGIxY2Y3NDg2M2ZkZmYyYmM3NDcwNGMzM2VmYjhmYWZlMzMzNDcyNzRmYzc1OGE2M2IzMDIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_99fbdfa1ec7d4387bb0a3f86e603268c",
+      "statement": "Schema changes are made in lib/db/schema.ts and turned into SQL migrations with bun run db:generate (drizzle-kit generate, which needs no database connection); committed migrations in drizzle/ are never edited, and a schema change is committed as a new migration file.",
+      "evidence": [
+        {
+          "resource": "repo://AGENTS.md",
+          "version": "repo-file-v1:sha256:10757cd34dc10eed57db98edc4f3dd6d0383370ac85b484db9eef7c15cfb421f"
+        },
+        {
+          "resource": "repo://drizzle.config.ts#L1-L9",
+          "version": "repo-lines-v1:sha256:f7f55ab1c57760c08bb3d2165a5a024731d9eb83d0c8371cf63126b15629ffb8:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZDU0NmYwNjkzZDgyOTBlNzUxOTk0NTBhMTA1NWNiOTk3YzY4ZDg5NTY3Mzk3MDZkMzZhODllZmY3ODkxNWJiMSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZjZmNWI0MGIxNTg0NTdkMTc4NjRmMjE3OTA3ODZkZDVhMmVjZGI2NGI2NmE2NTFmNzg4ZDRlMjVjZDMzMDNkMiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_1df1ab43596c4ba88406ad9ede3f3948",
+      "statement": "In deployed environments the app does not run migrations on startup: the infrastructure notes say migrations are run as a one-off task with bun run db:migrate during deployment, while the Docker image starts the app with bun run start.",
+      "evidence": [
+        {
+          "resource": "repo://Dockerfile#L1-L46",
+          "version": "repo-lines-v1:sha256:00069017fa44d98b1906d9d23a7f9e2c132f09cdea671558f2d0331a28c5249e:eyJzZWxlY3RlZExpbmVDb3VudCI6NDYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE2MTQwOWFhY2I5NGE5YjkxZTIwY2U3NWJmMTEyNGMxOWYzNGE0MzAxNjk2MmFlOGE5Yzc2YmFiNjQ4ODdmMTQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjIwMDdjZGQ2OGQwYzgwMjU5OWEwNmQ3MWExNjJmNjFkNmJlMjIxNzU1NDg4ZWZiMzk4NDg5Y2NiZjM3NTJlOWQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://infra/README.md",
+          "version": "repo-file-v1:sha256:e427343e55423a1c5e48e9f056e66fb78eef6638e386975a3251618b9ddab569"
+        }
+      ]
+    },
+    {
+      "id": "claim_52af473d4b544b6ea92b0c8a31c50701",
+      "statement": "bun run job <name> runs scripts/job.ts, which accepts only names matching lowercase letters, digits and hyphens, imports jobs/<name>.ts, and prints the handler's result as one line of JSON.",
+      "evidence": [
+        {
+          "resource": "repo://package.json#L1-L55",
+          "version": "repo-lines-v1:sha256:c77b671a95791f28404c5ab3fd7689b03297c663bd02a369904a558d20d46e92:eyJzZWxlY3RlZExpbmVDb3VudCI6NTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE2ZmIwOGZkYTFhY2I5NTdiNjExNmJkMzc4MTFhMWZlNDFhMDE2MTFjMDYzMWVkYmY3ODZkNjg4OWEyN2E1NWMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://scripts/job.ts#L1-L10",
+          "version": "repo-lines-v1:sha256:3ab0416cc5e726939e2ca70d76a9948c732d6be1d087663063235d9dbfaa8ff8:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjgxNWM5NjBjNmFkNGI0NGYxMDI3MjM3NTQyODFhODljMzBiM2ZlOTg1MjczYTgxMWQ2MGI1NTRmZTA1YWZkNDkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQyYTkwZjhkNmEyYTI4NGMzZWY1YWViMzk1ZTdjMTU0M2Q4OTI0NDVhZGI1MmIwODkxNTkyMzljM2RmMWEwMDQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_58dc2802e58f4f169dfcca4ee5b76887",
+      "statement": "The deliver-alerts job drains the alert outbox idempotently: only queued messages are sent, and each is marked sent or failed; locally it runs with bun run job deliver-alerts, and in AWS EventBridge Scheduler runs the same image with that command every five minutes.",
+      "evidence": [
+        {
+          "resource": "repo://infra/README.md",
+          "version": "repo-file-v1:sha256:e427343e55423a1c5e48e9f056e66fb78eef6638e386975a3251618b9ddab569"
+        },
+        {
+          "resource": "repo://infra/modules/athletics/jobs.tf#L52-L77",
+          "version": "repo-lines-v1:sha256:06a46685c813e33e69f23a2600d428c064970ae69d0529ea19813b9ac54a3681:eyJzZWxlY3RlZExpbmVDb3VudCI6MjYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY2ZGMzODA5ZWE3NjI2MGI3ZTM5MzM5NTU5OGM2NmUwNWY1MmIxZjJkOTVjNjYwOTg4OWI0NzEyMGU4NjA2MDIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjEzYTc1MTExYzdmMDk5YWE0Zjk0MWVlZjY2OTBjMGVkMDU0MzIyYjQ4Mzk4ZDg2ZDM3YjBmZTM5NGZmMTk3ZmUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjEzODkxY2QxMjY4OTkxOGE3ZDBhZDBlNDAwYTM4MDljZmRhMDAzM2JjZTZlOTlmOTIxODlhNTIyNTNkOGY4YjIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjA2MTY0YjgxY2NiYjdmMmYyZjAyYzc0MDg0MDY4OGEzYmFiODM3YzMxYTFhZTY0N2Q2ODNkYjZhYTVkNjVkMzYifQ"
+        },
+        {
+          "resource": "repo://jobs/deliver-alerts.ts#L1-L12",
+          "version": "repo-lines-v1:sha256:b57ddd3bd6da52a6db756b22100c87a80a9cee5f1536184ebd99314ca47f7bb9:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjBiMWEyNWRiNTFhY2IzYjE5MGE0ZDU3MzU1ZGM0ODcyNzY1N2RjZTJjNWY3YTk3ZjQ1ZjQwZWU5ZmIwMjEyMWUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_df5d672b226c411eaa890610cd6eb214",
+      "statement": "scripts/with-keychain.sh loads only the variables BETTER_AUTH_SECRET, BETTER_AUTH_URL, GOOGLE_CLIENT_ID, GOOGLE_CLIENT_SECRET and DATABASE_URL from the macOS login Keychain, and only when they are empty in the environment, then runs the given command; because DATABASE_URL is in its list, a Keychain entry for it switches the app from in-memory PGlite to Postgres.",
+      "evidence": [
+        {
+          "resource": "repo://scripts/with-keychain.sh#L1-L17",
+          "version": "repo-lines-v1:sha256:161304040d5e5d282922ac249a8efd644316f658f55456e7aded22f401debc31:eyJzZWxlY3RlZExpbmVDb3VudCI6MTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI4NzVmOTI4NTQ2YWVlNzg1NWNiMWRiOWFmYzhhYjNmMWE4YTM0ZDQzZGU1YmJkNjJmNzA3NmQ3YmE5ZjM5MTciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjJlMTI0YjMwMTEzZGQyYWJiZTY4NGQ5MjJjMDk3YWE0OThjZTVhOGE1ZjIyNTVhOTQxZmYyYzFlMDVkNGUxOTYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_0dc1d7ba97d440f3922c845bf74e04bd",
+      "statement": "Secrets live in the macOS Keychain locally and never in .env files in synced folders, and in AWS Secrets Manager in the cloud.",
+      "evidence": [
+        {
+          "resource": "repo://AGENTS.md",
+          "version": "repo-file-v1:sha256:10757cd34dc10eed57db98edc4f3dd6d0383370ac85b484db9eef7c15cfb421f"
+        },
+        {
+          "resource": "repo://scripts/with-keychain.sh#L1-L5",
+          "version": "repo-lines-v1:sha256:104c3f2e7696e6e867479a8520510b5bacc7c711aac62e59d4e2fcd27468effd:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYjg3NWY5Mjg1NDZhZWU3ODU1Y2IxZGI5YWZjOGFiM2YxYThhMzRkNDNkZTViYmQ2MmY3MDc2ZDdiYTlmMzkxNyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMzRlNjI2Mzk1NzgzOTE4OGVlMTQyM2Y2ZGYzODAyNWEwZjk2MzQ2MjU5NWVjMTIyY2UwYWRmZWJjZTk0Y2E2NCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiN2M3MmM0MjQwMDlmOGMxMWRjYTk0ZDg5ODc4YmI5NWE1OTZjOGVmNmYxZTc1NmZlMDQxZjA4YzlhNDExYmVlNiJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_501bd5f505b6429cbbfa0ffe19a8ef7a",
+      "statement": "The RDS password is read from Secrets Manager when a connection opens and cached for one minute, so a rotated password is used by new connections, and RDS connections verify TLS against the bundled CA file.",
+      "evidence": [
+        {
+          "resource": "repo://lib/db/postgres.test.ts#L17-L54",
+          "version": "repo-lines-v1:sha256:3bb876223904d9a413384e097648ee9cae78c69c110edf420283ba739b0bb0e5:eyJzZWxlY3RlZExpbmVDb3VudCI6MzgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjBlYjBjN2JlZDdmNjgwZTkyMjAzNWRjZWYxMWZhMDljZTY2NGNkN2E4Y2FiZjVhMTkyNThmZWQ4ODYxNGY1YjgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY2ZjViNDBiMTU4NDU3ZDE3ODY0ZjIxNzkwNzg2ZGQ1YTJlY2RiNjRiNjZhNjUxZjc4OGQ0ZTI1Y2QzMzAzZDIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImI3NzlkMTE4ZDZlM2NiZjQ1MDUzOTc0OGRlZTdhNDMwN2FjYmU2NDQ2Y2JhMjk3ZjI3NjBmYTVkMGJiYTFiYzIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://lib/db/postgres.ts#L1-L70",
+          "version": "repo-lines-v1:sha256:92091c14ec14bab7e6dc4874117c7dc0f45d3d0745a0b49aeb78ac42ef538bd1:eyJzZWxlY3RlZExpbmVDb3VudCI6NzAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZmNjcxYTI3NWI5ZmE4NTdmZThmY2U4Y2M0OWMwOThkM2I3OGViNzI1MWFjZThkNzg0YTc3ZTRiZTUwOGM0MGQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_efdbf6358e5a489486ebbb92c92d33c2",
+      "statement": "ATHLETICS_NOW pins the application clock to a fixed starting time for demos and tests while time continues to advance from that point, and the code states it is never set in production.",
+      "evidence": [
+        {
+          "resource": "repo://lib/schedule/time.ts#L1-L30",
+          "version": "repo-lines-v1:sha256:05c1f8cef049548b1d11fa974d968e79b282520c85aba91d9f142493e9997745:eyJzZWxlY3RlZExpbmVDb3VudCI6MzAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQ4ZjIxOTc5ZTdiNDkzNGEzNzA4MjhmYmVmNDBjMjk5ZWU0YzdkYzc0NjQyMTYzOTFjYzNhYzU1MGUyNGY2MDIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjhhNGEwZDQ1ZDE1MmJmYmQ2Y2NiOTJkZTE2OTFmY2Y0YjMxMDI0NzIxZGRmMDliNjk1ODc2Yzg5Y2I2ZjFmMjgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjgxOTYyMTdmZTRiN2U5OGRkZWU1ODY5ZGVhNDZjZTllOThmODNmZjcxNmQ4OGRhMWE2ZjhhNWJiZDk0OWI4OWUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_8fa3518562ff4242aad8b51eb45e856a",
+      "statement": "Photo storage defaults to the local .data/photos folder under the project directory and switches to an S3 bucket only when PHOTO_STORAGE is s3.",
+      "evidence": [
+        {
+          "resource": "repo://lib/photos/storage.ts",
+          "version": "repo-file-v1:sha256:2f24910b9bac8aee05ceee9ef7d891b46e7a3c91d2c9de118995cf93448f78e0"
+        }
+      ]
+    },
+    {
+      "id": "claim_e8b548f3368c408d99c7651111c3e9cf",
+      "statement": "bun run test:e2e builds the app and runs Playwright against the built server on port 3210 with the pinned clock, development sign-in enabled and a localhost auth URL, using the in-memory database.",
+      "evidence": [
+        {
+          "resource": "repo://package.json#L1-L55",
+          "version": "repo-lines-v1:sha256:c77b671a95791f28404c5ab3fd7689b03297c663bd02a369904a558d20d46e92:eyJzZWxlY3RlZExpbmVDb3VudCI6NTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE2ZmIwOGZkYTFhY2I5NTdiNjExNmJkMzc4MTFhMWZlNDFhMDE2MTFjMDYzMWVkYmY3ODZkNjg4OWEyN2E1NWMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://playwright.config.ts#L1-L36",
+          "version": "repo-lines-v1:sha256:3c48bebd65a3f558ff7498b49b6478e91b00a5ce50cc5458994a570a3d2beba3:eyJzZWxlY3RlZExpbmVDb3VudCI6MzYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjEyMTI1YWI1ZWI3N2JiZjk0ZjljZGRkZDMwYTRmMDMyYjAyMmMyNWYwOGZjNmExNWNiNGZiOTYxZDI3N2E0MWYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY2ZjViNDBiMTU4NDU3ZDE3ODY0ZjIxNzkwNzg2ZGQ1YTJlY2RiNjRiNjZhNjUxZjc4OGQ0ZTI1Y2QzMzAzZDIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.9.0",
+    "at": "2026-12-14T08:19:45.764Z"
+  }
+}

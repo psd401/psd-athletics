@@ -1,0 +1,350 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:c8d4977165de3413543daf99631b2b1555253bffc8dbd88d3fab2900baa7dba8",
+  "claims": [
+    {
+      "id": "claim_4f4cfe2284744b3bba0441d183acffb0",
+      "statement": "Arbiter schedule sync is not implemented: jobs/ contains only the deliver-alerts handler, lib/ has no Arbiter client, and the schedule_change table is defined in the schema without any writer, so schedule data still comes from the fixture seed.",
+      "evidence": [
+        {
+          "resource": "repo://jobs/deliver-alerts.ts",
+          "version": "repo-file-v1:sha256:b57ddd3bd6da52a6db756b22100c87a80a9cee5f1536184ebd99314ca47f7bb9"
+        },
+        {
+          "resource": "repo://lib/db/schema.ts#L315-L330",
+          "version": "repo-lines-v1:sha256:40e0c94dad88567555e566378589ae8d4ff8413f143bb9c23a6a01f44c4573ec:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk4ZjE3NTZiMTI4OTkzYmYyYjA4Mzg5YTBmMDc2Y2FmOTY0N2YzMjNkOTA1MzE3MjM1YjFiOTBhZjM2ZTdiZmYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNjOTdhZmFjMDA1ZDdkYjg2MGU1NDAwMmUxYzFjNmJjODAzMjY5ZmZmYzA5N2UwNGU3YmRjNGM0MmYxYjY5NzUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjRhZjEwOGY0NTRkMGM1ZDhkN2E1NTJkMTgyODNhNTJkNTAyNDkzNTJiMTgwOWEwNWUzOGJiMzE3OWE5OTY5NzIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjZkZjAzMjZlMTNmNDU3NjQyOTRmNWIxNWZjODJmNDAzNTczZmYxNTJiM2M0YTYxMGNjNzk4Y2ZmMTIzZmEyNjMifQ"
+        },
+        {
+          "resource": "repo://lib/schedule/games.ts#L37-L37",
+          "version": "repo-lines-v1:sha256:2af3c1595dd6067dd40c33dc7fb96ed0ea81e7adb9818ed7efe733d8b8daad45:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMmFmM2MxNTk1ZGQ2MDY3ZGQ0MGMzM2RjN2ZiOTZlZDBlYTgxZTdhZGI5ODE4ZWQ3ZWZlNzMzZDhiOGRhYWQ0NSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMmFmM2MxNTk1ZGQ2MDY3ZGQ0MGMzM2RjN2ZiOTZlZDBlYTgxZTdhZGI5ODE4ZWQ3ZWZlNzMzZDhiOGRhYWQ0NSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNGYxYzE0MGJiNmZmNzNmZjc2NzgzYjEwMTVjYjFkNjA1ZGRlOWQ2N2NjMTlkYzgyYjBlNGU0NTc5YTFlYjI0OCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMWE1ZTQzNTZjNTc0MzJhNDg1MjQ3ZjJmMjdhYjQ0MmJiYTQzMWRjZjg5ZmVhZWNjMTFmNjdmNWRkMmMzN2RmMyJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_9487357b91374f64a35cd77c5c16815e",
+      "statement": "The alert outbox drains through the deliver-alerts job, which is run locally with bun run job and by an EventBridge Scheduler schedule that launches the app task on Fargate.",
+      "evidence": [
+        {
+          "resource": "repo://infra/modules/athletics/jobs.tf#L51-L84",
+          "version": "repo-lines-v1:sha256:b6b71d5855cad8286b7752a2444f41de9727cb44837c86954804025b38b5c2e1:eyJzZWxlY3RlZExpbmVDb3VudCI6MzQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFhZjIzYjIyYmEwMGM0MDMxODFlYjM0NjNjMDhkMDcwODcwOTQ4MWZjMWJmNTk5MGEyM2RjM2ZlZjI3OThiOWYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjM1MDQzOWUyZjI4Njk3NzNmMWNiNWVlYWYxNGM2ZjMyMDFmYzZmYTBmNzY2NzE0MWNlYTRkODRmNTczMWFkNGQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://jobs/deliver-alerts.ts",
+          "version": "repo-file-v1:sha256:b57ddd3bd6da52a6db756b22100c87a80a9cee5f1536184ebd99314ca47f7bb9"
+        },
+        {
+          "resource": "repo://scripts/job.ts",
+          "version": "repo-file-v1:sha256:3ab0416cc5e726939e2ca70d76a9948c732d6be1d087663063235d9dbfaa8ff8"
+        }
+      ]
+    },
+    {
+      "id": "claim_26da4879aead4d16a86b5c67d672ef3d",
+      "statement": "The alert pipeline's change and final enqueue helpers (queueGameChange and queueFinal) have no callers in the app; only the outbox module and its tests reference them, so no schedule-change or final message is produced by the running app yet.",
+      "evidence": [
+        {
+          "resource": "repo://lib/alerts/alerts.test.ts",
+          "version": "repo-file-v1:sha256:9f3c9c73296ee8e5f99a656529e329d2a1770400617f6eb361c5a1f7476d0c88"
+        },
+        {
+          "resource": "repo://lib/alerts/outbox.ts#L47-L60",
+          "version": "repo-lines-v1:sha256:ff3e2dbc16fe833d233fc4dd121047025cd692253562bbdd59c868b1dd4b1d4a:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZiOTUzMTU5YTE4ZTA1ZjZkZTQ4MzBiY2RhNGRiNmVmYjY3ZjYwMTZhODEyZjJmNDdhZmNiNTUxNTUxYjgwOWUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjExMTM2ZTkxYjUyNDdlZTBlZTk1Y2RjYjJlOGI4NTRlZWZkMzZlOTIyNzQ5ZTkzZjc0OTIxNzE2ZDM5Mjk5ZTEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImY3YjBlM2U3ODFkODkzNzU0NDVkOTYxYTAwZDk5NzMyNWZkMzViODFmYTczNjRlZDczNWFhNDA3MDMwMjc1MDcifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_0fe6a56f80b14723bfecce9db8f8ad62",
+      "statement": "Outbound alerts choose their senders from environment flags: email uses SES when ALERTS_EMAIL is set to ses, SMS uses End User Messaging when ALERTS_SMS is eum with a pool ARN, and local development only logs messages with contacts masked.",
+      "evidence": [
+        {
+          "resource": "repo://lib/alerts/eum-sender.ts",
+          "version": "repo-file-v1:sha256:a9b47850f90467389225954a00e4d5145d87605f52cbeecea4707c6c3cd83637"
+        },
+        {
+          "resource": "repo://lib/alerts/sender.ts#L56-L80",
+          "version": "repo-lines-v1:sha256:38458243f584bf8e24c2020c8128874961a81b8646ed68c9d29da9843b9a944f:eyJzZWxlY3RlZExpbmVDb3VudCI6MjUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVhZjIyY2YwNzMyNTkyYzI0NzE0MWNiZTYxZWZhMTEwMTI2MTJmNWEzMTIyYjlhZjliYmFmNTJmNTcyNGQxOTQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3ZTU3ODhkNWQ5ZDczZDI0YTgxZGJjMGE1YTc0YmZhODJjOWMzYjNhZjk5ZTUyYWY3OTZlOTBiNDY4YThhM2QiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjFkMDJkODk2NzEyNzAwOTFiMGJmYTMwMmY2MmIzMjEwMjUwMmM1MDhiMjllZDYzY2MxNTcwNTMyMGEwY2U1OWQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjcwODE2YzAxZTBhMWYzOGJmYmVkMTk5Y2JmNGZlNjhhMTYwOTFiYTRiZTc4YmUwODdjZDIxYTExY2Q5MzQzNTQifQ"
+        },
+        {
+          "resource": "repo://lib/alerts/ses-sender.ts",
+          "version": "repo-file-v1:sha256:0ed8385a039344ddb31d829100613ce54177fadc850bdc2fa7981b8641b65e27"
+        }
+      ]
+    },
+    {
+      "id": "claim_f4388174402745f4bcd474fefb441500",
+      "statement": "Photo ingest reads the capture time from EXIF before processing, then re-encodes every stored size through sharp with the orientation applied and metadata dropped, so camera and location data are not kept in any stored variant, including the private original.",
+      "evidence": [
+        {
+          "resource": "repo://lib/photos/ingest.ts#L1-L10",
+          "version": "repo-lines-v1:sha256:3393fd6819af5366cb1ba5d66f3178ad474ab739697a2e5c1afef84df7856dbe:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFhNWFkZDUwODkzM2FlNjJiZmRiYWNkZjhjMGY0MzM0NTNiNGE1OWQ0MmVkMWE0Y2Y1MTBkOTZkMDEyZmE4M2MiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijg5ZjhjNjc4NDEyZWI3YzZiY2FhZTUxOGJmYTBlMzgyN2Y0NGYyZGVjNjYyYTZjMmE0OTQzNzczOTIxNmRiZjkifQ"
+        },
+        {
+          "resource": "repo://lib/photos/ingest.ts#L77-L84",
+          "version": "repo-lines-v1:sha256:0a14174197e3c90bc88d79a82b761cafbd91dcd59bef0f3bbe769775b033210c:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNjM2ZTg1MWEzMmM3MDViNmZlZmQ3MTI1OTk1NzhhMWJjNDIyMTBkMzU4YThkMDA3OTYyMWFiMzgzMGZjOGY5NCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDg5M2Y0MGUzNzgxZWI4OTZjODJkMDQ2YTA4MDY3YTExZTM1Y2RmMmYxZGZhZjI2ZmVhOTBiOGRiNjY3NjQxMyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiN2RkOGZlZmU3MDQ1YTk4ZTVjZGNmM2E0MWVmZDQ4MWE5MzJkMjRlYTk1ZWJkYWNlYjY2MTRlMzY1NDRhZDg1ZSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZDMzNTQwM2JjYjZhMTA0ZTgyYTgzMzE5ZWFiM2YwZDdjNDMyNmQ1NmVhN2UxZDEzZGQxZWFiOTg0NGY4N2U2YiJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_0d958fb19ea44b33a23721a98cbf13f0",
+      "statement": "Photo file storage uses an S3 bucket when PHOTO_STORAGE is s3 and otherwise a local folder, both behind one storage interface.",
+      "evidence": [
+        {
+          "resource": "repo://lib/photos/s3-storage.ts#L1-L10",
+          "version": "repo-lines-v1:sha256:d721cfeed4b94d3df3b4d7116b187081553d447856b437278ba91ed6ae1299ae:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI3ZGYzYTFlZDhmNDZlM2IwM2Q0N2JjMDVkNGU4ZWQ0NzcyZWIzOWU3MzFkZWFlMDY1OGZlYmU5ODUyMzdiM2MiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVlNGM2MDFiODk4ZmRmZmUzMjk3MWMwNjQwZWY2MmY2NWZhYzVhM2EwYzYzZDcxOGZhODA0MTc5NWZkNGM4YzMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImVjZDJhMjk1ZTk0MzBkYjgwMWU4ZDhjMWYzMzRjZjZkY2M1Zjg0MzBjYTc1MjA1MjY1NmNlN2U1OTY0MTI4NTMifQ"
+        },
+        {
+          "resource": "repo://lib/photos/storage.ts#L67-L84",
+          "version": "repo-lines-v1:sha256:ac33dc8795ec5486d14f9832f6ebe9901da46919742139a41601f8bbbc519bfc:eyJzZWxlY3RlZExpbmVDb3VudCI6MTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMjE1MTc4MTcwOGVhZDMyZmY1YWRlOGM2ZGY4OGYxZGU0YWRmNTk0ZmMxODE1MmI2YjVmZDNiN2EwMWEyOGQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImFmMDFhMWFlODc1ZjNjM2I5ZjI5ODNlOGYxM2Y0MTBiMjg4MWIzMGEyN2NjNTE4MDUzMjRlMzMzOTZlMmNmN2MiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_e0037ef1252f44c2917784eb9dba8369",
+      "statement": "The photo-release jersey-number hold is not implemented: roster_entry.photo_release_opt_out is defined in the schema but nothing reads it, and the only automatic photo hold is the one for photographer uploads awaiting coach review.",
+      "evidence": [
+        {
+          "resource": "repo://lib/db/schema.ts#L470-L470",
+          "version": "repo-lines-v1:sha256:578737facc1faabbe2312058229fb68863012c719807c219569ca6c3862b9dd3:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNTc4NzM3ZmFjYzFmYWFiYmUyMzEyMDU4MjI5ZmI2ODg2MzAxMmM3MTk4MDdjMjE5NTY5Y2E2YzM4NjJiOWRkMyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNTc4NzM3ZmFjYzFmYWFiYmUyMzEyMDU4MjI5ZmI2ODg2MzAxMmM3MTk4MDdjMjE5NTY5Y2E2YzM4NjJiOWRkMyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZjMxMGE4YzJmMDQ1MDI3ZmIxMjFmYWE4NWQyNTJlZGQ3NjMyZTA2MjhhOGMyNmQyYmI5NmZkNTljOWM5NGQ1OSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNzhkMGI1N2Q1ZjgzMTI2ZmIyMDMwYmYzZGEwMTY2MzFkMWVkZDU4MzZkMDg0ZTY1OGE0MjViMzk4MWMwZDg0YyJ9"
+        },
+        {
+          "resource": "repo://lib/photos/albums.ts#L72-L96",
+          "version": "repo-lines-v1:sha256:59bb7df49218d32fa325887d67be93140d41716b1f4d4ae79f9b9c8c339b06b0:eyJzZWxlY3RlZExpbmVDb3VudCI6MjUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijc5ZjFmMDBlZjk4MDkxMTg1YzI3YTQ1MDRkY2M1YWUxNzQ0ZjA0NTNmZDkzNTRjZWYyZDVjOGY3MjczZDM3YTQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjBiZDc2ODIyN2E3YzIyYmVlMDM4ZTdiYmQwNjViYjZjNTM4ZjAyZTJiZTZkOTAyMzg5M2E3ODhhODZkNDhmZjciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjIyOWQ2YjViOWUzYjhhYTM2NTc0NjQwNmRiMTFhMTljMzBkMGIzZDc1ZTQ0NzZjOTMyNjI1ODBhNmE1ZTFhNmMifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_35946a086295482aa622c110749e7648",
+      "statement": "The MCP endpoint at /mcp registers seven tools under psd_athletics_* names (teams_list, schedule_get, drafts_list, story_draft, roster_update, feed_post, content_publish); there is no update_schedule tool, and the media upload and social share tools are not offered.",
+      "evidence": [
+        {
+          "resource": "repo://lib/mcp/server.ts",
+          "version": "repo-file-v1:sha256:35e4bb18917203ac1cfad5581dbb94a2d9b5cfc2039ed38089ad3413d95a1d95"
+        },
+        {
+          "resource": "repo://lib/mcp/tools.ts#L196-L206",
+          "version": "repo-lines-v1:sha256:0ec29f130210da4b4eb2077bfc5327cbdaebeefea60cdcdf7d841c8d75880d90:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZkMWJlM2JhYjQ1YmZlNmM4ZTBiNmQzYzM0MzVhYjQ5OWZlNGQ2MmJlMjVjMmQyMmVhYWJiOTA1NjJhYmIwYTYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUyMWMwYmU0N2E3ZGFjYmNkOTkzYWI5YWI1Zjk5ZTgyMjQ2ZjY4Y2VhNTZmMTgzZDMxZTA0NjgyY2RhMDZkMWYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjAxYTUyN2EyNTNmMGFlZWUwZTFjOGRhMTBjNzRhOWIzNTYxYzRlNzdmOTY0YWEwNzA5ZGEwY2E0NTA4MjA1MDkifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_72b5d69add2149ddbe6dc107959c8d6d",
+      "statement": "MCP tool calls run as the signed-in person through the same library functions the Studio uses, so the same permission checks and audit writes apply; an assistant cannot do more than the person who connected it.",
+      "evidence": [
+        {
+          "resource": "repo://lib/mcp/server.ts#L1-L5",
+          "version": "repo-lines-v1:sha256:622c78a59e634f84b1db4da44c16d61b7cfbd6bc52c0ed9ace373685a7e879ab:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNzE4M2YxZjI3YzFkMWY0NDgxMzhkNzc0OWY3MzgwY2ZkYjhkMDQwZDlhMGFiYjY5NGZmMTU0NWYyMDQxOTEwNyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiN2YxOTA2MjNhOTI1NmY4ZWVmM2ZmNjczNGU3Mjk4MDY1ZThlZTA4MGQ3OTFjMGE3YzAyNDg1NmViY2Y0OTkyZiJ9"
+        },
+        {
+          "resource": "repo://lib/mcp/server.ts#L153-L175",
+          "version": "repo-lines-v1:sha256:b5c41d487c411bf6ff3ddab91b7a083aacda1d73d064c7f008a6869a051debc3:eyJzZWxlY3RlZExpbmVDb3VudCI6MjMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImQyY2NkZmQ3MTZjNmRlODgyNDFjMWFhMzYzMjQxNDRkNDZmMjgzMmJhNTc1NTY5Nzk3M2EzZWMyZGMxMDgxOTMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://lib/mcp/tools.ts#L1-L10",
+          "version": "repo-lines-v1:sha256:ef6033f92a0a68b7ed1d0db09c15a4950c18c8d385bb1069462a0ee75bd3acc8:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRjZGVmYWI0NzIyYzljNzQ5MTRhN2Q0ZTgyYjNjZjk3OWI3NWViMjU0NmZkOTgyOWRjOWU4MjJiM2ZmYzk0M2QiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjBmNWU3YWQ5Mjk3YjZhMDRjYWQ3YmVjMDZjYWYxYzM2NGM5NDUyYWRkNzhjMDhiZWM4NWQ5Mjk1NmUwODM4YjkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImQwMjQxNWUwOGZhZmJmMTYyMGM1ZWYyZmM1OTc2MTBlMzdhMTdlY2VhMTA5OTNkYzFjZWJhMjI5MTQ1ZmUyOWEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_f37cb951f90a4ab6ab7fdb47acaddb59",
+      "statement": "MCP change tools have no dry-run or confirmation gate: the tools only carry read-only and destructive annotations, so the SPEC §8 requirement that change tools be dry-run by default is not implemented.",
+      "evidence": [
+        {
+          "resource": "repo://docs/SPEC.md#L160-L190",
+          "version": "repo-lines-v1:sha256:985f40ff931f1df462026e8493f109554b1c4fc35400532bd2347e6494146c59:eyJzZWxlY3RlZExpbmVDb3VudCI6MzEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY2NWY5N2ViYjJmM2VkZmMyZTIwZWNmMmJlYjg1NWYxNGJhMjg4NWU1ZDY0YWQyZjY0YjE4YmU5YzMwN2Y2NjEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZlOTg0MzVlNzAzOTg0NzJjZmM2NTZkZjI4OWE1MTRiYjRlOWUzZjg1NjFhOTZmZjYxNmUyZjgwM2JkMWViMWEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjliOTZjNDMxYzBjNGM0YWZmNzBhMjBlNTAwMWUyY2I1NzdlMGFjMWM2YWYwOTI3ODg1NDY3NmM2Y2JlN2JiZGEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjNiZjNlZjhkYzI0MTg5OWMyNmEyYjNiNmY4NTExODE3MWNmMzllOGRhNDI4YmZiOWI0ZTA5MDViYzRiOTdmMDEifQ"
+        },
+        {
+          "resource": "repo://lib/mcp/server.ts",
+          "version": "repo-file-v1:sha256:35e4bb18917203ac1cfad5581dbb94a2d9b5cfc2039ed38089ad3413d95a1d95"
+        }
+      ]
+    },
+    {
+      "id": "claim_3856611f832643cd8a33443d5393fb15",
+      "statement": "Each assistant is a revocable connection per person and OAuth client; a token issued before a connection was revoked is refused even after the assistant is reconnected.",
+      "evidence": [
+        {
+          "resource": "repo://lib/mcp/connection.ts#L1-L50",
+          "version": "repo-lines-v1:sha256:770fc8e26b5e024be414b590794c8ae418056c85178b1456d4dd35339da27783:eyJzZWxlY3RlZExpbmVDb3VudCI6NTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjhlNjNjMmJlMGU0MjI0MmE2MmQ3YjJlNDk4ZTI4NzE4MjMzNDFlOWUxMTdjZDk3NzIwODFkNmIzYzUxNmVkYzUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE3ZDM4YmIwZDRiNzI0ODkzNDc4ODgyOGNkZDRiNGJhOGYwZjJlNmM1NzdjYjQwYTlkNGY3ZjVmYTJiNDkzMmUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjkwMjY2M2M2NTE4ZDllYmJhMGMxYzA5Y2Q4YTNmM2UzNjdmNjJhYTA4ZjA1NjE3MzRiODFjMmQ1ZmEzMTc5ZTQifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_f5506fa0b74f49b88143e7e451672a11",
+      "statement": "Every change is recorded in the audit log with before and after snapshots and a 30-minute undo window, and changes made through an assistant connection store that connection's id on the log row.",
+      "evidence": [
+        {
+          "resource": "repo://lib/audit/index.ts#L1-L50",
+          "version": "repo-lines-v1:sha256:1628f7f4b6018def833e2c15235ef0c43fad73c3004f6918a9c108ae2e63fe21:eyJzZWxlY3RlZExpbmVDb3VudCI6NTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdmOGE4ZTIxMDY0N2IwNzgyNmZkNDA0ZDE5N2JjNDJkNThlYzFjMDI0YzdjZTViNWZjMDE0NmI1NmJkNTJjMmEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNhZmRjY2NmZmNkNjEyMzUwYTY1ZjM4YWZkYWY2NmEwOTk4YmY3Y2FjMjkzMWVjN2M1ZjFkNzdkNjE1ZjdiMmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijg4YmFiN2EzODg5YWQwYzAzNzdmY2VhNjcxYTg4YjMxYzAyY2RmZDYxNmJmOWU0YmJmZWM5MWZhOTdjOWM1OGQifQ"
+        },
+        {
+          "resource": "repo://lib/audit/index.ts#L50-L80",
+          "version": "repo-lines-v1:sha256:43d6f99be30332504490a7a2fe3eb16b228ad320cd341af0b3b650693a3cebf8:eyJzZWxlY3RlZExpbmVDb3VudCI6MzEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNhZmRjY2NmZmNkNjEyMzUwYTY1ZjM4YWZkYWY2NmEwOTk4YmY3Y2FjMjkzMWVjN2M1ZjFkNzdkNjE1ZjdiMmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjllODI5MTc4MDdlZmRlM2Y3Y2VhZmEzZmM2Yzc5NzRmYjI1MGRiNjI0NzQ4ZTk5OWIyMDA5YTA1MDQzNzI0YWEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjhlOTM0NGJiMjdjMmNmZDk4NmY3MWY1NWY4NjQ2MTE1ZGQyNDEzMDk5ODdkN2UzMDQ4ZWNlYzM0MmQwZGQwNTcifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_d11a7624409d4be49fef03ae60675cc2",
+      "statement": "Server-side permission checks use one can() function in lib/permissions, which the Studio and MCP tool code both call.",
+      "evidence": [
+        {
+          "resource": "repo://lib/mcp/tools.ts",
+          "version": "repo-file-v1:sha256:07b7b8ab774f34437f8c4da9018871e93d62a94fef628783bb8d1af1525c4256"
+        },
+        {
+          "resource": "repo://lib/permissions/index.ts#L115-L124",
+          "version": "repo-lines-v1:sha256:8035c5a619b1697b2fde3d39b6e138c2f6b164d1c35cc40b81763f0fe39753f6:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI1YTBkOWFmZTg3MGFmMDYxZmUxMmU5OTFhOGU4YWI5ODVjYmMwNTNkMDgyMzRjYTQ3Yjk1ZTRmNTE5YjBiYTIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQyMTAzNWM2OTZiNzFmZWE5NjI1Yzc4ZjUzMWZjYjhhNTU2ZDExNDM4YTNlNjBkMzFjMmVkZDk4OWE1M2JkZWEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImQ2Zjc1Yjk3OGEwNDMxNzE4N2RjMDg4ODI4Y2I3Yjg4OThkMzNjOTdhMjViNGIwN2RjZGUxZjdiZGM2MzFkMTQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjY4YmNjNmYxNTgxMzgxNzdhNmE1MTk4N2MzNjhlNmQ0ZDk2MjAzODQxNWU1NDYxNzhlY2FhZmZiZDg0NDlmOWEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_69afb83546ba41e382dadc7b8a14c4e6",
+      "statement": "Authentication uses Better Auth with Google, and the psd401.net restriction is enforced on verified email domain in lib/auth/domain.ts.",
+      "evidence": [
+        {
+          "resource": "repo://lib/auth/domain.ts",
+          "version": "repo-file-v1:sha256:c1ddf49a17f1544f1a431085cfcbe262a83e49eb8f661e9f22ea38a59fe3ff42"
+        },
+        {
+          "resource": "repo://lib/auth/server.ts",
+          "version": "repo-file-v1:sha256:a8b3dc9a2bd3f771c5d1776aa7048bb4210baee790af14f1733d2995bcced18d"
+        }
+      ]
+    },
+    {
+      "id": "claim_b8d7616851054c4591fd16ca71a1e0cb",
+      "statement": "Phases 1 and 2 have code evidence: the district hub, school home, schedule, team, game-day, staff, families and feed routes exist as Next.js routes, with Playwright and axe specs for them in e2e/.",
+      "evidence": [
+        {
+          "resource": "repo://app/%5Bschool%5D/game/%5Bid%5D/page.tsx",
+          "version": "repo-file-v1:sha256:e413091090550270a9b98a7aca6ff4c182bf233d4ef404efd8cdbdc17d25c0db"
+        },
+        {
+          "resource": "repo://app/%5Bschool%5D/page.tsx#L39-L45",
+          "version": "repo-lines-v1:sha256:d4dffe46b66f6b08451b4efcd41112b36005b3d137bd7e0d1bbb8dc1168f4769:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOWEzMDczYTg3NmYzODU4M2E0NWFhMDU0NmExNmVjODBkYmE2YTk2MGI3NGRjODNkYjQ2MDgyZTZlZmQ1YWZmNiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZjk1YWRjZTQzMjMzZTBhMmI3MmRjMzljNmM0Y2E2YWI0Y2E5ZTExYWQ0MjA2N2M1MjFiMjVhYWQwNTA4Y2Q5NyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMTI2NjU2ZmZkODViMDQ2YjQ0Mjc2YzY3YjEzYjVkOGU0NGZlYTQ1OWI3ZGU2MDRkYmUxNTMxZGEzYThhZGMwNCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMGVkNGE1ZGMyZDdmMTJiOTc4YWM3MTA1NjQ1MjYwNDlkY2FiOTAzYTAwZDk4NjFmNjU3MDUyNzNlMjYwMDg1MCJ9"
+        },
+        {
+          "resource": "repo://app/%5Bschool%5D/schedule/page.tsx",
+          "version": "repo-file-v1:sha256:40e472c8d6d12633e4a44620fb58204b52d03dac282fb243cd623836da938143"
+        },
+        {
+          "resource": "repo://app/page.tsx",
+          "version": "repo-file-v1:sha256:3047cb28efe9e8f7e6f408bfacad9a673b89eac0a79d74edbbe635d66ae19675"
+        },
+        {
+          "resource": "repo://e2e/smoke.spec.ts",
+          "version": "repo-file-v1:sha256:4abc0a32eea27b20e3d610c86c6986b720c1a7722f4e5ae254274e16f5794a86"
+        }
+      ]
+    },
+    {
+      "id": "claim_aa1be12b8ea74f58b939c5bef613eb55",
+      "statement": "The Studio exposes only the routes that exist: its navigation lists Today, Team pages, Stories and the rest as they are built, and no schedule-sync or AD media route is present.",
+      "evidence": [
+        {
+          "resource": "repo://app/studio/layout.tsx#L30-L40",
+          "version": "repo-lines-v1:sha256:8984ab6d1498683185bc495fea6abae9502f0d6d807f42111fe61af09801b15e:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI3NDc5MmI2MWI5YmM3N2ExODU1YjBhMGQyZDQ2YmU4OGIzNjFiOGIxMGU2MzVkOGY5ZmVjOTk5ZGU3M2NiZTUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY4YTc1NGVhZDI0ZDBlNzZhZmI3YWE5NTk3NjIzNTljMDBkMjc0N2U1ZmU2ZTM3YzdmNzljYjEyMzk5MGVkNDAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImZkY2NlZGM0MjI4MjZiYzRiMTkyYjg5ZGNhZWE4OTQxMzZhYTIwYWFjNjc0ZDc1OThlZTcwZmU1NjY2ZDY2NzkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQxNjc1ZGNkN2I0ZGI1Mzc0ODIxYzg4ODI5MmYyYzQ1NzIzM2RmYWJmNmI1YjdmMmQ1MjY3YjEwOGFiNGY1OTUifQ"
+        },
+        {
+          "resource": "repo://app/studio/page.tsx",
+          "version": "repo-file-v1:sha256:f54aa7ba951a232e30126c340d4e7f23661139c9b22407cc73bd015d56e7248d"
+        }
+      ]
+    },
+    {
+      "id": "claim_9ee607cee1074e0aa47c85dba61eb6cb",
+      "statement": "No language-model client is wired into the app, so the Studio agent's drafting in SPEC §8 is not implemented; the drafted_by_agent flag is set only when a story is created through an assistant connection.",
+      "evidence": [
+        {
+          "resource": "repo://lib/db/schema.ts#L415-L425",
+          "version": "repo-lines-v1:sha256:39170bd2b086fea77fe524fda934b12fb19d7d52f0d3039a9e756a1c6e681dd7:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA0MWFhNWFkYTJiMDQzMTc3NTJiYTc5YTdmMTAyNzFhYmMwZDc4NDk0YTdkZTQ5ZGEyMDZkZGMzNDUzZTljMzciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRkNWNkMmZiNGYzZGY4ODQ1MTUyNTViMzk1MjNmMmY4YjU0NzJiZWVhOWY1NjZmZmNhMjA0ZGI4MDI1NjEwNDEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjVjYzJmM2I1ODE4ODBlNjhiYWQ4ZjBhYWUxYjEzYTg0NDJhMmM2ZWU5OGNjZGQ3ZDhiOGU5NWM1Y2RlZjI4YTMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImQzZDkwNGJkYjMyMjNkZTcyOTZlYjNhZTI0YmUzMGRhNzJiYTkzOWRjYWIzMTAxNjI1ZmY3MTVlZWQxODViZDUifQ"
+        },
+        {
+          "resource": "repo://lib/studio/stories.ts#L85-L100",
+          "version": "repo-lines-v1:sha256:bc2a68bb8ccf0d36caafdf9fdb2b77368878fdb9504f242b41d08e644ca0390f:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI4MTMyOWFjYTAyY2M1M2NlNzQxMjY2ZmU4YmY3NjllZDI4M2VmYWJkYWMxMTE1MzhjZWY4N2FmOGY4NTBlZDUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjE5MzJmY2RkYjhkMjg3NjBkMmI1ZTAxOWNjMDcxMDVmYjQxOWQ3MmNlYmVkYmZlYWM1MGJmZTM1ZjBmMzdmZDYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijc2NTVjODU4NGQ0OWQwZGJmNmY3NGUwYzMyMWRlNDc1OGUwMjU3NjQzNTRjYThkZWI0MWIyODViNjA2ODExY2YifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_e0beafaac4914638af46d449a988663d",
+      "statement": "Infrastructure is defined in Terraform under infra/modules/athletics: an ECS Fargate app behind a load balancer, RDS, a private photo bucket, SES and End User Messaging configuration sets, WAF, Secrets Manager, KMS and the scheduler; the repository does not show whether that infrastructure has been applied.",
+      "evidence": [
+        {
+          "resource": "repo://infra/modules/athletics/app.tf#L1-L30",
+          "version": "repo-lines-v1:sha256:f121ffe0e0c310fe598dfd0b8f43642ac1b84fabe6c40067ab9c027db44a7267:eyJzZWxlY3RlZExpbmVDb3VudCI6MzAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU2OWI2NTZhMTg5NDk4MjBlZjIzZGIwZmIyMDdiZTgwYjUzNTZjYTZmZTMyMjQ5NmU4MWNkMWMzMTUwMGMxYjEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijc0Y2E4ZTdhYzU5Y2Y0YzcxZTMzNTgyMWFiZDI5NjhkNmNjNWMxOTIzMzQwMGU0MTQyOTNlY2I4YmFjM2RkNjAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImNiNjM3YjYxZmQ0ZTlkZDAyYTFiOTRkZmNjNTQ4NGNhMTFlYTU1ZDJlYWMxMzVlY2JkMTM5MzM3NGYyYzU0Y2UifQ"
+        },
+        {
+          "resource": "repo://infra/modules/athletics/database.tf#L25-L30",
+          "version": "repo-lines-v1:sha256:f8d380d2a63175bbc3cf9d00866e085690afb22a395a2e9cba2af065a712a54d:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYjI4MzI2ZjY1M2IxODk4NzlhNWIzMmU5YzY3NzA5NDVhZTA5YzcxZGMzODg1ZTYyMWQ5YjY2ZTI3MTdlMTI3ZSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMmI1ZjMyNDM1Y2IzY2UyMjNkNDkwMTAxZTgwYzVjNDNiMDM2MDVlNGMwZjliNzk4NjFiOWExMTA1MGU0NWYwNyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZmI1ODBlOTY0ZjgzYTQ3M2Y0M2Q0NDM4NDYyOTQ5ZDY4YjU2MDBmZGE3ODdmMTYzNzQ1ZDAwZGU4OWNiZjM2YSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMjFjZDQ5NzA0M2I0ZmUwMDMzNmJiNzNhNmNhMzkyYjgwYTI2OTMzNzUxOTg3NjMzYmZkYjZjYzE0OTJlZDY0OCJ9"
+        },
+        {
+          "resource": "repo://infra/modules/athletics/email.tf#L5-L10",
+          "version": "repo-lines-v1:sha256:eeac054d33e3c482c8cc8d99d3090f284fd28aee0bef7dafae5cbee5f90b3cc7:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNjViMzU2ODg1N2M3ZTgyNmUxY2FkNzNmYTA2ZTIxMjVkOGRiMDEyZWI4MmU4M2RjYzY5MjBmNWY0MzAzMzg1OSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMjdlNTc4OGQ1ZDlkNzNkMjRhODFkYmMwYTVhNzRiZmE4MmM5YzNiM2FmOTllNTJhZjc5NmU5MGI0NjhhOGEzZCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZjA1YTIyNGYwOWQ4MmQ1ODNkMDMwYTE4NGMyYmE2ZjZmYjY3ZjdkMTM1MmNhMzkxNDAzNzA2NGM4MTVhN2ViZSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTJlZDk5YmE2ZjZkZmIwOWE1OTllZDQ5NDIxNDBiMzA1MGM4NmIyYTk5Y2EyZmQyMDcyMjVhNzY5YjZkZDk3NCJ9"
+        },
+        {
+          "resource": "repo://infra/modules/athletics/sms.tf#L12-L15",
+          "version": "repo-lines-v1:sha256:4edfb5f1e9969b218f943111da8d99b5ed205eae1904d03c36c577c160bc728e:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZGUyNDhlMzJhNzEwNDYxM2QzMDI3Nzk4NzNiYWRlZmM4ZTU3ZWUyMTI2OTQ3ZTg1OWY0MGRlMTUwZTY3NDYwYyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOWY1ZmQ4N2FkN2Y3ZmY1MWJmNDliNDJjYjEwYWFlY2VmMmIwOGY4OGRlZDU0MmFhY2E3ZDFhMWIxMDhkYmFlZCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZDIzOTI4NDI4OGM0ZmJmNTJmYzE2OTI3MWU0Yjk1ZmEzMmE3MDNmNGE1MDllN2EyZjFlOTcyNjFjOTVkOTZmYyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjEsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSJ9"
+        },
+        {
+          "resource": "repo://infra/modules/athletics/storage.tf#L5-L15",
+          "version": "repo-lines-v1:sha256:6b774e1b2f4a7bb2bfc9b251d237a643c988c8f32ceef914e32d23476eb880f5:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZiMDkxZGVmMDQ2ZjY2ZmRiZDRhYjE2OTliYjIyODBiNzc1MWEyMDViYjI2NjQwNjQ1ZTc0NWEyOWM5ZGUwOTQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjYxOGQ5NmJkMWU5MDUwMzA4N2RjMWUyMmY2YTU1OGIxNDI2ODYwOWNlYTBmY2M3MjQ1YTU2MGIyZmRkNDc3ZjYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImE0N2YyNjg1N2Y2MmU1MzE0MThlMGYwNmQ0ZTg5MjI2MjIzZTg0YTliODE5MTFhMWM0MWFlMWUxMDBiN2I3ZWMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImFiMGFjODgwODNlNTczNGFmMGYzMDI4ZWFkZmQ1NTEzNGIyZjVkODdkODMzZTNjNGNmMzg5MThmZmZkOTMzYzIifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_13f6fe2da1dc47b4886a684350cdb5ab",
+      "statement": "The MCP server is built on the @modelcontextprotocol/server package with the Better Auth MCP and OAuth provider packages, not the @modelcontextprotocol/sdk package named in the build plan.",
+      "evidence": [
+        {
+          "resource": "repo://lib/mcp/server.ts#L1-L10",
+          "version": "repo-lines-v1:sha256:3c5050c77333c3190a9ba35cbe9e0872ec3aa206e297f28d557d2aa53ff8f284:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjcxODNmMWYyN2MxZDFmNDQ4MTM4ZDc3NDlmNzM4MGNmZGI4ZDA0MGQ5YTBhYmI2OTRmZjE1NDVmMjA0MTkxMDciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjBhYmU3NGU4MmNkNzg2NmEyZTJjOGNhMzE1OGU5MDI5MTJkMTEzMDVjYWEzZGE3MTY5MDFkNmFjNWY3NzBlMTciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjljYTllZjU3ZGMxMjY5ZTI3NmVlYTMyMzQ4ZTQ3NzE4YTA1YmJjNTM1ZTNlNDJjNzVjYmUyNjE0YWZmMjk0ZjQifQ"
+        },
+        {
+          "resource": "repo://package.json",
+          "version": "repo-file-v1:sha256:c77b671a95791f28404c5ab3fd7689b03297c663bd02a369904a558d20d46e92"
+        }
+      ]
+    },
+    {
+      "id": "claim_af1cd62f21a04a5493bb577a6c2fefb6",
+      "statement": "The fixture files that the seed code imports (fixtures/fall-2026-snapshot.json and fixtures/school-content.json) are listed in the git index but are absent from the inspected working tree, so the seed cannot run from this checkout.",
+      "evidence": [
+        {
+          "resource": "repo://lib/db/fixtures.ts#L1-L6",
+          "version": "repo-lines-v1:sha256:a4025fd2c51537256ec87b9a6351720d9b8e46c37b56ea181986e727af8f80ff:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiY2M1MDM4OTIzNjU4N2ZhODgzOGFmNjY1NDY5M2RiOWExMmU5ZDcxMzcwMWZmYTY1N2ViY2JlN2IwMjllN2M1MSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiN2I1YjgxNDZmZTg2YzI0NTAwZWFhMmI5ZWRiNjlkOGEyYmQ0ZTZlY2NhMTk1YzcxMzZmOTM1YzU0ZGQ0ZWUzYSJ9"
+        },
+        {
+          "resource": "repo://scripts/seed.ts",
+          "version": "repo-file-v1:sha256:f1727810f0be8ad2c20194208959106a2bff0d628970a8ed9df94b4bb3a1a6a3"
+        }
+      ]
+    },
+    {
+      "id": "claim_1de0ee1eedb94e41abc1d9162ef08734",
+      "statement": "The app has no redirects configured for the legacy school and PlayOn sites, so migration and launch work (SPEC §11 phase 8) has no code yet.",
+      "evidence": [
+        {
+          "resource": "repo://next.config.ts",
+          "version": "repo-file-v1:sha256:0e372e404f233e0784376d898bda1f60c7797879d7028cb1fe93357e069ec7b9"
+        }
+      ]
+    },
+    {
+      "id": "claim_ae4b15a873c8450cbc142691fa4178d0",
+      "statement": "The Postgres layer falls back to in-process PGlite when DATABASE_URL is unset, which the dev server and tests use, while production uses node-postgres.",
+      "evidence": [
+        {
+          "resource": "repo://lib/data/db.ts#L1-L12",
+          "version": "repo-lines-v1:sha256:e74088162e12ff7041849df05e7054a517555d84df1be50ea420771363ac3cc6:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY3YWJjZjM3ODFjN2ZiMDdiNGEzZWVkNzZlMmE2N2U0M2I0YWViMTQ1MWUxNmQxMzZjMjBmMjRlNGJhMDQxNTIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQxM2QzNzlhY2YxNWRmNzZhNjRmMjA1NDM4NGE4Njg3OGY0NmNiYmI2YWY4MmQ5NTQ2MTg2MWVlMzNkNWRjODciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijk5ZmJjZWQxNGJlZTVjYTYxMDI5ODllYTczMTFjOTkxNGU0N2U3NWI3OTRlZmNjMDU3ZjMxNzdlYjlmZjVlNDcifQ"
+        },
+        {
+          "resource": "repo://lib/db/postgres.ts",
+          "version": "repo-file-v1:sha256:92091c14ec14bab7e6dc4874117c7dc0f45d3d0745a0b49aeb78ac42ef538bd1"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.9.0",
+    "at": "2026-12-14T08:19:45.764Z"
+  }
+}

@@ -1,0 +1,220 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:311a5cb280e6a3295d131390bb9269e8cc1fac4437a71650a99a805df9a3db39",
+  "claims": [
+    {
+      "id": "claim_ef819c71bc194fc899df6223445bc91c",
+      "statement": "The psd-ci caller runs only on pull_request, grants contents read, and delegates entirely to the PSD401/.github reusable psd-ci workflow pinned to commit 35a8234 (v1.24.0); the repository holds no build or test logic of its own in that workflow.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/psd-ci.yml",
+          "version": "repo-file-v1:sha256:c49a1c68d4048f44665a67d27c69bcf26997c9932bc1b546d04f71c701c50be1"
+        }
+      ]
+    },
+    {
+      "id": "claim_c07f0e8f106e499a8eab9e53d1de68d4",
+      "statement": "Every workflow caller in .github/workflows is a thin caller that pins its reusable workflow to a commit SHA: claude-review and dependabot-auto-merge use fee7c33 (v1.23.0), while psd-ci, security-scan, openwiki and the Dependabot claude-review skip job use 35a8234 (v1.24.0), so a central change requires bumping each caller's pin.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/claude-review.yml",
+          "version": "repo-file-v1:sha256:e27f7732026719343769b985b3c2e2022df2fcb9840e2b9de281d3e4b3d48ca3"
+        },
+        {
+          "resource": "repo://.github/workflows/dependabot-auto-merge.yml",
+          "version": "repo-file-v1:sha256:eecc38129b177e531623db82cb2afd3478f7841fcfd75574c26e7a8acdd8cbf1"
+        },
+        {
+          "resource": "repo://.github/workflows/openwiki.yml",
+          "version": "repo-file-v1:sha256:8c0f149f2fff2015fc697838cc555be6614be472aa0bc8aa92667da59c058f4d"
+        },
+        {
+          "resource": "repo://.github/workflows/psd-ci.yml",
+          "version": "repo-file-v1:sha256:c49a1c68d4048f44665a67d27c69bcf26997c9932bc1b546d04f71c701c50be1"
+        },
+        {
+          "resource": "repo://.github/workflows/security-scan.yml",
+          "version": "repo-file-v1:sha256:65e7a313f5147fcb00a967dfc2a3de715a935e4da1a414d517c3140f3ef10261"
+        }
+      ]
+    },
+    {
+      "id": "claim_27578030514544a4b581a92e09b314f1",
+      "statement": "The repository has no license-check.yml workflow; the license check is part of the security-scan workflow, which runs on pull_request, on push to main, on a Monday 09:00 cron and manually.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/security-scan.yml",
+          "version": "repo-file-v1:sha256:65e7a313f5147fcb00a967dfc2a3de715a935e4da1a414d517c3140f3ef10261"
+        },
+        {
+          "resource": "repo://AGENTS.md",
+          "version": "repo-file-v1:sha256:10757cd34dc10eed57db98edc4f3dd6d0383370ac85b484db9eef7c15cfb421f"
+        }
+      ]
+    },
+    {
+      "id": "claim_73e5a9cabe12497ebaf2caee7f8d4493",
+      "statement": "The claude-review caller runs on PR opened, synchronize, ready_for_review and reopened events, and it grants id-token write because the reusable's claude-code-action OIDC exchange needs it, since the org default token permission is read-only.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/claude-review.yml",
+          "version": "repo-file-v1:sha256:e27f7732026719343769b985b3c2e2022df2fcb9840e2b9de281d3e4b3d48ca3"
+        }
+      ]
+    },
+    {
+      "id": "claim_941f47f1ec8e40d489f998757eca849f",
+      "statement": "Dependabot-triggered PRs skip the real claude-review reusable: a separate job named claude-review calls a no-op reusable with empty permissions, so the required claude-review / claude-review check still reports. The split exists because a Dependabot run cannot grant the called workflow's id-token write permission.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/claude-review.yml",
+          "version": "repo-file-v1:sha256:e27f7732026719343769b985b3c2e2022df2fcb9840e2b9de281d3e4b3d48ca3"
+        }
+      ]
+    },
+    {
+      "id": "claim_d11598296bd4438da2222f32b6c2beff",
+      "statement": "The openwiki caller runs on manual dispatch, on push to main ignoring openwiki/** paths, and on a Monday 08:00 cron; it grants only contents read and pull-requests read, and its writes go through the psd-automation GitHub App key passed as a secret rather than through GITHUB_TOKEN.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/openwiki.yml",
+          "version": "repo-file-v1:sha256:8c0f149f2fff2015fc697838cc555be6614be472aa0bc8aa92667da59c058f4d"
+        }
+      ]
+    },
+    {
+      "id": "claim_ac6e4713047141c6b0212b13a094f1fe",
+      "statement": "The dependabot-auto-merge caller only acts on pull requests opened by dependabot[bot], enables squash auto-merge with psd_reusable_pins enabled, and needs contents write and pull-requests write; the reusable decides which updates qualify.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/dependabot-auto-merge.yml",
+          "version": "repo-file-v1:sha256:eecc38129b177e531623db82cb2afd3478f7841fcfd75574c26e7a8acdd8cbf1"
+        }
+      ]
+    },
+    {
+      "id": "claim_e0b351ef300f44fba1dfa4b470515ed0",
+      "statement": "A Dependabot PR accepted by the auto-merge workflow merges on green required checks without a human approval: the CIO decided this exception on 2026-11-26, and it is limited to patch development-dependency updates and patch or minor bumps of PSD401/.github reusable pins. The cost is that these PRs skip AI review, and every other PR, including major bumps and production dependencies, still needs a person.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/dependabot-auto-merge.yml",
+          "version": "repo-file-v1:sha256:eecc38129b177e531623db82cb2afd3478f7841fcfd75574c26e7a8acdd8cbf1"
+        },
+        {
+          "resource": "repo://docs/DECISIONS.md",
+          "version": "repo-file-v1:sha256:4410870877c68840128c43b604b16b3e6df2ae91369e350b83600dcedf1b2c62"
+        }
+      ]
+    },
+    {
+      "id": "claim_3afb0e90b6644de88d243698fc590f99",
+      "statement": "Tier A repos require one human approval other than the PR author; AGENTS.md states this as the working rule for every PR, and the second approver is still an open question.",
+      "evidence": [
+        {
+          "resource": "repo://AGENTS.md",
+          "version": "repo-file-v1:sha256:10757cd34dc10eed57db98edc4f3dd6d0383370ac85b484db9eef7c15cfb421f"
+        },
+        {
+          "resource": "repo://docs/DECISIONS.md",
+          "version": "repo-file-v1:sha256:4410870877c68840128c43b604b16b3e6df2ae91369e350b83600dcedf1b2c62"
+        }
+      ]
+    },
+    {
+      "id": "claim_cdb0f62ba8564003bf7d60d58949dbcc",
+      "statement": "A repository with zero tests fails psd-ci, so the test suite must always contain tests and cannot be empty.",
+      "evidence": [
+        {
+          "resource": "repo://AGENTS.md",
+          "version": "repo-file-v1:sha256:10757cd34dc10eed57db98edc4f3dd6d0383370ac85b484db9eef7c15cfb421f"
+        }
+      ]
+    },
+    {
+      "id": "claim_d1638a10236d43a2907bbc791c856e72",
+      "statement": "test:e2e (next build followed by playwright test) is not part of psd-ci; psd-ci has no E2E input, no reusable-e2e workflow exists in this repository, and the proposal for an org E2E reusable is still awaiting a Technology Services decision, so Playwright output is pasted into PRs by hand.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/psd-ci.yml",
+          "version": "repo-file-v1:sha256:c49a1c68d4048f44665a67d27c69bcf26997c9932bc1b546d04f71c701c50be1"
+        },
+        {
+          "resource": "repo://docs/QUESTIONS.md",
+          "version": "repo-file-v1:sha256:6fc353c5d035691252745b15afa908cbaa57a2f39fb1db5b83b8585b3ab577a0"
+        },
+        {
+          "resource": "repo://docs/proposals/e2e-ci.md",
+          "version": "repo-file-v1:sha256:e0088f1ecc90067e840aa9a8f6ce83814c73b63cc55371b063cc830229fe50d1"
+        },
+        {
+          "resource": "repo://package.json",
+          "version": "repo-file-v1:sha256:c77b671a95791f28404c5ab3fd7689b03297c663bd02a369904a558d20d46e92"
+        }
+      ]
+    },
+    {
+      "id": "claim_3c59f67d933c479ea592f4f02e9c3b02",
+      "statement": "Dependabot is configured for weekly updates of the github-actions and bun ecosystems; major updates are ignored for all dependencies and for typescript, and minor and patch updates are grouped only in the bun ecosystem. Ignore rules do not suppress Dependabot security alerts.",
+      "evidence": [
+        {
+          "resource": "repo://.github/dependabot.yml",
+          "version": "repo-file-v1:sha256:db894bc6a6255cd1c97ab6995f860ab34291dff71a2f0fb8d2cdb067c5786588"
+        }
+      ]
+    },
+    {
+      "id": "claim_8ac8c2df89964fd48a2f89b422a5fb8a",
+      "statement": "The bun Dependabot ecosystem is used rather than npm because an npm update would edit package.json without bun.lock, which psd-ci's frozen-lockfile install rejects.",
+      "evidence": [
+        {
+          "resource": "repo://.github/dependabot.yml",
+          "version": "repo-file-v1:sha256:db894bc6a6255cd1c97ab6995f860ab34291dff71a2f0fb8d2cdb067c5786588"
+        }
+      ]
+    },
+    {
+      "id": "claim_96ccf27868d04a70bc3bd38c73ef3f62",
+      "statement": "CODEOWNERS assigns @krishagel as owner of .github/, .claude/, .mcp.json, CLAUDE.md, AGENTS.md and vendor/nexus/, so changes to CI and agent configuration are code that needs owner review.",
+      "evidence": [
+        {
+          "resource": "repo://.github/CODEOWNERS",
+          "version": "repo-file-v1:sha256:c44fd188ddbcdf5e6945684e65b4def65ff12a66415031b2d731f110e7358b40"
+        }
+      ]
+    },
+    {
+      "id": "claim_7e493d3821a6409a9d81ef6b5e954498",
+      "statement": "ESLint enforces test quality in unit and E2E test files: vitest/expect-expect, vitest/no-focused-tests and vitest/no-disabled-tests are set to error for **/*.test.{ts,tsx} and e2e/**/*.spec.ts, so assertion-free, focused or skipped tests fail lint.",
+      "evidence": [
+        {
+          "resource": "repo://eslint.config.mjs",
+          "version": "repo-file-v1:sha256:b78fc05fec235b6853d6a4e51315fa7156e443df391f1cde8c46ce594d6f1ef5"
+        }
+      ]
+    },
+    {
+      "id": "claim_fe0fa29e7d2e4162854032bd392c1167",
+      "statement": "The PR evidence bar requires passing tests, clean lint, clean typecheck and a successful build; bug fixes need a failing-then-passing test, and UI changes need screenshots at desktop and 390px width.",
+      "evidence": [
+        {
+          "resource": "repo://AGENTS.md",
+          "version": "repo-file-v1:sha256:10757cd34dc10eed57db98edc4f3dd6d0383370ac85b484db9eef7c15cfb421f"
+        }
+      ]
+    },
+    {
+      "id": "claim_eed7679d01dd47d1b4e45cdc9a7c3e0d",
+      "statement": "The repo's package scripts define the gate commands: test runs vitest run, lint runs eslint, typecheck runs tsc --noEmit, build runs next build, and test:e2e runs next build followed by playwright test.",
+      "evidence": [
+        {
+          "resource": "repo://package.json",
+          "version": "repo-file-v1:sha256:c77b671a95791f28404c5ab3fd7689b03297c663bd02a369904a558d20d46e92"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.9.0",
+    "at": "2026-12-14T08:19:45.764Z"
+  }
+}

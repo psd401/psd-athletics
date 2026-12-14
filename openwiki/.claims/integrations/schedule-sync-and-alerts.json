@@ -1,0 +1,380 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:c50cb633b5498c7a5465b216d43c3eafb7829fe46b8eca2a8c4d2713ebe3722d",
+  "claims": [
+    {
+      "id": "claim_da78da5f341548c4abb722f657d6a1ca",
+      "statement": "Arbiter schedule sync is not implemented: the repository has no Arbiter client, poller, or diff logic, and the only job is deliver-alerts; the Arbiter sync exists only as a spec.",
+      "evidence": [
+        {
+          "resource": "repo://docs/PLAN.md",
+          "version": "repo-file-v1:sha256:ab5db14b0f04b9b2daa7fb7117ce89974a02a6afaa5d1df68de0d5cf5d0011a8"
+        },
+        {
+          "resource": "repo://docs/SPEC.md",
+          "version": "repo-file-v1:sha256:245793f52271c51a249cbc71a934d42d3e9c6abea2283171c324b595761c02aa"
+        },
+        {
+          "resource": "repo://jobs/deliver-alerts.ts",
+          "version": "repo-file-v1:sha256:b57ddd3bd6da52a6db756b22100c87a80a9cee5f1536184ebd99314ca47f7bb9"
+        },
+        {
+          "resource": "repo://lib/schedule/games.ts#L37-L37",
+          "version": "repo-lines-v1:sha256:2af3c1595dd6067dd40c33dc7fb96ed0ea81e7adb9818ed7efe733d8b8daad45:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMmFmM2MxNTk1ZGQ2MDY3ZGQ0MGMzM2RjN2ZiOTZlZDBlYTgxZTdhZGI5ODE4ZWQ3ZWZlNzMzZDhiOGRhYWQ0NSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMmFmM2MxNTk1ZGQ2MDY3ZGQ0MGMzM2RjN2ZiOTZlZDBlYTgxZTdhZGI5ODE4ZWQ3ZWZlNzMzZDhiOGRhYWQ0NSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNGYxYzE0MGJiNmZmNzNmZjc2NzgzYjEwMTVjYjFkNjA1ZGRlOWQ2N2NjMTlkYzgyYjBlNGU0NTc5YTFlYjI0OCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMWE1ZTQzNTZjNTc0MzJhNDg1MjQ3ZjJmMjdhYjQ0MmJiYTQzMWRjZjg5ZmVhZWNjMTFmNjdmNWRkMmMzN2RmMyJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_be99349b90d74f7491666eaac1b2e3fe",
+      "statement": "The Arbiter integration is read-only by design: the platform never writes to Arbiter, and the MCP server exposes schedule reads (psd_athletics_schedule_get, read-only) with no update_schedule tool.",
+      "evidence": [
+        {
+          "resource": "repo://docs/SPEC.md",
+          "version": "repo-file-v1:sha256:245793f52271c51a249cbc71a934d42d3e9c6abea2283171c324b595761c02aa"
+        },
+        {
+          "resource": "repo://lib/mcp/server.ts",
+          "version": "repo-file-v1:sha256:35e4bb18917203ac1cfad5581dbb94a2d9b5cfc2039ed38089ad3413d95a1d95"
+        }
+      ]
+    },
+    {
+      "id": "claim_1a29e3ec32ae4478a467bc4001277657",
+      "statement": "The schema stores Arbiter linkage on games and schools: game.arbiter_id is unique, game.source is fixture or arbiter, and game.last_synced_at and updated_fields are present for sync results; school.arbiter_entity_id holds the ArbiterLive entity ID.",
+      "evidence": [
+        {
+          "resource": "repo://lib/db/schema.ts",
+          "version": "repo-file-v1:sha256:68c47740c76af232ded33c499c515eb7bfd2fc79995a1747bd8b3f9c0c841e6e"
+        }
+      ]
+    },
+    {
+      "id": "claim_5e0b45b56a8c43568b9bb59eb37ab093",
+      "statement": "The schedule_change table (pending, applied, held) is defined in the initial Drizzle migration but is absent from the application schema module, and nothing in the code writes it.",
+      "evidence": [
+        {
+          "resource": "repo://drizzle/0000_initial_schema.sql",
+          "version": "repo-file-v1:sha256:1c3b351aa6ff391e0ae63260ef994468d8ba76629150521857f47255ec6d8783"
+        },
+        {
+          "resource": "repo://lib/db/schema.ts",
+          "version": "repo-file-v1:sha256:68c47740c76af232ded33c499c515eb7bfd2fc79995a1747bd8b3f9c0c841e6e"
+        }
+      ]
+    },
+    {
+      "id": "claim_b80cba55bd6040fbabf5e67347acec06",
+      "statement": "The spec's sync rules are: poll every 15 minutes between 6 AM and 10 PM; hold any change within 2 hours of game time for a person; auto-publish JV and C-team changes; publish a change automatically and text followers once when the league site shows the same change; otherwise hold it for a person.",
+      "evidence": [
+        {
+          "resource": "repo://docs/SPEC.md",
+          "version": "repo-file-v1:sha256:245793f52271c51a249cbc71a934d42d3e9c6abea2283171c324b595761c02aa"
+        }
+      ]
+    },
+    {
+      "id": "claim_175f1a925fcf42c6902bb6a62a629f70",
+      "statement": "The Arbiter entity IDs are mapped in the spec: 8486 is Gig Harbor and 17802 is Peninsula; the access path to Arbiter data (API, partner feed, or ICS export) is still unconfirmed.",
+      "evidence": [
+        {
+          "resource": "repo://docs/QUESTIONS.md",
+          "version": "repo-file-v1:sha256:6fc353c5d035691252745b15afa908cbaa57a2f39fb1db5b83b8585b3ab577a0"
+        },
+        {
+          "resource": "repo://docs/SPEC.md",
+          "version": "repo-file-v1:sha256:245793f52271c51a249cbc71a934d42d3e9c6abea2283171c324b595761c02aa"
+        }
+      ]
+    },
+    {
+      "id": "claim_b4d512bedcf94453a18953de56b933bc",
+      "statement": "The schedule.confirm permission action exists for confirming a held Arbiter change, but no route or action in the app calls it.",
+      "evidence": [
+        {
+          "resource": "repo://lib/permissions/index.ts",
+          "version": "repo-file-v1:sha256:1afdf153681e6700373073f18e07e5fa4d2a0ca574816900c3812771346bf926"
+        }
+      ]
+    },
+    {
+      "id": "claim_bd6406e45f7d41eaaa74acc1396fa5c1",
+      "statement": "queueGameChange and queueFinal are the only entry points that enqueue schedule-change and final alert messages, and no non-test code calls them yet; the decision record says the Arbiter sync and Studio confirmation will call them.",
+      "evidence": [
+        {
+          "resource": "repo://docs/DECISIONS.md",
+          "version": "repo-file-v1:sha256:4410870877c68840128c43b604b16b3e6df2ae91369e350b83600dcedf1b2c62"
+        },
+        {
+          "resource": "repo://lib/alerts/outbox.ts",
+          "version": "repo-file-v1:sha256:275ff8b3886ef0d85bd3603670111bc340b65d06201ebd66f361c11ad5b4288e"
+        }
+      ]
+    },
+    {
+      "id": "claim_92372c759ac9470cbf957845a35d4ed8",
+      "statement": "Following a team needs no account: startFollow parses the contact (email, or a US mobile normalized to +1 followed by ten digits), requires a configured sender for that channel, at least one existing team, and a choice of changes or finals, then saves an unverified follower.",
+      "evidence": [
+        {
+          "resource": "repo://app/alerts/actions.ts",
+          "version": "repo-file-v1:sha256:0a353f7525dc6fed57ed3e94c704f666d3a562e391b1b27fa6a69aedb4a549be"
+        },
+        {
+          "resource": "repo://lib/alerts/contact.ts",
+          "version": "repo-file-v1:sha256:594a9cd5bdcd93c59485309686ccf15e696d22e04590fd66a924d2611737fb40"
+        },
+        {
+          "resource": "repo://lib/alerts/follow.ts",
+          "version": "repo-file-v1:sha256:76e16042383b155e2168c11946ceb5c7bab3eb0cfa4ab00a5bff6b293c8b450f"
+        }
+      ]
+    },
+    {
+      "id": "claim_7213c6037ca343e78947a1cb00b5cbe4",
+      "statement": "Sign-up is double opt-in for both email and text: a six-digit code is sent through the channel sender, stored only as a salted SHA-256 hash with a try counter, expires after 30 minutes, locks after five wrong tries, and a new code cannot be requested within two minutes.",
+      "evidence": [
+        {
+          "resource": "repo://lib/alerts/alerts.test.ts",
+          "version": "repo-file-v1:sha256:9f3c9c73296ee8e5f99a656529e329d2a1770400617f6eb361c5a1f7476d0c88"
+        },
+        {
+          "resource": "repo://lib/alerts/follow.ts",
+          "version": "repo-file-v1:sha256:76e16042383b155e2168c11946ceb5c7bab3eb0cfa4ab00a5bff6b293c8b450f"
+        }
+      ]
+    },
+    {
+      "id": "claim_039f586284f8446d8d1ef6d2d1321a32",
+      "statement": "A follower becomes verified only when the correct code is confirmed, which sets verified_at and clears stopped_at; only verified, non-stopped followers of a game's team who want that kind of message are queued.",
+      "evidence": [
+        {
+          "resource": "repo://lib/alerts/follow.ts",
+          "version": "repo-file-v1:sha256:76e16042383b155e2168c11946ceb5c7bab3eb0cfa4ab00a5bff6b293c8b450f"
+        },
+        {
+          "resource": "repo://lib/alerts/outbox.ts",
+          "version": "repo-file-v1:sha256:275ff8b3886ef0d85bd3603670111bc340b65d06201ebd66f361c11ad5b4288e"
+        }
+      ]
+    },
+    {
+      "id": "claim_eb8e9d20dc074cccb7929e2f18a0f7e4",
+      "statement": "The outbox sends at most one message per change per follower: a queued message is skipped when the same follower already has an alert message for the same game with the identical body in any status, so the deduplication key is the message text.",
+      "evidence": [
+        {
+          "resource": "repo://lib/alerts/alerts.test.ts",
+          "version": "repo-file-v1:sha256:9f3c9c73296ee8e5f99a656529e329d2a1770400617f6eb361c5a1f7476d0c88"
+        },
+        {
+          "resource": "repo://lib/alerts/outbox.ts",
+          "version": "repo-file-v1:sha256:275ff8b3886ef0d85bd3603670111bc340b65d06201ebd66f361c11ad5b4288e"
+        }
+      ]
+    },
+    {
+      "id": "claim_1408ff647d8d4a60a128cccb1aa7524a",
+      "statement": "Finals are queued only from the recorded score: queueFinal requires a final result with both scores present, otherwise it queues nothing, and sends only to followers who opted into finals.",
+      "evidence": [
+        {
+          "resource": "repo://lib/alerts/alerts.test.ts",
+          "version": "repo-file-v1:sha256:9f3c9c73296ee8e5f99a656529e329d2a1770400617f6eb361c5a1f7476d0c88"
+        },
+        {
+          "resource": "repo://lib/alerts/outbox.ts",
+          "version": "repo-file-v1:sha256:275ff8b3886ef0d85bd3603670111bc340b65d06201ebd66f361c11ad5b4288e"
+        }
+      ]
+    },
+    {
+      "id": "claim_2ce89658a94d4bc584b1298cbf318845",
+      "statement": "Quiet hours hold queued messages from 9 PM to 7 AM Pacific, except messages about a game whose start date is the current Pacific date; held messages stay queued and are counted as waiting.",
+      "evidence": [
+        {
+          "resource": "repo://lib/alerts/alerts.test.ts",
+          "version": "repo-file-v1:sha256:9f3c9c73296ee8e5f99a656529e329d2a1770400617f6eb361c5a1f7476d0c88"
+        },
+        {
+          "resource": "repo://lib/alerts/outbox.ts",
+          "version": "repo-file-v1:sha256:275ff8b3886ef0d85bd3603670111bc340b65d06201ebd66f361c11ad5b4288e"
+        }
+      ]
+    },
+    {
+      "id": "claim_962fea2619534fc4a123d82b0767cad4",
+      "statement": "Each outbox run loads up to 200 queued messages, marks each sent (with sent_at and provider_id) or failed, and marks messages for stopped followers failed without sending; a failed message is not retried by the job.",
+      "evidence": [
+        {
+          "resource": "repo://lib/alerts/outbox.ts",
+          "version": "repo-file-v1:sha256:275ff8b3886ef0d85bd3603670111bc340b65d06201ebd66f361c11ad5b4288e"
+        }
+      ]
+    },
+    {
+      "id": "claim_e0583b6c839f4f5895894932374d0834",
+      "statement": "The delivery job is safe to re-run only in the sense that finished messages are not reselected; there is no row lock or claim step, and the status update follows the provider call, so overlapping runs or a crash between send and update could resend a message.",
+      "evidence": [
+        {
+          "resource": "repo://jobs/deliver-alerts.ts",
+          "version": "repo-file-v1:sha256:b57ddd3bd6da52a6db756b22100c87a80a9cee5f1536184ebd99314ca47f7bb9"
+        },
+        {
+          "resource": "repo://lib/alerts/outbox.ts",
+          "version": "repo-file-v1:sha256:275ff8b3886ef0d85bd3603670111bc340b65d06201ebd66f361c11ad5b4288e"
+        }
+      ]
+    },
+    {
+      "id": "claim_dac3658781dc4972a08be932a8a8a010",
+      "statement": "Each outgoing text ends with 'Reply STOP to end.', relying on AWS to answer STOP and keep the opt-out list, while each email ends with a signed stop link to /alerts/stop; the stop token is an HMAC-SHA256 of the follower ID keyed by ALERTS_SECRET or BETTER_AUTH_SECRET, and production throws if neither is set.",
+      "evidence": [
+        {
+          "resource": "repo://lib/alerts/eum-sender.ts",
+          "version": "repo-file-v1:sha256:a9b47850f90467389225954a00e4d5145d87605f52cbeecea4707c6c3cd83637"
+        },
+        {
+          "resource": "repo://lib/alerts/follow.ts",
+          "version": "repo-file-v1:sha256:76e16042383b155e2168c11946ceb5c7bab3eb0cfa4ab00a5bff6b293c8b450f"
+        },
+        {
+          "resource": "repo://lib/alerts/outbox.ts",
+          "version": "repo-file-v1:sha256:275ff8b3886ef0d85bd3603670111bc340b65d06201ebd66f361c11ad5b4288e"
+        }
+      ]
+    },
+    {
+      "id": "claim_0d45fef5076f4105a6f6156e67a69e40",
+      "statement": "The stop page requires a button press before stopping, so link scanners cannot unsubscribe followers; stopFollow verifies the token with a timing-safe comparison and sets stopped_at, which stops every team and channel for that follower.",
+      "evidence": [
+        {
+          "resource": "repo://app/alerts/actions.ts",
+          "version": "repo-file-v1:sha256:0a353f7525dc6fed57ed3e94c704f666d3a562e391b1b27fa6a69aedb4a549be"
+        },
+        {
+          "resource": "repo://app/alerts/stop/page.tsx",
+          "version": "repo-file-v1:sha256:784d692c34e8b2526e07a163b33656c0a605d587d3c06b56b6a7b31b3c321088"
+        },
+        {
+          "resource": "repo://lib/alerts/follow.ts",
+          "version": "repo-file-v1:sha256:76e16042383b155e2168c11946ceb5c7bab3eb0cfa4ab00a5bff6b293c8b450f"
+        }
+      ]
+    },
+    {
+      "id": "claim_8cd0729cd885496d91f0458688fa55f4",
+      "statement": "When AWS End User Messaging reports that a destination opted out, the sender throws OptedOutError and the outbox sets stopped_at on that follower, stopping all of their alerts, not only texts.",
+      "evidence": [
+        {
+          "resource": "repo://lib/alerts/eum-sender.ts",
+          "version": "repo-file-v1:sha256:a9b47850f90467389225954a00e4d5145d87605f52cbeecea4707c6c3cd83637"
+        },
+        {
+          "resource": "repo://lib/alerts/outbox.ts",
+          "version": "repo-file-v1:sha256:275ff8b3886ef0d85bd3603670111bc340b65d06201ebd66f361c11ad5b4288e"
+        }
+      ]
+    },
+    {
+      "id": "claim_73912ac041a54f67931ecb15f6b68d5e",
+      "statement": "Sender selection is configuration-driven: local development sign-in logs messages only; AWS uses SES for email when ALERTS_EMAIL is ses with a from address, and End User Messaging for text only when ALERTS_SMS is eum with a pool ARN; otherwise neither channel is available and sign-up refuses with a 'later' message.",
+      "evidence": [
+        {
+          "resource": "repo://lib/alerts/eum-sender.ts",
+          "version": "repo-file-v1:sha256:a9b47850f90467389225954a00e4d5145d87605f52cbeecea4707c6c3cd83637"
+        },
+        {
+          "resource": "repo://lib/alerts/sender.ts",
+          "version": "repo-file-v1:sha256:a04e40b9ad6a4ce8036d675df2c7c44f8d0874cb7c695b6fc09c61d94182e749"
+        },
+        {
+          "resource": "repo://lib/alerts/ses-sender.ts",
+          "version": "repo-file-v1:sha256:0ed8385a039344ddb31d829100613ce54177fadc850bdc2fa7981b8641b65e27"
+        }
+      ]
+    },
+    {
+      "id": "claim_4f10926d3c2b4d259329979e000273b0",
+      "statement": "Queued text messages wait indefinitely when no SMS sender is configured, since the outbox counts them as waiting instead of failing them.",
+      "evidence": [
+        {
+          "resource": "repo://lib/alerts/outbox.ts",
+          "version": "repo-file-v1:sha256:275ff8b3886ef0d85bd3603670111bc340b65d06201ebd66f361c11ad5b4288e"
+        },
+        {
+          "resource": "repo://lib/alerts/sender.ts",
+          "version": "repo-file-v1:sha256:a04e40b9ad6a4ce8036d675df2c7c44f8d0874cb7c695b6fc09c61d94182e749"
+        }
+      ]
+    },
+    {
+      "id": "claim_542a553fb3f5405d97a3ec11cf46238b",
+      "statement": "In AWS, an EventBridge Scheduler runs the app image with 'bun run job deliver-alerts' at the alerts_schedule rate, which defaults to every 5 minutes; scripts/job.ts loads named job modules from jobs/.",
+      "evidence": [
+        {
+          "resource": "repo://infra/modules/athletics/jobs.tf",
+          "version": "repo-file-v1:sha256:cee0e5edde49baecfe2025eb9ad5609c9a36f37dcd385a0809bb6a2bd37618c7"
+        },
+        {
+          "resource": "repo://infra/modules/athletics/variables.tf",
+          "version": "repo-file-v1:sha256:b972241199b1703692311b697470fec75ebd6061e283ef7bd87cf2a91cacb7a5"
+        },
+        {
+          "resource": "repo://scripts/job.ts",
+          "version": "repo-file-v1:sha256:3ab0416cc5e726939e2ca70d76a9948c732d6be1d087663063235d9dbfaa8ff8"
+        }
+      ]
+    },
+    {
+      "id": "claim_b2e052407f0d4eea8043a8d20223275a",
+      "statement": "Alert records are stored in follower, follower_team, alert_message and verification tables; alert_message.kind includes change, final and album, but only change and final messages are ever queued, so album alerts are not implemented.",
+      "evidence": [
+        {
+          "resource": "repo://lib/alerts/outbox.ts",
+          "version": "repo-file-v1:sha256:275ff8b3886ef0d85bd3603670111bc340b65d06201ebd66f361c11ad5b4288e"
+        },
+        {
+          "resource": "repo://lib/db/schema.ts",
+          "version": "repo-file-v1:sha256:68c47740c76af232ded33c499c515eb7bfd2fc79995a1747bd8b3f9c0c841e6e"
+        }
+      ]
+    },
+    {
+      "id": "claim_78ad692773de406c83f0e11621a4f470",
+      "statement": "Contacts are shown masked wherever the app displays or logs them: the confirmation page and dev logs mask the address, and a full contact is passed only to the sending provider.",
+      "evidence": [
+        {
+          "resource": "repo://app/alerts/confirm/page.tsx",
+          "version": "repo-file-v1:sha256:86220dc5667bfd5de12547376b4c70e61b8f172ef0c73431f495942e83d46dea"
+        },
+        {
+          "resource": "repo://lib/alerts/contact.ts",
+          "version": "repo-file-v1:sha256:594a9cd5bdcd93c59485309686ccf15e696d22e04590fd66a924d2611737fb40"
+        },
+        {
+          "resource": "repo://lib/alerts/sender.ts",
+          "version": "repo-file-v1:sha256:a04e40b9ad6a4ce8036d675df2c7c44f8d0874cb7c695b6fc09c61d94182e749"
+        }
+      ]
+    },
+    {
+      "id": "claim_b980e406fca54ce08c4ffe596a3aede4",
+      "statement": "The alert test suite covers sign-up and confirmation, the lockout and expiry rules, the resend limit, the stop token, outbox deduplication, quiet hours, finals, failed sends and opt-out handling, but no test covers Arbiter sync because there is no sync code.",
+      "evidence": [
+        {
+          "resource": "repo://lib/alerts/alerts.test.ts",
+          "version": "repo-file-v1:sha256:9f3c9c73296ee8e5f99a656529e329d2a1770400617f6eb361c5a1f7476d0c88"
+        },
+        {
+          "resource": "repo://lib/alerts/eum-sender.ts",
+          "version": "repo-file-v1:sha256:a9b47850f90467389225954a00e4d5145d87605f52cbeecea4707c6c3cd83637"
+        },
+        {
+          "resource": "repo://lib/alerts/ses-sender.ts",
+          "version": "repo-file-v1:sha256:0ed8385a039344ddb31d829100613ce54177fadc850bdc2fa7981b8641b65e27"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.9.0",
+    "at": "2026-12-14T08:19:45.764Z"
+  }
+}

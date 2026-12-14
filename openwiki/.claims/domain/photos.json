@@ -1,0 +1,320 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:f4297b93bad7ecbeeb577a67bdd239e52411804021fdaed424a6e66c0dec7af5",
+  "claims": [
+    {
+      "id": "claim_abfa298c16cb4ec29fba8bb789870fba",
+      "statement": "Photo ingest re-encodes every upload into thumb, card and full WebP variants plus an original JPEG, and the tests assert that no variant retains EXIF, XMP or IPTC metadata, so location data is stripped at ingest.",
+      "evidence": [
+        {
+          "resource": "repo://lib/photos/ingest.test.ts#L1-L30",
+          "version": "repo-lines-v1:sha256:13bc9647989e8f308c55854957a0fe2c17ed1b3c33c22987ca0d433c4a2beaef:eyJzZWxlY3RlZExpbmVDb3VudCI6MzAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRjZDBkMmE3MjMxZTI2OTRjODhjZGQ1NWNlZTE1OGRmMjUxOTg0YTc5ZjQ0YTUyNTgwYTI3YmUwOWQ5NmIyN2YiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjVmMDNjMzE3ZGY0MzYyNzUwYTc0ZDg1Yjc1NTE2NDQ0MGFkMjM1NmQ5Y2FjYTJhZTRkNjk1M2I4Zjg3NzUxZTMifQ"
+        },
+        {
+          "resource": "repo://lib/photos/ingest.ts#L1-L3",
+          "version": "repo-lines-v1:sha256:c5a0cdd899e720e19ffd474137992528dfaef322a54a9fd7897b75835fa98223:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMWE1YWRkNTA4OTMzYWU2MmJmZGJhY2RmOGMwZjQzMzQ1M2I0YTU5ZDQyZWQxYTRjZjUxMGQ5NmQwMTJmYTgzYyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMTc4ZjM3MDQ5MGU2NTU3NjlhYmNhZDNkMzI3ZmRjNjMyZWYwZWYwYThmMzYzOTNlMzk1MmI0Y2RhNTNlMzFhOSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNThjMDMwMzFhNTJlMGRkODZjNWJmYmMyNmU0MTZkYWQxMGZhNzU3MTM3ZDcwZWIzODgyNjMyODkwMzZiZGZiYiJ9"
+        },
+        {
+          "resource": "repo://lib/photos/ingest.ts#L52-L91",
+          "version": "repo-lines-v1:sha256:c47eb21b360e3a9b7c0532b7581e45e774eda177d4ddfe22505c31babe090798:eyJzZWxlY3RlZExpbmVDb3VudCI6NDAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImMzODIxZDRhM2Q0ODc0YzE1MTY3MzI4MTlhNjJhMjk4YjRjOTU1N2JiNjQzNTQxYjQxNzNjODUxNTVkZWY5YmUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM1ZjE4NjFmMjVjMDI5ZDUwOWM0MTZhYTZkNzRjMzE3ZWZkZTQ3ZGFjNTU5Y2ZkYmFmYmVkYWNiMmZmMDk0ZjIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQ3MGMzNGIwYTI4NzRjZDRjMTFmNDdlODcwNjk4Y2JjZjBmODViNWE3NDIwNDQzMDNlMmJhZTY3Zjc1ZWM0MTIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_a86ceba5d3e948fdbf4796946f133250",
+      "statement": "Capture time is read from EXIF DateTimeOriginal (falling back to DateTimeDigitized); the camera's OffsetTimeOriginal is used when valid, otherwise the wall-clock time is interpreted as Pacific, and photos without a usable time store a null takenAt.",
+      "evidence": [
+        {
+          "resource": "repo://lib/photos/ingest.test.ts#L19-L40",
+          "version": "repo-lines-v1:sha256:2293f9ca853ec2c7214f1bc8e3e7b4b8153602eec9a33c8d71957e072061e876:eyJzZWxlY3RlZExpbmVDb3VudCI6MjIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImEwOTAzYTk4YWVkZmRmYTYyMWNhNjE1MTRmM2JhZjZjNWMzZDU0NmEwNTIwNWYwNjg4YWViZjBjNzcwYmE4MzAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU2NmRlYjRjMjUzMjVlNDk1ODhmOTY4Nzk1ZmJiN2YwZTc2YzEwNzRhOGRkZjkzZjZiZWU0OTVmNjNhNWVjYzkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjIzMzk3YmI0MTRkMDc0ZjEyYWExMDBjNzY3MmM4MjAxODU0NmZlOTgyY2U2NWIxOGUxOTIxMmI1M2I4MGNiNTgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjdmM2Y4OWI1N2Y1ZjZjNDg4ZjQ2N2QyNzNhZDM1ZTMxOTUzMjBiNDU1Njk4M2QxN2M3NDRlYTExN2Q1MGQ0ZjgifQ"
+        },
+        {
+          "resource": "repo://lib/photos/ingest.ts#L29-L62",
+          "version": "repo-lines-v1:sha256:ef287f000b23f37d520450000ae41026a3a1a274f22b5f9a7ebe3a9a045e32bf:eyJzZWxlY3RlZExpbmVDb3VudCI6MzQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxNDY0ZDJiZTllMTgxZWQ3NjJhMmQ3ZmQ3MDQyOTVmNzA2ZWFjOGUyMWUxMjM2YTllNzgzMDIwYTkxYmZjYzgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNiZjI2YjYzNThkNGNjOGFjMmY0Njc3MWQzNmQ0OWJiZTAxMWFjYmU2YTViNzJhODk0ZDcwOTFhMTY4NDFjNjgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjFjN2U4YWNiYTBlYTI2YTU4M2E0ZDMyY2RlMTMzNjJlMWZkOWY3M2ZjNzZhOGJiZjk2NWI3Y2JjYTMwN2Y2NDAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImRlMDcwM2ExMjg5MDZhMDNkOTk1M2RjZTNiNzllZmI5ZjhhY2Q0M2JmZDkwNGFmMmZmMmU2N2RjNmJiYWY0ZTkifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_e639b5e9402d49cda0608d4111d7e100",
+      "statement": "Ingest refuses files that are not readable JPEG, PNG, WebP, HEIF or AVIF images, refuses images over 50 megapixels, and never enlarges public sizes (thumb 480, card 1200, full 2400 px); no AVIF variant is produced.",
+      "evidence": [
+        {
+          "resource": "repo://lib/photos/ingest.test.ts#L49-L56",
+          "version": "repo-lines-v1:sha256:d10aecf1463e507b41a3d7403cf24820444e29a424ea358e3b3825bf105246d2:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiM2EzZTQ2Zjk0Mjc2YjZmNmY0ZWQxZjAyYWY3OGJlZjZhMmVlMWM0MzlkZDU1ODRiOTczOTQ4MzEzMjE0ZDJiNyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZjZmNWI0MGIxNTg0NTdkMTc4NjRmMjE3OTA3ODZkZDVhMmVjZGI2NGI2NmE2NTFmNzg4ZDRlMjVjZDMzMDNkMiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZjQyZDJiZjJiNDBjZTY1ZmNmODVjNTRkNjRiYjA2ZGVkNTA0OTQ5NzQwMmQ1MDE4Mzc2NzQ0NWU0NTcyNjVhNCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+        },
+        {
+          "resource": "repo://lib/photos/ingest.ts#L22-L40",
+          "version": "repo-lines-v1:sha256:da5e7aed913aac32a1b4a84321f69c5ea0dcbd4e9449633499d79c942d89736b:eyJzZWxlY3RlZExpbmVDb3VudCI6MTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImViMjlmYzk0NTk0NWQ3NzNkYTM4Zjg4OWE1NDQwYmJkYjRlM2I5MGRlMTMzNTJiMGQ2Y2M3N2ZhOTE4NDg2ZTEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijk2NDhhYzE0MjJiMWM0ZTVlMWJmOGJjNzY1ZTEwY2QyMjFmNDRjM2U4MTg0YjBkMzRkY2M4NDYyMjVmN2M2YjkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjA4YjNjZTRlYzVhZWFkYzdkNTU0YjBlZDMyNDQzZWFlMjhjOGFkNDViYzRiYjcxNGQ1YTM1NGNiZjQyMjFlZWQifQ"
+        },
+        {
+          "resource": "repo://lib/photos/ingest.ts#L67-L91",
+          "version": "repo-lines-v1:sha256:62065ce0f8b212d2a5c36cd3d864aec37a2d8300c16a056e6d0e8f863f522a8b:eyJzZWxlY3RlZExpbmVDb3VudCI6MjUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjczNzkzYTgxZWVkZjdhMzljNGNlZGFlM2ZhYmJiNmYzZGYwYjMwZDc0ZTQ2YmRhMmE0YjZmN2U1MWZmNTg2OGUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM1ZjE4NjFmMjVjMDI5ZDUwOWM0MTZhYTZkNzRjMzE3ZWZkZTQ3ZGFjNTU5Y2ZkYmFmYmVkYWNiMmZmMDk0ZjIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjcyZWNlMTZkMjgyMmNmZGMxYjY2ZmJkMGFiY2IzMjkyNjNjYzRjYzYyNzQwNGIxZTM5MmNiYzM1ZTM4YzI4OTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_0b225ffa14d14e67a18335577456632d",
+      "statement": "A batch is processed before any file is stored, so a file that fails ingest stores nothing from the batch.",
+      "evidence": [
+        {
+          "resource": "repo://lib/photos/albums.test.ts#L60-L66",
+          "version": "repo-lines-v1:sha256:fe9e54056a2f8129f0a2b964f2ba8eb895d11f51a2c9bec203109b6f6ad27fd5:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNDU1ZjNmMmMyZTczZWQ0YWU3MzM5ODk2YzQzNWQxZGUwOGExZGM4NjVlYTEyNDczODZmMjMzYjI2OTRhY2M0ZSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDA4OWMxNmU0MmYwODYwMzZhODlmNDhjMDFmN2MzZDQ0M2MyZjZiOTc4NDc0NjhjOTlmYWZiNzk0OTMwZGRmYSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiM2MzYTc4NDJiY2FkNjE1MDQxMDY4ODM1Yzg2YzFhNDI4MTc5M2E4NjNjNmIzMGQwOTQxYWU0MjYxOGQ4NTkxMCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYjExZjI5YmUxM2Y1MjJkODlkNGEzMjU0Y2JmNGVlYWVhZThmNjA4NmIxZDFhMTU3MDY3YjUwOGE1ZmU0OTA3ZiJ9"
+        },
+        {
+          "resource": "repo://lib/photos/albums.ts#L72-L100",
+          "version": "repo-lines-v1:sha256:e6ace28195f68c873ed78ece346c7701b5d44ba46d30a6487e321a47ff7edf94:eyJzZWxlY3RlZExpbmVDb3VudCI6MjksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijc5ZjFmMDBlZjk4MDkxMTg1YzI3YTQ1MDRkY2M1YWUxNzQ0ZjA0NTNmZDkzNTRjZWYyZDVjOGY3MjczZDM3YTQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM0Y2YxYWExODJjYzQxMzM1NzVkNmFiZTZiMWQyZTBiN2Q1OWU3MmEzZDI2OTMwYWMwOWI3ZmQyYTE1NGNlY2UiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjBiZDc2ODIyN2E3YzIyYmVlMDM4ZTdiYmQwNjViYjZjNTM4ZjAyZTJiZTZkOTAyMzg5M2E3ODhhODZkNDhmZjciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjVmOGRhZGQyNzYxYWZjZmMzZDgxNTVkMTM2YTUyY2YyYjI4OTgwYzc0MzkyMDc5MTI4YzliZTA2MGU4YTJhNWIifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_663e2f062ccb40d5a5052ddd612660e4",
+      "statement": "The upload route rejects cross-site Origin headers, requires a session, caps uploads at 20 files of 25 MB each, and reports that location data was removed after a successful upload.",
+      "evidence": [
+        {
+          "resource": "repo://app/studio/photos/%5Bid%5D/upload/route.ts#L1-L58",
+          "version": "repo-lines-v1:sha256:64a1c34b38d3a1c565ee505eec3b0d57f1bab5477703e9647a411a8949887339:eyJzZWxlY3RlZExpbmVDb3VudCI6NTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjUwMzM0NTI3NWU0MGMzNmYyOTZlNDE0YTc1YTY1N2M4NTM2NzI4ZGM0MjJjYTNiZTlkMTNjYWYxYzFiNmZjZDkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_1f1485b75dd84ca886d0b6716c9a2751",
+      "statement": "Photo storage is selected by environment: PHOTO_STORAGE=s3 uses the S3 bucket named by PHOTO_BUCKET (required), otherwise a local folder from PHOTO_STORAGE_DIR or .data/photos; both adapters validate keys so that path traversal is rejected.",
+      "evidence": [
+        {
+          "resource": "repo://lib/photos/s3-storage.ts#L1-L31",
+          "version": "repo-lines-v1:sha256:2e11fe3f44c663d6a5cb65fa135ea3b3b9360db27e4f38ff83f8dd96c20e476a:eyJzZWxlY3RlZExpbmVDb3VudCI6MzEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI3ZGYzYTFlZDhmNDZlM2IwM2Q0N2JjMDVkNGU4ZWQ0NzcyZWIzOWU3MzFkZWFlMDY1OGZlYmU5ODUyMzdiM2MiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://lib/photos/storage.ts#L1-L85",
+          "version": "repo-lines-v1:sha256:2f24910b9bac8aee05ceee9ef7d891b46e7a3c91d2c9de118995cf93448f78e0:eyJzZWxlY3RlZExpbmVDb3VudCI6ODUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZlOTRjMjk5ODhjZWYyZGY3MjE5MzI0NzdkNjhmYzQxNjY5MTVkMmFmMjMwNjM4Njk4MDRjOWRiMDQ2ODcwOGEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_a00f5ae4b0ce4043900fbb7ea4aa7691",
+      "statement": "Uploads from people without album.publish permission are stored with heldReason 'Waiting for the coach to review'; a head coach or AD upload is not held, and only album.publish holders can release a held photo.",
+      "evidence": [
+        {
+          "resource": "repo://lib/photos/albums.test.ts#L38-L47",
+          "version": "repo-lines-v1:sha256:5e962db40ac022f5f1beaa4ce2e3d96ccd5cb8594c32d206173728a000c48a9e:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM0NjdmY2QxNDk3NzY1ZTQxMDdiNDAzMzQ4ZGZkYjMwY2M1OWQxMjgyYmRhZWQ1OTk3NTQzNmFmZTU2NTdjMTUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjlkYmU4NDc0MWVkMzViOWJkNzVkMDA0NzI2MTk1M2ZjYjUzOTg5ZmVjYjQ5NjUzNTU1Y2U2MjU5NzM3ZThiNjciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImVhNjEyZTBmMDU2NDE1OTdmZjk0YWNkMGZiNWE4Yzc4MjgzZTE5Mjg5OTg1YTdkYThjYTU2ZGZkYjdlZTgxMTUifQ"
+        },
+        {
+          "resource": "repo://lib/photos/albums.ts#L124-L140",
+          "version": "repo-lines-v1:sha256:4929d130dfdbb7b2e03a47d57de65206939b2b54a55256186d180f3bada9ea6e:eyJzZWxlY3RlZExpbmVDb3VudCI6MTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjhiNjljNDI5N2Y5NTg3NDAxZDQzYThlMWRhNTg4ZDU1NDY5ZDY1MWNlZjYwM2VlMTAzYTk3MWYxOTBiOGNhOTIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZmNjEzYjU1M2QwZGU4YjY5NTcxMDFkZjhiNjU0MjM2MDE5NDYyZTk4NWNhMTA0ODFmN2E5ZTYyOGRlM2I5MTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjdkMGIyMzIzYmM5MTJmNDgxZmEyMjA5ZDU0NmVlZDkyODllMDUxNDg4NTVlMDlkNWUzNzJjYTI2YjM1MTRjZWYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImI0OWI0OTRiZjYyMWYwYWE2YzU3NWRjNzJmMjg0NzA2MTYwNzU2N2RhNTY3MDM1YmZjY2UzZWY4M2MzYWI2NDQifQ"
+        },
+        {
+          "resource": "repo://lib/photos/albums.ts#L72-L100",
+          "version": "repo-lines-v1:sha256:e6ace28195f68c873ed78ece346c7701b5d44ba46d30a6487e321a47ff7edf94:eyJzZWxlY3RlZExpbmVDb3VudCI6MjksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijc5ZjFmMDBlZjk4MDkxMTg1YzI3YTQ1MDRkY2M1YWUxNzQ0ZjA0NTNmZDkzNTRjZWYyZDVjOGY3MjczZDM3YTQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM0Y2YxYWExODJjYzQxMzM1NzVkNmFiZTZiMWQyZTBiN2Q1OWU3MmEzZDI2OTMwYWMwOWI3ZmQyYTE1NGNlY2UiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjBiZDc2ODIyN2E3YzIyYmVlMDM4ZTdiYmQwNjViYjZjNTM4ZjAyZTJiZTZkOTAyMzg5M2E3ODhhODZkNDhmZjciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjVmOGRhZGQyNzYxYWZjZmMzZDgxNTVkMTM2YTUyY2YyYjI4OTgwYzc0MzkyMDc5MTI4YzliZTA2MGU4YTJhNWIifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_987529c8d5f8406591a8d0b60f2fc646",
+      "statement": "Publishing an album fails if any ready photo (not held, not removed) lacks a non-empty image description, and a database check constraint photo_published_has_alt also rejects published photos without alt text.",
+      "evidence": [
+        {
+          "resource": "repo://lib/db/schema.ts#L385-L386",
+          "version": "repo-lines-v1:sha256:6e6601f39c1c604b493b1326d1a84010bc4a1cb914e29582c58704d504aebc04:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMTRmYTJhMDllNWExZTI2NDliMzg3YTlkYWI3OTk0YTc0YzY3N2VlMDUyMjY3YTI4OTkyY2Q5YTgwZTJiODBhMSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYzY3ODgzYzE4N2IwZWRhZTQwNWY0NmViYmI1NWNhNzE3MjVjMGNjZWYzMDdlZTYzZDI4MTBlZTllNzdkNGRmZiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYzQ4MTU2OTYxNzU1YmJmOGI5MGVhMmQyOGQyM2JjZGY3OTEzMDU0MzQzYmU2ZDNkNGNmMmQwODU3ZDQ5NmEyMyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMTEwZDljYjgwODJjYTAwY2I2OTNmMDhiNTZjMjY0MjMyMjIzNDQ0ODllODhhOTY3NGU2N2JlZmQ4NGM2M2E4ZiJ9"
+        },
+        {
+          "resource": "repo://lib/photos/albums.test.ts#L24-L36",
+          "version": "repo-lines-v1:sha256:dc2a55fdc4ca052d11c8568e3cbd1838133b7ea1b5c6a0c956681ded5b5bbec5:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY4ZDhlNWUwN2U1N2Q3OTgyYWM0NDkzNWMxNjNjNDFiY2E0NTZmOTkzYzBhMTNiZjk3MWRjNmRjZTMxNDRkYWUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ1YmI4MDk2NjFkMjQ2OTg3ZTJlMWRlZTRlNjc0YTc5MjAzYTFmYjRkMDE0OWNhYTY2ZDliYTc0N2U0YTc0NjciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImM0MjgzMmU1NjA1MWEyZDRhNTE4NjI5Y2NiYzQ2ZDM4MzAzYjYwYzhmOGU1NTNkY2QzOTBkMjQ4NjE2Mjc2OGEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjlkNjViMDZkN2M0ZWNjM2Q0NTIzYTJlZTZiNWY0OGMxY2E5NmE4NzI2OTlhOTE4M2FiZThiMTBhMGI5M2IzYTcifQ"
+        },
+        {
+          "resource": "repo://lib/photos/albums.ts#L142-L175",
+          "version": "repo-lines-v1:sha256:d9bb8b257ffb494550b9c1d0611240f906788bc9cf4da88082c6a1e4a029f172:eyJzZWxlY3RlZExpbmVDb3VudCI6MzQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3ZTU3ODhkNWQ5ZDczZDI0YTgxZGJjMGE1YTc0YmZhODJjOWMzYjNhZjk5ZTUyYWY3OTZlOTBiNDY4YThhM2QiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM1MzQ3ZWVhMTFjNWExMjIxNjAwODVhNTkzNTJkZTM3MDc5OTI2OTU1MDI0MWRmZjQxYTdjZTlkZWI1NmQxMGMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImFjODgxOTM0ZmYxZDczYzIwZjllZjgyMzQ1YWNmYWIxNjdlYTBkMjk4OWU0NTU0MjY2YjFmNWUwMGVmMGQzMjMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjllMGIwNzFjYTg4MmNhYzA0Mjg0YzY4NGQ0MGEwMzUxZTk0ZDMyMGI0MTNiNDQwN2M4ZTU1ZmJhODkxZTQ1YTQifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_a85dd899df6743d8a26115911a410fa3",
+      "statement": "Image descriptions are written by the uploader (with photo.upload) or by a coach or AD with album.publish or content.takedown; they are trimmed, whitespace-collapsed and limited to 300 characters.",
+      "evidence": [
+        {
+          "resource": "repo://lib/photos/albums.ts#L112-L123",
+          "version": "repo-lines-v1:sha256:b3636df28c0b4996e17a614dc5694251a91af21b7a5723a3a0504cc2010d5dbb:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM0Y2YxYWExODJjYzQxMzM1NzVkNmFiZTZiMWQyZTBiN2Q1OWU3MmEzZDI2OTMwYWMwOWI3ZmQyYTE1NGNlY2UiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg3NjA3MWUwYTc0ZmU5ZDZkMmExMWIzZDdhODZjODhmNmU4NDQ3OTI2ODY5Yzc1ZWUxYmU0YzE3NjQxYWNiZWMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUyZmRiNDI2NThiYTcyZGY5N2FiM2U4Yjg0ZDVhZmZjNzNjYjgxZTI4MzJkZjVjMDI3ZTU0Yzc3Y2ViN2RhM2UiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImY4OGJlMDUwOWUxMTM1NDM2ZTBmYTQ1NzMyMGU1ZjJlM2QxNWI2NzE0OThjOGNjMGE5NWVhZTVkMjMzYzM5NjYifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_6a738c27f5804894a672e464d60afd54",
+      "statement": "Face recognition is not implemented anywhere in the photo domain and is prohibited by the product spec, which says the coach still reviews every photo.",
+      "evidence": [
+        {
+          "resource": "repo://docs/SPEC.md#L143-L143",
+          "version": "repo-lines-v1:sha256:346badebc8be5051d0e7a888406a065d8ec659dcf389991474fd06eda3f2f7f5:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMzQ2YmFkZWJjOGJlNTA1MWQwZTdhODg4NDA2YTA2NWQ4ZWM2NTlkY2YzODk5OTE0NzRmZDA2ZWRhM2YyZjdmNSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMzQ2YmFkZWJjOGJlNTA1MWQwZTdhODg4NDA2YTA2NWQ4ZWM2NTlkY2YzODk5OTE0NzRmZDA2ZWRhM2YyZjdmNSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiN2M5OGQ3OTZmZDQyNGM4Yzk5YTA2OTI2M2ExMzEzNjFjMTc0OWQwZTc2NmNkYzQ0MjA0MjBiNzhiODc3MGRhOCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZjQ3ZTJiNzRkYjRjZWEyNGVjOTRhZDk4MGE0MjQ0NzFkMDMzOThkYmFkM2RlMzJiNzdkYjgzNjFiOWM5ZThkNCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_bbddba9a85064980adfe9a04dd057675",
+      "statement": "Jersey-number opt-out holds are not implemented: the roster column photo_release_opt_out exists in the schema, but no photo ingest, publish or serving code reads it and the pipeline takes no jersey-number input.",
+      "evidence": [
+        {
+          "resource": "repo://docs/DECISIONS.md#L184-L184",
+          "version": "repo-lines-v1:sha256:0c5b67ffb8a42d158528b9d7bad6ba878485dea3409e7d064406932f3bd88a7e:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMGM1YjY3ZmZiOGE0MmQxNTg1MjhiOWQ3YmFkNmJhODc4NDg1ZGVhMzQwOWU3ZDA2NDQwNjkzMmYzYmQ4OGE3ZSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMGM1YjY3ZmZiOGE0MmQxNTg1MjhiOWQ3YmFkNmJhODc4NDg1ZGVhMzQwOWU3ZDA2NDQwNjkzMmYzYmQ4OGE3ZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMzhiMGM2ZDViMjBmNmYzMGQwZDAxNjIzZmI2Njk3OGU1NzMyM2I4Nzc2MTNiMDQ3ZTg3OTRlYmM2YWFmMGM2ZiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOWQyMjJjZDEwMWFhNTg3NzQ3ZTk3ZGY5MzE4MzFiNzQ4ZThhYzY2Yzc0OTY5ZDIwZGY3ZjlmNTViM2VmZWZhMiJ9"
+        },
+        {
+          "resource": "repo://lib/db/schema.ts#L470-L470",
+          "version": "repo-lines-v1:sha256:578737facc1faabbe2312058229fb68863012c719807c219569ca6c3862b9dd3:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNTc4NzM3ZmFjYzFmYWFiYmUyMzEyMDU4MjI5ZmI2ODg2MzAxMmM3MTk4MDdjMjE5NTY5Y2E2YzM4NjJiOWRkMyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNTc4NzM3ZmFjYzFmYWFiYmUyMzEyMDU4MjI5ZmI2ODg2MzAxMmM3MTk4MDdjMjE5NTY5Y2E2YzM4NjJiOWRkMyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZjMxMGE4YzJmMDQ1MDI3ZmIxMjFmYWE4NWQyNTJlZGQ3NjMyZTA2MjhhOGMyNmQyYmI5NmZkNTljOWM5NGQ1OSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNzhkMGI1N2Q1ZjgzMTI2ZmIyMDMwYmYzZGEwMTY2MzFkMWVkZDU4MzZkMDg0ZTY1OGE0MjViMzk4MWMwZDg0YyJ9"
+        },
+        {
+          "resource": "repo://lib/photos/albums.ts",
+          "version": "repo-file-v1:sha256:b513a738e4bc4df30c0318ea78e95c95eb8de0217b19369653f43d186058390d"
+        }
+      ]
+    },
+    {
+      "id": "claim_f0e3df0e781349f78f6dd63e64e8d727",
+      "statement": "A family report hides the photo immediately (hiddenReason set in the same transaction that inserts an open photo_report row), requires no sign-in, and writes no audit entry or notification in this path; coaches and the AD see open reports on the Studio photos page.",
+      "evidence": [
+        {
+          "resource": "repo://app/%5Bschool%5D/photos/%5Balbum%5D/%5Bphoto%5D/actions.ts#L1-L23",
+          "version": "repo-lines-v1:sha256:b9ff32cd2b4c47f5b69dc1a3a74adda35b2ce713bda7ee687d0353c80ac98bcb:eyJzZWxlY3RlZExpbmVDb3VudCI6MjMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY5ZmRiNmE5NjYxNWI2MDQzZGRhYzA0OWM0YTg3ZGZmMDgyZDIyZmJhNGZkOTkzMTBhMGRkOTJhNGU3Yjk5NjMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://app/studio/photos/page.tsx#L1-L30",
+          "version": "repo-lines-v1:sha256:061b5050eb8d3a77531e1e5fc40dccf2ccfff5bee815f9a8e35ac5ae54b3238f:eyJzZWxlY3RlZExpbmVDb3VudCI6MzAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM4ZWRiMmRmODEzZjFlNWE2ZTc4MjQwNzk1YzVhYzI0MDczODIxMWNjMzM4MDA3MWIxMTk1Zjg1OWFjNjU5YTAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ0YWU2YWZjODdmYjQxMWEzYWJmZWM2MmI2OGRhOThiM2JhODdlMjRlZjg3ZDI0MjZhNDkzODc3MTQ3NDllZjQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjZiYzI4NzM2NmFmMzY1MzA1ZDEzNDJkNTVjN2ZlNGYzMDFmNzNlMDRlOWEzOGNjYTgzYmUwMWI5NWQ3YjVmOWIifQ"
+        },
+        {
+          "resource": "repo://lib/photos/albums.ts#L232-L247",
+          "version": "repo-lines-v1:sha256:9188091fa9333890218b18e011c32802dea4a4ed4f5ad68dbe2d932e8305658f:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQxMDI4MjlhZjM1YmM3Zjg1YmUyMjgzMDRiNGUxMmY0NDBmYmVlOWEwZTZmNTU1ZTI0YmM1ZWFhNGZiYmI2ZDciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU3YWRjM2RlMGVjZmU3OTY5NWM1OGNiOGVkZjRmM2Q3OGM4YTg3NTkxNTczZjI5MjE3YmYzODQ5MzM5MjU3NzMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijg2N2E3YWFjOTk1YzFhNjgyZDVjOTk2YWIyN2UxNjM1MTI1MWI3ZTlhMzU3ZmZjODg4MjZkYTRkNjc0ZDliZTgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjgzNDVlMGE0M2YwMzZlYWFjZDI2MDBhZjQwYWQ2YjgwMDM2NGFhZDcwNzQ4NDgzYjMyZThjMWFiYWIyZWI1YTkifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_47dbc8603ed04e83b63944fa7af2ddf6",
+      "statement": "A coach or AD decision on an open report sets the report to kept or removed; kept clears hiddenReason, removed sets it to 'Removed after a report', and both are audited. A kept decision does not check whether the photo was removed in the Studio or whether another report remains open.",
+      "evidence": [
+        {
+          "resource": "repo://lib/photos/albums.test.ts#L131-L160",
+          "version": "repo-lines-v1:sha256:b7d306eec2e28856e0d95cd8748f6c1ef47e527a1d9fd24fe2e3745beb799d32:eyJzZWxlY3RlZExpbmVDb3VudCI6MzAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY3MTg4ZWFlMmEzMzliZDBhZDE2NDg2ZWZjMmY0MTMxODk5YWViZjQyY2Q1ZmQyOTZkZmE5NDVjMTBkY2JiMTEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjhhNTk4Yzk3YWQxM2NlNzNlNGUyZmY1YTY3NDI1ZWIxZDU5Y2M0MWYxYmIwODVhOWYzYzM2YWM2NWYxNGNmM2MiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijg4MDg3Y2Q5N2Y5MmYwNzBmNTljYjQ0NjU4NTA4Mjg4NmQwYjkwZmM4YzBlMDk3ZjI4MGQwNzA2MmEyMzUxYjAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjNkZTljMDA5MmVjZTM1M2I0MWY0MDNiMzI1ZGU2NDBlOGU0ZjVmYzE5M2IwNmUxZTg4MWU0MjgzMjFmZmM1NGQifQ"
+        },
+        {
+          "resource": "repo://lib/photos/albums.ts#L249-L272",
+          "version": "repo-lines-v1:sha256:cee65cbe1f5d7b01eab11c13ca9de125f6a2af29960e0b63595cafe11b3d742b:eyJzZWxlY3RlZExpbmVDb3VudCI6MjQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjIzOTI5ZTM5OTc0ZTM1NTdiNDMxZThlOTRmZTNiMGFkNGE4NjJlYmRkNmE0MDYzZWViNDg1NzNjZjhhZmEzMTIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjUzMDU2MjE4NTIzYjM1MGFmNDJmNDIzN2U3ZDdkOGE2YzgxMzRlMTViMTJmODZjZjg3NzdkZWQ3MTA5NTgyMjkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjBlYmY2YjVhYmM1YTg4OTllNTQxMzk3ZDgyZTZkYjZjMjhmNjkyZTUwY2RlODBiYzY3ZTJjZjNkOTM3ZGQ2MTciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjU5YjkyZjAyMGIzNGZlY2RlMzE5YjU2NjljNmQ3MTkxODlkNTVjNDQxODVmOGE0MzA2MDE3N2Y0NWI4ZTFmZWIifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_bc2f96f72ff74cd38faaab6eeeb1608c",
+      "statement": "Studio removal hides a photo by setting hiddenReason and keeps its files; the removal is audited and can be undone within a 30-minute window.",
+      "evidence": [
+        {
+          "resource": "repo://lib/audit/index.ts#L1-L60",
+          "version": "repo-lines-v1:sha256:bebd81cfe2949f760324b22b4c346ea87ca19126b3b3d01fd1419b9a5b0d7202:eyJzZWxlY3RlZExpbmVDb3VudCI6NjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdmOGE4ZTIxMDY0N2IwNzgyNmZkNDA0ZDE5N2JjNDJkNThlYzFjMDI0YzdjZTViNWZjMDE0NmI1NmJkNTJjMmEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI4NzRkZTAxNzgyNDE4OTE1NWZlZmViMDU5YjIyNDk3YzEyM2VmMjY2Yjg3ZDQzZjdmYmEzMWExODQ5YTc1NmEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImFmMzQ2MTM3M2EyMzlkZGJlNDE1NDQ5MTdhZmZiNWM4YjA3NGJhMTBjOTAxYjc3NDU1N2Y3ZDIxOGQ1YzFlY2QifQ"
+        },
+        {
+          "resource": "repo://lib/photos/albums.test.ts#L95-L108",
+          "version": "repo-lines-v1:sha256:3b3bb7aa6d0aeccc96e343cdcad87c2182a535da13401ec9e3f8ff31f6191091:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImUyNzk1Yjg1ZmRmYjc2YjQwN2MzODg3NmFlODgwNjlmNTk0M2Y3NTQwMGY2OGI5ZGU1ZDBlMWNmZjkzYmNiYTEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNhM2U0NmY5NDI3NmI2ZjZmNGVkMWYwMmFmNzhiZWY2YTJlZTFjNDM5ZGQ1NTg0Yjk3Mzk0ODMxMzIxNGQyYjciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImQyMDdhMDg1YzI4MjVlZGU5Mjc4YjczMDU5MTZkMjJkODU1NjE5MDdiYjdmNmFjMDYxN2ZkZmY5ZDhlZWE1NDYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjVjMzRhNWQ1NDAxNWRkM2I5OWUzNGZlOWE0NDVlMjI5MDgxZmE2NzZjNWU4MDZkYzcwNmYyNGVjZDlkMTVkYTQifQ"
+        },
+        {
+          "resource": "repo://lib/photos/albums.ts#L109-L118",
+          "version": "repo-lines-v1:sha256:5d612e71e9d607d48709f16877b1c571b6f1c2bbf538bc34e1c3e7eebe329054:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImQzYWUwZWU1ZDA2NTIwNWQ3ZjdmNmFiMmJlOWZmNmQwNTZlZDQ4MWI2NDRjMjY4MjQ4NjljODQ3NGI0ZjcwN2UiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjUyMjQzM2FiOWQyMTcxMDBlMDZkMTIwNDFlZWNjODE4ZTdiMTNlZGNmZjlhNTFjZDY0NGUzNzY3MTViMjIzMzEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_d768bd29ded449cbba607bb91b0a2eb4",
+      "statement": "The public site shows a photo only when its album is published and the photo has a publishedAt timestamp and no hiddenReason or heldReason; the same rule decides media access.",
+      "evidence": [
+        {
+          "resource": "repo://lib/photos/albums.ts#L186-L200",
+          "version": "repo-lines-v1:sha256:139341d49f1e870e913cd4f78aaa051842d0a7868ff04dbbbe258f8153942d45:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjEwNjc5YzViOTcyNTVjODcyNjcyMjRkNzdmNmZhZDE1ZGYzY2Q2MmJiNWJmZjllZGM4NTI1YjgxNjAxZDQ3MGEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjA4ZmE1ZjM0MjIzYjQ3ZjJjMzBjODI2YTcxM2FhMWZjZjJmYzE0YjBhYjUwMDVhZjYxZmY3Y2I1MjgyODNmNDQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjYxZmNiMmM5NWZhOGFhMzFmNTNhY2YzMjg1ZDUzN2IxZTVkMDk0MDNiNTgyZDgxNWZkMDRlZjJkZjViNTVmZTIifQ"
+        },
+        {
+          "resource": "repo://lib/photos/albums.ts#L213-L232",
+          "version": "repo-lines-v1:sha256:846b408c88d3bc6f4e6161c410e7fb89e8a3abae2e090fd4a5382a961775ee34:eyJzZWxlY3RlZExpbmVDb3VudCI6MjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjJhYmZjMWE4YjBkM2IwNzU5NTkyZWZjNTBkMzI4ZWYzMmVjN2JkYzI2OThjM2I5ZmFhMDRjNzU1ZDUwODEzNDUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQxMDI4MjlhZjM1YmM3Zjg1YmUyMjgzMDRiNGUxMmY0NDBmYmVlOWEwZTZmNTU1ZTI0YmM1ZWFhNGZiYmI2ZDciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQxYjE4ZTU0MGMyZDc2NjkxNWViMjIwMThjMjEzOTU4ZWI4Zjg0MWI5MGQ1YzkwODhmMjMwYzM4YTViYTI4ZTkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjRjZTQ0MGU2NDAxYWE4ZTE4NWVmOWU3ZTk3ZWFiZDMwOGNmYTEzZTUzNTNmMTEwMDQ0YTVhNDI1MzRjZTMyNjgifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_a7e2da9b9ea6437e90bcb8e88fe22237",
+      "statement": "The media route is the only way photo files are served: it accepts only thumb, card and full sizes, returns public responses with a 300-second public cache for published photos, and returns 404 (not 403) to signed-out or unauthorized requests for held or draft photos; the original is never served.",
+      "evidence": [
+        {
+          "resource": "repo://app/media/%5Bphoto%5D/%5Bsize%5D/route.test.ts#L1-L65",
+          "version": "repo-lines-v1:sha256:84d91ab33e65085b928c038cbfacc7fa733a5c02d325a3ef4e7f4b5d7675bfa4:eyJzZWxlY3RlZExpbmVDb3VudCI6NjUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRjZDBkMmE3MjMxZTI2OTRjODhjZGQ1NWNlZTE1OGRmMjUxOTg0YTc5ZjQ0YTUyNTgwYTI3YmUwOWQ5NmIyN2YiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY2ZjViNDBiMTU4NDU3ZDE3ODY0ZjIxNzkwNzg2ZGQ1YTJlY2RiNjRiNjZhNjUxZjc4OGQ0ZTI1Y2QzMzAzZDIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://app/media/%5Bphoto%5D/%5Bsize%5D/route.ts#L1-L47",
+          "version": "repo-lines-v1:sha256:41395f37bb50e1f06eb6b14ad31c9b071a12209f19d324ceff2118ba6f2cfeae:eyJzZWxlY3RlZExpbmVDb3VudCI6NDcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjUwMzM0NTI3NWU0MGMzNmYyOTZlNDE0YTc1YTY1N2M4NTM2NzI4ZGM0MjJjYTNiZTlkMTNjYWYxYzFiNmZjZDkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_d950b353bbd44221852d5ea75f383cf8",
+      "statement": "Suggested game matching assigns photos to a team's game when their capture time falls from one hour before to four hours after the game start in Pacific time; ties and games without a start time yield no suggestion, and attaching the suggested game requires an explicit coach action.",
+      "evidence": [
+        {
+          "resource": "repo://app/studio/photos/%5Bid%5D/page.tsx#L1-L60",
+          "version": "repo-lines-v1:sha256:d72a3ae116cde0ca3057703f2dc0aafa8c6a47e2d8cecd197c3a334bbf04f735:eyJzZWxlY3RlZExpbmVDb3VudCI6NjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM4ZWRiMmRmODEzZjFlNWE2ZTc4MjQwNzk1YzVhYzI0MDczODIxMWNjMzM4MDA3MWIxMTk1Zjg1OWFjNjU5YTAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI2OGMzYWU2MTYxODc3M2NlOGE3MjBjNjAyN2IyZWNlODQ3N2RkYjYwMjkxNTFlNTY3ODRmNmIyZWVkM2ZlOGUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjA1OTQ0MGEzMDRjMmFiOTVjZmZiYjE1ZmUyNDQ2N2NhNTM0MDY2NjY2YWI0MTMxY2UxMjM2ZTlkY2MxNTJkN2EifQ"
+        },
+        {
+          "resource": "repo://lib/photos/albums.test.ts#L172-L186",
+          "version": "repo-lines-v1:sha256:776bffc3790a312400d558cd5f0168963cf0dfee5695c9cc3c4246f1e62dbc8f:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImEyYWQ3OGI2NTIyNjI2ZDU4ODY1Yzk5YTcxMjQxZDhiZjIyMzI3YTU5Y2U1N2RjMTk2MjZhYmIzMTlkZmFkODgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNhM2U0NmY5NDI3NmI2ZjZmNGVkMWYwMmFmNzhiZWY2YTJlZTFjNDM5ZGQ1NTg0Yjk3Mzk0ODMxMzIxNGQyYjciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImI3NzlkMTE4ZDZlM2NiZjQ1MDUzOTc0OGRlZTdhNDMwN2FjYmU2NDQ2Y2JhMjk3ZjI3NjBmYTVkMGJiYTFiYzIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjZlYjQ2NTFkNGI0YjhhNGQ3NzI2ZTMzNmY1NTFlNDRlMDRiY2NhNzg5Y2NjYTc5ODY0ODViYjQwNzMzMjM2ZTYifQ"
+        },
+        {
+          "resource": "repo://lib/photos/albums.ts#L286-L305",
+          "version": "repo-lines-v1:sha256:6cf6752622511c09b407087ece97d36dd0106699071dcc40f285019b49f4e008:eyJzZWxlY3RlZExpbmVDb3VudCI6MjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM4ZjAwMzgzMTBjMjBkZTdiNjYyYTg0NTcxNDQ3ZTM5MTI2N2VmZWIxNDBjNTczMTRkYmJiMDBhODRiMDY5N2UiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg4NWVlYTE0NmQzODgwZjZjYzNhZDY4NzNiYzg3ZjIyNmZmYTMwNTg5NTI2MmYxMjY4NTNhNzM5YzFhZDQ5MzQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjI0ZTBjYWU1YTg0NTc5YjMyMzlhMTdjNjMxN2UwYWZlOWJjNjg5MjBjM2RhNTE1MmNhNzUyMjQ0MGNiYjgxNTQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjY3NDY4MjkwNjk4YWQwMDFiMjYyYTk1NTQwYjQxNGU5MGEyZTkyODFkNDk1ZmI3MDY1NzQyMjc3NzRjMjlmNDIifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_375b6085c86e40e680ad5c1d58f3e522",
+      "statement": "Album creation and game attachment require photo.upload on the album's team, and an attached game must belong to that same team.",
+      "evidence": [
+        {
+          "resource": "repo://lib/photos/albums.ts#L412-L421",
+          "version": "repo-lines-v1:sha256:08064bae44ee0eaf57990e969c3602bb8df1e182c83d60cab5339cecb7a3ba7d:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZiNjNmZGRhYjVlMjJjN2VkZjhlYThkNzc3OTU0YjQ3YTVkMjdkMjU4MTQzYjg5M2U2NDcwY2FiOTE3ZTBjZWYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjRkYTI3YjcyMzVlNjA0Y2E5NDBjMGZjODMwNmM3ZDQ3ODk3ZTgyOTQ5NTlmYWExY2Y3ZTYxZWYzODg2MGE0N2EiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://lib/photos/albums.ts#L56-L72",
+          "version": "repo-lines-v1:sha256:892f2178790edbb20c41e119c9402c89133f0d09cf435acfff30df0b1df30f56:eyJzZWxlY3RlZExpbmVDb3VudCI6MTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA2ZmZlNzUxNDNlZDI3MTZjNTcyMzJhNzgwNWVhZWQyNGQxYjg0OWExOGRlOGVkMDk0MGE2OWM2Njk4NzliODMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijc5ZjFmMDBlZjk4MDkxMTg1YzI3YTQ1MDRkY2M1YWUxNzQ0ZjA0NTNmZDkzNTRjZWYyZDVjOGY3MjczZDM3YTQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjEyM2QyMzE1NDljOTNiZjA0YjM0ODYwNWQyOGIzYTRkMGU5ZGM4MWZhMGQ0YmYxMDE5YTMyZTcxMzFlMjBiMjMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjI4MjdlOGI3ZTRjNTRkMTNmN2MzMjdiN2Q4ZWNmY2RiMGUxZGRkMzZkY2E5ZjhiNWUzNjdkOWVhOTgzYzkyYjUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_bc834a6a76324befa36a7756363fae83",
+      "statement": "Publishing an album marks its ready photos as published and sets the cover to the existing cover if still ready, otherwise the first ready photo by capture time; unpublishing returns the album to draft and removes it from the public query.",
+      "evidence": [
+        {
+          "resource": "repo://lib/photos/albums.ts#L177-L210",
+          "version": "repo-lines-v1:sha256:6a141afd97f4b7c7977a00a20706ed57fe9e5e0dfe8545a30439d3eb7a0d0ef5:eyJzZWxlY3RlZExpbmVDb3VudCI6MzQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFkYTgzYzI1ODhjMjdjOWExMWEwMmM5ZGI5NDk1ODAwNjJjYzdlNjZhMjMxMzU0NDJlYTEwYjM5NzFhZDdiZTQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjkwYTNlODJmNTRlODE5NGJlOWVlN2U0ODIzZWU4N2MyYWNhZmJhYWI5MzY2NDI0NGQ3MDM0YjA1OGFlOTBjNzQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjRkNGZlNWUzZmUzZWJkNzY5MjgzMDZkOTgwZTQ3MmYyNjVkNGY2MDc5MjE1OGMyZDcyZDU0YjhiNjNlOTI4YWMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjFkMzRjMmE2MDRmNzZkZjIxZDgzYjU1OTA5YzVkMDA1YjVmOGJhMzhkZWFhMDg4NmQ2ZjVhNTYzN2IwYmRhMWEifQ"
+        },
+        {
+          "resource": "repo://lib/photos/albums.ts#L211-L221",
+          "version": "repo-lines-v1:sha256:e753cbbda830d7521625ef5707fe9745c2b722351f573ac4dfb964532aabc376:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImUwYjA3OTZlMTJkNTdhM2ZkZjk1YzliZmMwNjIzY2E0MmMyNmE2NzhmNTMwN2Q0MzZiYTNkZTVlMmU2NGQ1ZmMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjcxYWE4YTQ3YWIxZTdmMDUxMzIyYzk3Mjc1NzM5ODQ4NWMxMTM4MmRjMzdkYWYyMzcwNTg1MTk3Njk4MDE1NWEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImQwMzIzNDA0YjVlNmNiNzRjNDA5MTk5NDMzNzA0NjJiMjk3ZTc4OTRiYWZjZjY5NzNjZWExODMyMGZhY2Y5MjYifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_9c2b27eee9644c06bdd4a763246950ab",
+      "statement": "Public album cards show a game result label only when the game has a final score; the label is never invented.",
+      "evidence": [
+        {
+          "resource": "repo://lib/photos/cards.ts#L1-L46",
+          "version": "repo-lines-v1:sha256:a7223a7d3e19e9de54b39395a68255d89e1a520f53114b2efcbd58ea6eda8376:eyJzZWxlY3RlZExpbmVDb3VudCI6NDYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE2Njg2NThlZWY3NTlhZDQzMDZlZmRiODRhZTFhNDk5MmJkZTIyNzUzZGRjZTBhMDY3MDYyZGFkOGUyYjQ4OGQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_80970523b67043b694120dde75f3e79e",
+      "statement": "Agent-assisted drafting of descriptions, blur or duplicate filtering, MCP upload via psd_athletics_media_upload, and AVIF output are specified in SPEC section 7 and the MCP docs but are not present in the photo code.",
+      "evidence": [
+        {
+          "resource": "repo://docs/SPEC.md#L143-L166",
+          "version": "repo-lines-v1:sha256:b36649a2d791ea1811780c57a00b0be6ec7bbc16c9928f7617073425e155fef3:eyJzZWxlY3RlZExpbmVDb3VudCI6MjQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM0NmJhZGViYzhiZTUwNTFkMGU3YTg4ODQwNmEwNjVkOGVjNjU5ZGNmMzg5OTkxNDc0ZmQwNmVkYTNmMmY3ZjUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjViYWI5YjUwZTkyM2UwMTM0ODdkM2NiMWZhMTliY2RhZGQwZGFiNzNlYjkxZWNmOTcyMDM0MTQzYjcxMDY0MDYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjdjOThkNzk2ZmQ0MjRjOGM5OWEwNjkyNjNhMTMxMzYxYzE3NDlkMGU3NjZjZGM0NDIwNDIwYjc4Yjg3NzBkYTgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjM3NDA3YWViZjYyMjk3YTYzMmRiYjhiMmQ0ZTI4NDZjNzE1MDQ3ODFjYjllY2I3ZDZkYjMxODJmZTFkNjU4MTIifQ"
+        },
+        {
+          "resource": "repo://lib/photos/ingest.ts",
+          "version": "repo-file-v1:sha256:9f1d6ab7741ab056eca0926fe808a1df53e4e86a4040e22d33d171f6dadde0f2"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.9.0",
+    "at": "2026-12-14T08:19:45.764Z"
+  }
+}

@@ -1,0 +1,310 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:1ab43bfcad9c01ec040e0980899b0181ff1af9a8e15cab1663bddb2b96d6d98d",
+  "claims": [
+    {
+      "id": "claim_505146a63935400bbdfd2b75a7389da5",
+      "statement": "All public school pages live under one dynamic app/[school] route tree that only accepts the slugs ghh and phs: generateStaticParams returns those two slugs, dynamicParams is false, and pages return notFound when the slug has no entry in the school content map.",
+      "evidence": [
+        {
+          "resource": "repo://app/%5Bschool%5D/page.tsx",
+          "version": "repo-file-v1:sha256:cb2ace1928bee491a2c2982fd8b3680d9716ff87c4786c535975a879b692717b"
+        },
+        {
+          "resource": "repo://app/%5Bschool%5D/schedule/page.tsx",
+          "version": "repo-file-v1:sha256:40e472c8d6d12633e4a44620fb58204b52d03dac282fb243cd623836da938143"
+        },
+        {
+          "resource": "repo://lib/schools/content.ts",
+          "version": "repo-file-v1:sha256:420e807d82e4a2c3a0957eb6b30c9eb08bbc585ddadef47503ce56c8f896ac1c"
+        }
+      ]
+    },
+    {
+      "id": "claim_1fdb5e15b86b40988ee9bc76429907a3",
+      "statement": "The school home page uses one template for both schools and selects one of two layouts from the school content: the tides layout for Gig Harbor (hero, this-week grid, season form cards, tradition) or the seahawks layout for Peninsula (match hero, live strip, week board, champions band, pillars, athletics office).",
+      "evidence": [
+        {
+          "resource": "repo://app/%5Bschool%5D/page.tsx",
+          "version": "repo-file-v1:sha256:cb2ace1928bee491a2c2982fd8b3680d9716ff87c4786c535975a879b692717b"
+        },
+        {
+          "resource": "repo://lib/schools/content.ts",
+          "version": "repo-file-v1:sha256:420e807d82e4a2c3a0957eb6b30c9eb08bbc585ddadef47503ce56c8f896ac1c"
+        }
+      ]
+    },
+    {
+      "id": "claim_fec30a1f3cfe4defb018056cde3aa191",
+      "statement": "The district hub at the root route is a server page that calls connection() per request and renders the combined week grid, score ticker, Fish Bowl band, school cards, families grid and follow-a-team form from games, schools, honors and teams loaded from the database.",
+      "evidence": [
+        {
+          "resource": "repo://app/page.tsx",
+          "version": "repo-file-v1:sha256:3047cb28efe9e8f7e6f408bfacad9a673b89eac0a79d74edbbe635d66ae19675"
+        }
+      ]
+    },
+    {
+      "id": "claim_35f365952bf74efa8a8fd8842c94d9a8",
+      "statement": "The team page at /[school]/teams/[sport] is one template for every sport and level: the level is read from the level query parameter, defaults to varsity, and the page shows schedule and results, team albums and team feed posts.",
+      "evidence": [
+        {
+          "resource": "repo://app/%5Bschool%5D/teams/%5Bsport%5D/page.tsx",
+          "version": "repo-file-v1:sha256:2e0fae28bada10d94bb75780901185143d2e54c9442671a78c746b28d6627fee"
+        }
+      ]
+    },
+    {
+      "id": "claim_af725a80d0934a579082577bb22b851b",
+      "statement": "The game-day page at /[school]/game/[id] only loads a game whose school slug matches the URL, and its know-before-you-go section still shows bracketed placeholders until the athletics office supplies gate, parking and bag details.",
+      "evidence": [
+        {
+          "resource": "repo://app/%5Bschool%5D/game/%5Bid%5D/page.tsx",
+          "version": "repo-file-v1:sha256:e413091090550270a9b98a7aca6ff4c182bf233d4ef404efd8cdbdc17d25c0db"
+        }
+      ]
+    },
+    {
+      "id": "claim_3b76bab0b87f44fe8a80214b9fe7e1b3",
+      "statement": "The feed page at /[school]/feed serves both schools, filters posts by a team query parameter, and states that the team feed has no likes or comments.",
+      "evidence": [
+        {
+          "resource": "repo://app/%5Bschool%5D/feed/page.tsx",
+          "version": "repo-file-v1:sha256:cbe6cacefc084248aa08e2d92d8a2bf77f85ed830664df88ce22360e272768b9"
+        }
+      ]
+    },
+    {
+      "id": "claim_ecc59758ccb543eabfb0c6b709be898f",
+      "statement": "The staff page at /[school]/staff lists athletics office contacts and one head-coach card per varsity sport, and renders no coach email addresses; the Message the coach relay is not yet built and the page says the athletics office relays messages until it is.",
+      "evidence": [
+        {
+          "resource": "repo://app/%5Bschool%5D/staff/page.tsx",
+          "version": "repo-file-v1:sha256:8a19330a79b6b56abe7e9834c4430c080485ffa6815a1c52b6089040faf9f6c6"
+        },
+        {
+          "resource": "repo://components/school/coach-directory.tsx",
+          "version": "repo-file-v1:sha256:52b16bc164bc9caec1eb50fce86bd3ba1f0e31f13fa1d98c3662ac5486f63acb"
+        }
+      ]
+    },
+    {
+      "id": "claim_b21d94f2d9a14149ae3b035e985b3fce",
+      "statement": "Published stories resolve at /[school]/stories/[slug] only; drafts and unpublished stories are not found on the public site.",
+      "evidence": [
+        {
+          "resource": "repo://app/%5Bschool%5D/stories/%5Bslug%5D/page.tsx",
+          "version": "repo-file-v1:sha256:cc0057c64d76a39529bc20bfb1451c13c4c15b21ca80d9d84940775d6578994e"
+        }
+      ]
+    },
+    {
+      "id": "claim_a4c3718e9dc84ec697daa86bcba54f8d",
+      "statement": "The public photo routes are /[school]/photos, /[school]/photos/[album] and /[school]/photos/[album]/[photo]; the photo page carries a report action that hides a photo while the athletics office reviews it.",
+      "evidence": [
+        {
+          "resource": "repo://app/%5Bschool%5D/photos/%5Balbum%5D/%5Bphoto%5D/page.tsx",
+          "version": "repo-file-v1:sha256:5873b0c2f58c83910d1a9f1736b1018d1b7dea690905db0cea01da12881f5937"
+        },
+        {
+          "resource": "repo://app/%5Bschool%5D/photos/page.tsx",
+          "version": "repo-file-v1:sha256:6f4f0aaace45d078731cf6ae1a8d5533709d3eed7bda8352fbc5b4d35010c33a"
+        }
+      ]
+    },
+    {
+      "id": "claim_4b276afc064b45909223306065a97d51",
+      "statement": "The photo file endpoint at /media/[photo]/[size] serves only thumb, card or full sizes; published photos are public with a 300-second cache, while held or draft photos are served only to a signed-in person who can upload to that team or take content down, and the private original is never served.",
+      "evidence": [
+        {
+          "resource": "repo://app/media/%5Bphoto%5D/%5Bsize%5D/route.ts",
+          "version": "repo-file-v1:sha256:41395f37bb50e1f06eb6b14ad31c9b071a12209f19d324ceff2118ba6f2cfeae"
+        }
+      ]
+    },
+    {
+      "id": "claim_dc76f2484030476a8f9d88f7785d64c1",
+      "statement": "The calendar endpoint at /api/calendar/[feed] serves ghh.ics or phs.ics only, applies sport and level filters from the query string, and responds as text/calendar with a 900-second public cache; the per-game .ics route at /api/games/[id]/ics returns one game as an attachment with no-store caching.",
+      "evidence": [
+        {
+          "resource": "repo://app/api/calendar/%5Bfeed%5D/route.ts",
+          "version": "repo-file-v1:sha256:ba5c5d003b29664a677ca068ff1e470953ae23672f5016d2b9cdb15dfbc02394"
+        },
+        {
+          "resource": "repo://app/api/games/%5Bid%5D/ics/route.ts",
+          "version": "repo-file-v1:sha256:d9e50b4315d33c0cce4cef7db6817fa90a90b1433f18cb0fdd4d387093e1a25b"
+        }
+      ]
+    },
+    {
+      "id": "claim_5eb70deaecf64d2483c0a04400ad449f",
+      "statement": "The follow-a-team flow has a start page at /alerts whose form is handled by the same startFollowAction used by the hub and school follow forms; /alerts/confirm accepts the emailed or texted code and shows the contact masked, and /alerts/stop stops alerts only after a button press.",
+      "evidence": [
+        {
+          "resource": "repo://app/alerts/confirm/page.tsx",
+          "version": "repo-file-v1:sha256:86220dc5667bfd5de12547376b4c70e61b8f172ef0c73431f495942e83d46dea"
+        },
+        {
+          "resource": "repo://app/alerts/page.tsx",
+          "version": "repo-file-v1:sha256:5adf19721867330ad5563157c5bf7d001e5c07a83b891b73b201ae0ac163edc3"
+        },
+        {
+          "resource": "repo://app/alerts/stop/page.tsx",
+          "version": "repo-file-v1:sha256:784d692c34e8b2526e07a163b33656c0a605d587d3c06b56b6a7b31b3c321088"
+        },
+        {
+          "resource": "repo://components/hub/hub-sections.tsx",
+          "version": "repo-file-v1:sha256:49c4f169bd1c9e11a92b9a47c112b517e4a85d59e5c828cff2d478e78d4e5262"
+        },
+        {
+          "resource": "repo://components/school/school-sections.tsx",
+          "version": "repo-file-v1:sha256:ab3a429f1beb6241b621e4e0fcd65080b7139f8590e03aa7a13ee715793f2ccc"
+        }
+      ]
+    },
+    {
+      "id": "claim_5d37746e332a4b9f8ff1d4a4aaf3ca29",
+      "statement": "The health endpoint at /api/health is a shallow liveness check that returns ok without touching the database, so a database blip does not mark every load-balanced task unhealthy.",
+      "evidence": [
+        {
+          "resource": "repo://app/api/health/route.ts",
+          "version": "repo-file-v1:sha256:7ef2cbaf20ccb51b458a398e856307bb6e2046a4d673f7c6bf117ff84bb860db"
+        }
+      ]
+    },
+    {
+      "id": "claim_04570162f6f6445c856c112a3179ea6f",
+      "statement": "Every Studio page resolves its viewer through requireStudio, which redirects signed-out visitors to /sign-in with a next parameter and loads the person's grants; the Studio nav is built from those grants so Team pages, Stories, Post, Photos and People appear only for people who can use them, while Today, Activity and Assistants always appear.",
+      "evidence": [
+        {
+          "resource": "repo://app/studio/layout.tsx",
+          "version": "repo-file-v1:sha256:91bc9b536ba7e3e9b3f84b4c7aeb4393179ea74c9ad1d821bf597b19158bc7df"
+        },
+        {
+          "resource": "repo://lib/studio/context.ts",
+          "version": "repo-file-v1:sha256:533a80dabc05e008c0cf19a324520afc77664c6caa080ca85309b8badda34f35"
+        }
+      ]
+    },
+    {
+      "id": "claim_f17d7605c98647c3983b2c43ef62c973",
+      "statement": "The Studio routes built in the app are /studio (Today), /studio/teams and /studio/teams/[id], /studio/stories (list, new, and [id] editor), /studio/photos (list, new, and [id] with upload route), /studio/post with a POST submit route, /studio/people with a GET export route, /studio/activity and /studio/assistants.",
+      "evidence": [
+        {
+          "resource": "repo://app/studio/activity/page.tsx",
+          "version": "repo-file-v1:sha256:db51712dd95903c1b0e9eefe5b7d80d908178f42cb9e9bf17172fb0257421ef0"
+        },
+        {
+          "resource": "repo://app/studio/assistants/page.tsx",
+          "version": "repo-file-v1:sha256:d734a1a14e7d9baff96b7be447c544dfe7fcd3c3758c57336ec45a78bb2c6ea2"
+        },
+        {
+          "resource": "repo://app/studio/page.tsx",
+          "version": "repo-file-v1:sha256:f54aa7ba951a232e30126c340d4e7f23661139c9b22407cc73bd015d56e7248d"
+        },
+        {
+          "resource": "repo://app/studio/people/export/route.ts",
+          "version": "repo-file-v1:sha256:65a31a2ad0557c4f74a2921dcd4864da52bc67f2ef16a3450d073430c1584d76"
+        },
+        {
+          "resource": "repo://app/studio/photos/page.tsx",
+          "version": "repo-file-v1:sha256:738e35e155b4a2e1eb0a9bdf2e38cce0fedba76b2730112bb2257e98c9906c64"
+        },
+        {
+          "resource": "repo://app/studio/post/submit/route.ts",
+          "version": "repo-file-v1:sha256:f9bfc23ff70ee690601abae3c391f9a0942a425ed58355e2a5b7b8a48519a9a2"
+        },
+        {
+          "resource": "repo://app/studio/stories/%5Bid%5D/page.tsx",
+          "version": "repo-file-v1:sha256:4eb5c9662620bad05fb8bfe953343cce16e3834fb5415f977545a6ebb233f88e"
+        }
+      ]
+    },
+    {
+      "id": "claim_cb3f5372c46a49afa8ea9675ec619827",
+      "statement": "The Studio schedule-sync screen from the SPEC (/studio/schedule-sync) is designed only: no route file exists for it under app/studio and the Studio nav has no entry for it.",
+      "evidence": [
+        {
+          "resource": "repo://app/studio/layout.tsx",
+          "version": "repo-file-v1:sha256:91bc9b536ba7e3e9b3f84b4c7aeb4393179ea74c9ad1d821bf597b19158bc7df"
+        }
+      ]
+    },
+    {
+      "id": "claim_502dc3305dd84cc1ab3496c9e3cc0fc4",
+      "statement": "The Studio story editor at /studio/stories/[id] is built without the Studio agent: its own comment describes it as the editor without the agent, so agent-drafted recaps and the Needs you block are not part of this route.",
+      "evidence": [
+        {
+          "resource": "repo://app/studio/stories/%5Bid%5D/page.tsx",
+          "version": "repo-file-v1:sha256:4eb5c9662620bad05fb8bfe953343cce16e3834fb5415f977545a6ebb233f88e"
+        }
+      ]
+    },
+    {
+      "id": "claim_638e85b586ea4e12bbc32c6b099a0e0a",
+      "statement": "The Studio assistants page at /studio/assistants lists the person's connected AI assistants with a turn-off action and shows the MCP address to add as a custom connector; undo of agent changes lives on the separate Activity page.",
+      "evidence": [
+        {
+          "resource": "repo://app/studio/activity/page.tsx",
+          "version": "repo-file-v1:sha256:db51712dd95903c1b0e9eefe5b7d80d908178f42cb9e9bf17172fb0257421ef0"
+        },
+        {
+          "resource": "repo://app/studio/assistants/page.tsx",
+          "version": "repo-file-v1:sha256:d734a1a14e7d9baff96b7be447c544dfe7fcd3c3758c57336ec45a78bb2c6ea2"
+        }
+      ]
+    },
+    {
+      "id": "claim_c9807e548df44c839a633f36d3f26416",
+      "statement": "The MCP endpoint at /mcp accepts POST only: each request goes through requireMcpAuth, which validates the bearer token against this resource and returns the RFC 9728 challenge when unauthenticated, while GET and DELETE return 405 because the server is stateless.",
+      "evidence": [
+        {
+          "resource": "repo://app/mcp/route.ts",
+          "version": "repo-file-v1:sha256:b7174b4863fedc785d9e1567692610cd452d19dc03b08f51ec581bf90466e93b"
+        }
+      ]
+    },
+    {
+      "id": "claim_029dea83821740758cad8f4301b23778",
+      "statement": "The consent screen at /connect is reached during the assistant OAuth flow: it verifies the signed OAuth query, requires a signed-in person, and lists what the named assistant can do as that person; /sign-in offers Google sign-in for district accounts and a development sign-in path only when devSignInEnabled allows it.",
+      "evidence": [
+        {
+          "resource": "repo://app/connect/page.tsx",
+          "version": "repo-file-v1:sha256:02ef5183dfeb7a96cce8280b361a1ac0058201f20fdf0f36672fd9c7da402725"
+        },
+        {
+          "resource": "repo://app/sign-in/page.tsx",
+          "version": "repo-file-v1:sha256:ed6bab0a864624ae5000d70df504f251f8eaedc630cdafdc915f275810a7543a"
+        }
+      ]
+    },
+    {
+      "id": "claim_56d25ceb4d20425c858680df058f042d",
+      "statement": "The OAuth and sign-in code redirects to /api/auth paths, but app/api/auth is an empty directory in this tree and no Better Auth Next.js handler is mounted in the repository, so where the handler is served must be confirmed before relying on these redirects.",
+      "evidence": [
+        {
+          "resource": "repo://app/connect/page.tsx",
+          "version": "repo-file-v1:sha256:02ef5183dfeb7a96cce8280b361a1ac0058201f20fdf0f36672fd9c7da402725"
+        },
+        {
+          "resource": "repo://lib/auth/oauth-flow.ts#L40-L50",
+          "version": "repo-lines-v1:sha256:a6521e040df0bf82846349c274071135a69e2d36ab723798c3a23581d97c482c:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjgzZGRhNDhhNDAxYmY2ZjdhOWIzMmY1MmU2NjM4ZDM1MzRlMmMwM2IyMTc4YTM3ZjRhOWZhZjc4MGIwZjJkNjkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQwMDllMTVjMDg5ZWFhYWE3ZjQzMjI5M2NhZWU1YWUxYzM5YWExNDY1ZGY1OTFlOWM4NTZhZGUxN2M3OGRlZWIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_aecaf8568693484c83701dc01512c129",
+      "statement": "The public site has no EN/ES language toggle in the current school header components, so the bilingual header requirement from the SPEC is not built.",
+      "evidence": [
+        {
+          "resource": "repo://components/school/school-sections.tsx",
+          "version": "repo-file-v1:sha256:ab3a429f1beb6241b621e4e0fcd65080b7139f8590e03aa7a13ee715793f2ccc"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.9.0",
+    "at": "2026-12-14T08:19:45.764Z"
+  }
+}

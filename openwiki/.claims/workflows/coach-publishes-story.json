@@ -1,0 +1,320 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:b9824469054e8cb5a1227868963e7545ec25a83912df2dcde44be734c30a7423",
+  "claims": [
+    {
+      "id": "claim_ff280e070d664464bf6a7ac723270570",
+      "statement": "In the Studio, requireStudio resolves the Better Auth session to a person and builds an actor with loadActor for today's Pacific date, using only role assignments whose start date has passed and whose end date has not; signed-out visitors are redirected to sign-in.",
+      "evidence": [
+        {
+          "resource": "repo://lib/permissions/index.ts",
+          "version": "repo-file-v1:sha256:1afdf153681e6700373073f18e07e5fa4d2a0ca574816900c3812771346bf926"
+        },
+        {
+          "resource": "repo://lib/studio/context.ts",
+          "version": "repo-file-v1:sha256:533a80dabc05e008c0cf19a324520afc77664c6caa080ca85309b8badda34f35"
+        }
+      ]
+    },
+    {
+      "id": "claim_fa319a893c9c477a950cf388cd5cd3bc",
+      "statement": "Over MCP, serveMcp resolves verified token claims to a person (sub) and an OAuth client (azp or client_id) through resolveConnection, reusing the newest non-revoked agent connection for that pair or creating one, and attaches the connection id to the actor so that writes are attributed to the assistant.",
+      "evidence": [
+        {
+          "resource": "repo://app/mcp/route.ts",
+          "version": "repo-file-v1:sha256:b7174b4863fedc785d9e1567692610cd452d19dc03b08f51ec581bf90466e93b"
+        },
+        {
+          "resource": "repo://lib/mcp/connection.ts",
+          "version": "repo-file-v1:sha256:80b40ca1c4a788e30ca7bb50002498b17a231e5a009980d9ddc08cd04f2b1b98"
+        },
+        {
+          "resource": "repo://lib/mcp/server.ts",
+          "version": "repo-file-v1:sha256:35e4bb18917203ac1cfad5581dbb94a2d9b5cfc2039ed38089ad3413d95a1d95"
+        }
+      ]
+    },
+    {
+      "id": "claim_251ca9d1d4d14f448ef34d54261e567b",
+      "statement": "A token issued at or before the latest revocation of the same person and OAuth client is refused with HTTP 403 and the message to connect again, and bearer tokens that are missing or invalid receive the 401 challenge from requireMcpAuth before any tool runs.",
+      "evidence": [
+        {
+          "resource": "repo://app/mcp/route.ts",
+          "version": "repo-file-v1:sha256:b7174b4863fedc785d9e1567692610cd452d19dc03b08f51ec581bf90466e93b"
+        },
+        {
+          "resource": "repo://lib/mcp/connection.ts",
+          "version": "repo-file-v1:sha256:80b40ca1c4a788e30ca7bb50002498b17a231e5a009980d9ddc08cd04f2b1b98"
+        },
+        {
+          "resource": "repo://lib/mcp/server.ts",
+          "version": "repo-file-v1:sha256:35e4bb18917203ac1cfad5581dbb94a2d9b5cfc2039ed38089ad3413d95a1d95"
+        }
+      ]
+    },
+    {
+      "id": "claim_f31514ad86e0426baf25a0f14d660ad3",
+      "statement": "An agent connection id changes no grant: the permission module applies the same role grants to an assistant's actor as to the person, so assistants can act only where the connecting person can.",
+      "evidence": [
+        {
+          "resource": "repo://lib/mcp/tools.ts",
+          "version": "repo-file-v1:sha256:07b7b8ab774f34437f8c4da9018871e93d62a94fef628783bb8d1af1525c4256"
+        },
+        {
+          "resource": "repo://lib/permissions/index.ts",
+          "version": "repo-file-v1:sha256:1afdf153681e6700373073f18e07e5fa4d2a0ca574816900c3812771346bf926"
+        }
+      ]
+    },
+    {
+      "id": "claim_be5dc2bd3f274293b7484b59ea192107",
+      "statement": "The story library checks in a fixed order: the target team or story must exist (ValidationError otherwise), then the action permission is checked and a denial throws a PermissionError with a message saying what the person can do instead; createStory requires story.draft, updateStory requires story.draft and also story.publish when the story is already published, and publishStory requires story.publish.",
+      "evidence": [
+        {
+          "resource": "repo://lib/studio/errors.ts",
+          "version": "repo-file-v1:sha256:5acda7f65816605313e8297558126ee881c89d7e909a0676db77b97e76940b6a"
+        },
+        {
+          "resource": "repo://lib/studio/stories.ts",
+          "version": "repo-file-v1:sha256:7973a0630865b538c6442a3111be8ae22b9e3434155af53985450dbc1e0a7fd4"
+        }
+      ]
+    },
+    {
+      "id": "claim_ae453c682aa74be890048a52c26fb2d6",
+      "statement": "Publish rights follow the role rules: head coaches and school athletic directors can publish stories, assistant coaches can publish only when the head coach's publish rule (assistantsMayPublish) is set for the team, secretaries cannot publish, and the district AD can publish anywhere.",
+      "evidence": [
+        {
+          "resource": "repo://lib/permissions/index.ts",
+          "version": "repo-file-v1:sha256:1afdf153681e6700373073f18e07e5fa4d2a0ca574816900c3812771346bf926"
+        },
+        {
+          "resource": "repo://lib/permissions/load-actor.test.ts",
+          "version": "repo-file-v1:sha256:74441f87a053c6c8b8d0e5e510a65fe9d7da9a8139da0de2ae1ac1daba1e6483"
+        },
+        {
+          "resource": "repo://lib/permissions/permissions.test.ts",
+          "version": "repo-file-v1:sha256:fac81906c49b02daa8c62b94042c77c2025bbb8ca18ed5ad5f81491b677c2734"
+        }
+      ]
+    },
+    {
+      "id": "claim_5c444435b11c41ddb1b352d8ff7d7f5c",
+      "statement": "unpublishStory accepts either story.publish or content.takedown, so a school or district AD can take down a coach's story; any other actor receives a PermissionError saying only the head coach or an athletic director can unpublish.",
+      "evidence": [
+        {
+          "resource": "repo://lib/permissions/index.ts",
+          "version": "repo-file-v1:sha256:1afdf153681e6700373073f18e07e5fa4d2a0ca574816900c3812771346bf926"
+        },
+        {
+          "resource": "repo://lib/studio/stories.ts",
+          "version": "repo-file-v1:sha256:7973a0630865b538c6442a3111be8ae22b9e3434155af53985450dbc1e0a7fd4"
+        }
+      ]
+    },
+    {
+      "id": "claim_2c05d4d6afb84dc8b856125937359f1b",
+      "statement": "Story input is validated before any write: title is required and at most 120 characters, summary is optional and at most 240, body is required and at most 8000, and an optional game must belong to the same team; violations throw ValidationError with a message that says how to fix the input.",
+      "evidence": [
+        {
+          "resource": "repo://lib/studio/stories.test.ts",
+          "version": "repo-file-v1:sha256:d65eea04882d106c4d50d25cb426d0f10a8330b40f3e11470322fceabf5443d1"
+        },
+        {
+          "resource": "repo://lib/studio/stories.ts",
+          "version": "repo-file-v1:sha256:7973a0630865b538c6442a3111be8ae22b9e3434155af53985450dbc1e0a7fd4"
+        }
+      ]
+    },
+    {
+      "id": "claim_0071cfd4bf7b4b89a869fe7e41facdd3",
+      "statement": "A newly created story is a draft authored by the acting person, with draftedByAgent set true only when the actor carries an agent connection id, and receives a school-unique slug derived from its title, suffixed with -2, -3 and so on on collision.",
+      "evidence": [
+        {
+          "resource": "repo://lib/studio/stories.test.ts",
+          "version": "repo-file-v1:sha256:d65eea04882d106c4d50d25cb426d0f10a8330b40f3e11470322fceabf5443d1"
+        },
+        {
+          "resource": "repo://lib/studio/stories.ts",
+          "version": "repo-file-v1:sha256:7973a0630865b538c6442a3111be8ae22b9e3434155af53985450dbc1e0a7fd4"
+        }
+      ]
+    },
+    {
+      "id": "claim_fcd22d85fb08482dadb8f15bd61ef766",
+      "statement": "publishStory sets status to published and sets publishedAt to the current time only if the story has none, so re-publishing keeps the first publish time; unpublishStory returns the story to draft and clears publishedAt without deleting the row.",
+      "evidence": [
+        {
+          "resource": "repo://lib/studio/stories.ts",
+          "version": "repo-file-v1:sha256:7973a0630865b538c6442a3111be8ae22b9e3434155af53985450dbc1e0a7fd4"
+        }
+      ]
+    },
+    {
+      "id": "claim_9d73b86a47ee47b38199ea0473db0d4b",
+      "statement": "Editing the title of a published story changes its public slug, because updateStory generates a new unique slug whenever the title differs; the old public story URL then no longer matches a published story.",
+      "evidence": [
+        {
+          "resource": "repo://lib/studio/stories.ts",
+          "version": "repo-file-v1:sha256:7973a0630865b538c6442a3111be8ae22b9e3434155af53985450dbc1e0a7fd4"
+        }
+      ]
+    },
+    {
+      "id": "claim_413bc1dece074ca8b652dfc90fe65e05",
+      "statement": "Every story create, update, publish and unpublish calls recordChange, which writes an audit_log row with the acting person, the agent connection id when present, the verb, object type and id, school and team, and full before and after snapshots of the story row, including its title, summary and body.",
+      "evidence": [
+        {
+          "resource": "repo://lib/audit/index.ts",
+          "version": "repo-file-v1:sha256:6a6e0be6fc7cf3a47561229cb80a0ece23bd90c035e386769827e2ae5f7088d7"
+        },
+        {
+          "resource": "repo://lib/studio/stories.ts",
+          "version": "repo-file-v1:sha256:7973a0630865b538c6442a3111be8ae22b9e3434155af53985450dbc1e0a7fd4"
+        }
+      ]
+    },
+    {
+      "id": "claim_7da0ee5172cb4fac814d5fa926bf3241",
+      "statement": "Each audit row gets an undo window of UNDO_MINUTES (30) from the change time, stored as undoUntil; a row with a non-positive undo duration has no window.",
+      "evidence": [
+        {
+          "resource": "repo://lib/audit/audit.test.ts",
+          "version": "repo-file-v1:sha256:319cea128320635efba5368b13abef80639b956f789d6dc773bb6a3d86aa2920"
+        },
+        {
+          "resource": "repo://lib/audit/index.ts",
+          "version": "repo-file-v1:sha256:6a6e0be6fc7cf3a47561229cb80a0ece23bd90c035e386769827e2ae5f7088d7"
+        }
+      ]
+    },
+    {
+      "id": "claim_36763b277dfc405e9f0210dcde8a0a18",
+      "statement": "undoChange refuses a change that is already undone, whose window has closed, or whose actor is someone other than the person who made it unless that person holds content.takedown on the scope; it never undoes an undo row because undo rows carry no window.",
+      "evidence": [
+        {
+          "resource": "repo://lib/audit/audit.test.ts",
+          "version": "repo-file-v1:sha256:319cea128320635efba5368b13abef80639b956f789d6dc773bb6a3d86aa2920"
+        },
+        {
+          "resource": "repo://lib/audit/index.ts",
+          "version": "repo-file-v1:sha256:6a6e0be6fc7cf3a47561229cb80a0ece23bd90c035e386769827e2ae5f7088d7"
+        }
+      ]
+    },
+    {
+      "id": "claim_57c66101f01a46628ac75388ec4234e7",
+      "statement": "A successful undo restores the before snapshot (deleting a created row, re-inserting a deleted one, or updating an edited one) inside a transaction, marks the original audit row with undoneBy and undoneAt, and writes a separate undo audit row with before and after swapped.",
+      "evidence": [
+        {
+          "resource": "repo://lib/audit/audit.test.ts",
+          "version": "repo-file-v1:sha256:319cea128320635efba5368b13abef80639b956f789d6dc773bb6a3d86aa2920"
+        },
+        {
+          "resource": "repo://lib/audit/index.ts",
+          "version": "repo-file-v1:sha256:6a6e0be6fc7cf3a47561229cb80a0ece23bd90c035e386769827e2ae5f7088d7"
+        }
+      ]
+    },
+    {
+      "id": "claim_0ab81e09965f4719b94b9c270606539c",
+      "statement": "The Studio Activity list offers Undo only when the change is not yet undone, is not itself an undo row, its undoUntil is strictly after the current time, and the viewer is the author or holds content.takedown, which is slightly stricter at the window boundary than undoChange.",
+      "evidence": [
+        {
+          "resource": "repo://app/studio/activity/page.tsx",
+          "version": "repo-file-v1:sha256:db51712dd95903c1b0e9eefe5b7d80d908178f42cb9e9bf17172fb0257421ef0"
+        },
+        {
+          "resource": "repo://lib/audit/index.ts",
+          "version": "repo-file-v1:sha256:6a6e0be6fc7cf3a47561229cb80a0ece23bd90c035e386769827e2ae5f7088d7"
+        },
+        {
+          "resource": "repo://lib/studio/activity.ts",
+          "version": "repo-file-v1:sha256:562025cdc1c66623a5759ac0b504b329267a9dd8dae98e73a53cba32ef9caf5a"
+        }
+      ]
+    },
+    {
+      "id": "claim_1c52ef89a88d4eb286c4f81c6120d2da",
+      "statement": "The school home shows the four most recent published stories, the story page resolves a slug only among the 200 most recent published stories of the school and returns not found otherwise, and the team page lists stories whose status is published; drafts and unpublished stories never appear on any public page.",
+      "evidence": [
+        {
+          "resource": "repo://app/%5Bschool%5D/page.tsx",
+          "version": "repo-file-v1:sha256:cb2ace1928bee491a2c2982fd8b3680d9716ff87c4786c535975a879b692717b"
+        },
+        {
+          "resource": "repo://app/%5Bschool%5D/stories/%5Bslug%5D/page.tsx",
+          "version": "repo-file-v1:sha256:cc0057c64d76a39529bc20bfb1451c13c4c15b21ca80d9d84940775d6578994e"
+        },
+        {
+          "resource": "repo://lib/data/queries.ts",
+          "version": "repo-file-v1:sha256:1c106cec070bc60475d2b2fab368af63528f2dbfaad6493e5d67002bc62f8a2c"
+        },
+        {
+          "resource": "repo://lib/studio/stories.ts",
+          "version": "repo-file-v1:sha256:7973a0630865b538c6442a3111be8ae22b9e3434155af53985450dbc1e0a7fd4"
+        }
+      ]
+    },
+    {
+      "id": "claim_238a0871ad38400cbfa0d830e29ac1d2",
+      "statement": "The Studio story server actions map PermissionError and ValidationError to a redirect back to the page with the message in an error query parameter, rethrow any other error, and after a successful save, publish or unpublish call revalidatePath on the public school layout before redirecting with a saved message.",
+      "evidence": [
+        {
+          "resource": "repo://app/studio/stories/actions.ts",
+          "version": "repo-file-v1:sha256:c1053fdb96e3dc6e7a8c3ceb69bc214d767bfd88d6aefe6d198c34aabe3be76a"
+        }
+      ]
+    },
+    {
+      "id": "claim_a22390535b834e0cb284d27b335e6ead",
+      "statement": "Over MCP, the run wrapper converts PermissionError and ValidationError into tool results with isError set and the plain message so the assistant can act on it, rethrows other errors, and caps tool output at 20,000 characters.",
+      "evidence": [
+        {
+          "resource": "repo://lib/mcp/server.ts",
+          "version": "repo-file-v1:sha256:35e4bb18917203ac1cfad5581dbb94a2d9b5cfc2039ed38089ad3413d95a1d95"
+        }
+      ]
+    },
+    {
+      "id": "claim_b8b8178b0f06453382942d2ae29b281a",
+      "statement": "The MCP publish path (contentPublish for a story) calls the same publishStory as the Studio but does not call revalidatePath; the public story, school and team pages remain fresh because they call connection() and render per request.",
+      "evidence": [
+        {
+          "resource": "repo://app/%5Bschool%5D/stories/%5Bslug%5D/page.tsx",
+          "version": "repo-file-v1:sha256:cc0057c64d76a39529bc20bfb1451c13c4c15b21ca80d9d84940775d6578994e"
+        },
+        {
+          "resource": "repo://app/%5Bschool%5D/teams/%5Bsport%5D/page.tsx",
+          "version": "repo-file-v1:sha256:2e0fae28bada10d94bb75780901185143d2e54c9442671a78c746b28d6627fee"
+        },
+        {
+          "resource": "repo://lib/mcp/tools.ts",
+          "version": "repo-file-v1:sha256:07b7b8ab774f34437f8c4da9018871e93d62a94fef628783bb8d1af1525c4256"
+        }
+      ]
+    },
+    {
+      "id": "claim_a07a11a444b9487683c319fb27ed3e97",
+      "statement": "The story test suite pins draft privacy until publish, publish auditing, assistant publish limits, same-team game rules, undoable edit and unpublish, and factsFromGame, while the MCP tool suite pins assistant drafts recorded with the connection id and publishing refusal for assistants without publish rights.",
+      "evidence": [
+        {
+          "resource": "repo://lib/mcp/server.test.ts",
+          "version": "repo-file-v1:sha256:4365415074155bfa8084cb1dd358f3ffe9e9f05dfb2f64118e82f5be4f97dcfc"
+        },
+        {
+          "resource": "repo://lib/mcp/tools.test.ts",
+          "version": "repo-file-v1:sha256:81b76e03025b6df7ca05d92265fe0de74a5351a4acded1833c0083a9625c61ea"
+        },
+        {
+          "resource": "repo://lib/studio/stories.test.ts",
+          "version": "repo-file-v1:sha256:d65eea04882d106c4d50d25cb426d0f10a8330b40f3e11470322fceabf5443d1"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.9.0",
+    "at": "2026-12-14T08:19:45.764Z"
+  }
+}

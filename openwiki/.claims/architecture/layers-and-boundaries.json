@@ -1,0 +1,230 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:ff43d2897c2a23d5257e033dcd52a089368f61f7782568673f5fd4087a1f9ca4",
+  "claims": [
+    {
+      "id": "claim_927808cb9042422b8c29a0e6e8641c49",
+      "statement": "Studio server actions are thin adapters: each calls requireStudio, then one lib/ domain function (createStory, updateStory, publishStory, unpublishStory, createAlbum, publishAlbum and similar), maps ValidationError and PermissionError to a redirect with an error parameter, rethrows other errors, and after success calls revalidatePath on the public school layout before redirecting with a saved message.",
+      "evidence": [
+        {
+          "resource": "repo://app/studio/photos/actions.ts#L1-L84",
+          "version": "repo-lines-v1:sha256:500a7c5cd4b8a7663f1b8862abce39026579993a41705ba39c478028358d4fa7:eyJzZWxlY3RlZExpbmVDb3VudCI6ODQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY5ZmRiNmE5NjYxNWI2MDQzZGRhYzA0OWM0YTg3ZGZmMDgyZDIyZmJhNGZkOTkzMTBhMGRkOTJhNGU3Yjk5NjMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://app/studio/stories/actions.ts#L1-L71",
+          "version": "repo-lines-v1:sha256:c1053fdb96e3dc6e7a8c3ceb69bc214d767bfd88d6aefe6d198c34aabe3be76a:eyJzZWxlY3RlZExpbmVDb3VudCI6NzEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY5ZmRiNmE5NjYxNWI2MDQzZGRhYzA0OWM0YTg3ZGZmMDgyZDIyZmJhNGZkOTkzMTBhMGRkOTJhNGU3Yjk5NjMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_399525a47d29413dae3f5c403ae41b96",
+      "statement": "requireStudio in lib/studio/context.ts is the Studio's request entry point: it reads the session through Better Auth, redirects signed-out visitors to sign-in, loads the person's actor with loadActor for today's date, and returns a context whose can() check is bound to that actor.",
+      "evidence": [
+        {
+          "resource": "repo://lib/studio/context.ts#L1-L55",
+          "version": "repo-lines-v1:sha256:533a80dabc05e008c0cf19a324520afc77664c6caa080ca85309b8badda34f35:eyJzZWxlY3RlZExpbmVDb3VudCI6NTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjUwMzM0NTI3NWU0MGMzNmYyOTZlNDE0YTc1YTY1N2M4NTM2NzI4ZGM0MjJjYTNiZTlkMTNjYWYxYzFiNmZjZDkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_632824bc047a44fabc995173c65d6691",
+      "statement": "lib/permissions/index.ts is the single permission module: can(actor, action, scope) is true when any of the actor's grants allows the action on the school and optional team scope, and loadActor builds grants only from role assignments active on the given day, carrying an optional agentConnectionId without changing the grants.",
+      "evidence": [
+        {
+          "resource": "repo://lib/permissions/index.ts#L1-L172",
+          "version": "repo-lines-v1:sha256:1afdf153681e6700373073f18e07e5fa4d2a0ca574816900c3812771346bf926:eyJzZWxlY3RlZExpbmVDb3VudCI6MTcyLCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiI5NmYyMGIxODk1ZjMyN2E4Zjg5OGM2ZjZjNzYwNWI2MzQ4Y2E0NzY5MTVjNjUwOTIwNjVjYzFjYmU4ZGNhYWQ3IiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiI0MTJjYTM0NWNjZjc1YmY5YzA4MDZiY2U2OTViZThkZTgwOGI3OTk4NDI1MWE3YTU0ZDIwMmNmNjEwMWRkNDUxIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MCwicHJlY2VkaW5nQ29udGV4dEhhc2giOiJlM2IwYzQ0Mjk4ZmMxYzE0OWFmYmY0Yzg5OTZmYjkyNDI3YWU0MWU0NjQ5YjkzNGNhNDk1OTkxYjc4NTJiODU1IiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MCwiZm9sbG93aW5nQ29udGV4dEhhc2giOiJlM2IwYzQ0Mjk4ZmMxYzE0OWFmYmY0Yzg5OTZmYjkyNDI3YWU0MWU0NjQ5YjkzNGNhNDk1OTkxYjc4NTJiODU1In0"
+        }
+      ]
+    },
+    {
+      "id": "claim_4c34db3f4b4947d2b3a3b9b4ab438303",
+      "statement": "The MCP server does not have its own rules: serveMcp resolves the agent connection, loads the connecting person's actor with the connection id, builds a ToolContext of the same db, actor, clock, schools and teams, and each MCP tool calls the same lib/studio, lib/feed and lib/studio/team-content functions the Studio uses, so permission checks and audit recording are shared.",
+      "evidence": [
+        {
+          "resource": "repo://lib/mcp/server.ts#L1-L175",
+          "version": "repo-lines-v1:sha256:35e4bb18917203ac1cfad5581dbb94a2d9b5cfc2039ed38089ad3413d95a1d95:eyJzZWxlY3RlZExpbmVDb3VudCI6MTc1LCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiI3MTgzZjFmMjdjMWQxZjQ0ODEzOGQ3NzQ5ZjczODBjZmRiOGQwNDBkOWEwYWJiNjk0ZmYxNTQ1ZjIwNDE5MTA3IiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiI0MTJjYTM0NWNjZjc1YmY5YzA4MDZiY2U2OTViZThkZTgwOGI3OTk4NDI1MWE3YTU0ZDIwMmNmNjEwMWRkNDUxIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MCwicHJlY2VkaW5nQ29udGV4dEhhc2giOiJlM2IwYzQ0Mjk4ZmMxYzE0OWFmYmY0Yzg5OTZmYjkyNDI3YWU0MWU0NjQ5YjkzNGNhNDk1OTkxYjc4NTJiODU1IiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MCwiZm9sbG93aW5nQ29udGV4dEhhc2giOiJlM2IwYzQ0Mjk4ZmMxYzE0OWFmYmY0Yzg5OTZmYjkyNDI3YWU0MWU0NjQ5YjkzNGNhNDk1OTkxYjc4NTJiODU1In0"
+        },
+        {
+          "resource": "repo://lib/mcp/tools.ts#L1-L229",
+          "version": "repo-lines-v1:sha256:07b7b8ab774f34437f8c4da9018871e93d62a94fef628783bb8d1af1525c4256:eyJzZWxlY3RlZExpbmVDb3VudCI6MjI5LCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiJkY2RlZmFiNDcyMmM5Yzc0OTE0YTdkNGU4MmIzY2Y5NzliNzVlYjI1NDZmZDk4MjlkYzllODIyYjNmZmM5NDNkIiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiI0MTJjYTM0NWNjZjc1YmY5YzA4MDZiY2U2OTViZThkZTgwOGI3OTk4NDI1MWE3YTU0ZDIwMmNmNjEwMWRkNDUxIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MCwicHJlY2VkaW5nQ29udGV4dEhhc2giOiJlM2IwYzQ0Mjk4ZmMxYzE0OWFmYmY0Yzg5OTZmYjkyNDI3YWU0MWU0NjQ5YjkzNGNhNDk1OTkxYjc4NTJiODU1IiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MCwiZm9sbG93aW5nQ29udGV4dEhhc2giOiJlM2IwYzQ0Mjk4ZmMxYzE0OWFmYmY0Yzg5OTZmYjkyNDI3YWU0MWU0NjQ5YjkzNGNhNDk1OTkxYjc4NTJiODU1In0"
+        }
+      ]
+    },
+    {
+      "id": "claim_4524a9cf830145788ba895e2cdfc2128",
+      "statement": "MCP tools never expose photos: the feed_post tool passes an in-memory photo storage and the comment says photos never come through MCP, so the MCP tool set covers stories, roster entries, feed posts and publishing only.",
+      "evidence": [
+        {
+          "resource": "repo://lib/mcp/server.ts#L60-L110",
+          "version": "repo-lines-v1:sha256:158e8db04d9862e02d94bec54ea92b85d577c3718b87e8a7cd8746fd51ca6ee0:eyJzZWxlY3RlZExpbmVDb3VudCI6NTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjgzMzI5NmVlNWZkYTJhYWNkNzE3NjMzMWQ4NjRmMjFiM2I1NjA1NTY4Y2I5ZTk1YTNmOTAyZjhlY2Y2MTE3M2EiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjlkNGFjYzZkMzM0NzkwOThmYzkxOWU2Y2VjMWE1NjExNzY2MTNiZWU4ZDBiOWIwMjVhOThhMzk1NzI2Zjc1YTkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjY5ZWI3MjY2YmQ5ZDNkMWRlZGU3NDI5ODgwYTM4NzhlZDkxNWYyODg2NGQ2NDNlYmE1MDFhZjg2M2I0YjQ4NjAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjIxYjc2YmU0M2IxZjY0OTEzMThlZjE1ZjJkYzhiNTcxM2VmN2UwMzAzYzU1MTI5ODQzNWYzODY3M2JiODIwZTAifQ"
+        },
+        {
+          "resource": "repo://lib/mcp/tools.ts#L200-L210",
+          "version": "repo-lines-v1:sha256:0879f7d122d7f6c7b101c975ff9242f0ca7c3acf671a36bb7dfb946a94d2461f:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI1OWMyOGJjZTQ0NzFhNDJkYzRhMjUzNGQ5MzYwNDlhODI5NjUwYjA3NTUzZTk3NzAxM2E0MTYxYzUxY2NkOWYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY2YTQyYzgzY2VhNzExZjA2Yjc4NmJkMjM2MzIzYTg3YzYwOTU4ZWM5NGVmYTEyNDMwMDRiZWMxY2VjNzJhYjAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjNjYmE3ZDIxODAzMTlmYzFhNmU2MDQwMTk0NjY5NTU0OGY2MmMxMjUyMGJhNDI2MDI3OTkzYTkyMTg5NzhkYzciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjA5MDllZWU5YWFjYzJmZjM4M2I4NGI0NjExNzBkMzUxZGZiMTVjNDg4OWZiNjY0ZGE0ZmNhOTgxOTY0YThiMjMifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_7e5fcc62e45a4ff78eaef0e0117e9594",
+      "statement": "Errors cross layers through two shared classes in lib/studio/errors.ts: PermissionError and ValidationError. Server actions convert them to redirects, and the MCP run wrapper converts them to tool results with isError set so an assistant can read the message; other errors are rethrown.",
+      "evidence": [
+        {
+          "resource": "repo://lib/mcp/server.ts#L28-L42",
+          "version": "repo-lines-v1:sha256:24cf11a05db22abbeb435e920874c2f15d6614dc060354a8fa63f8f0d132ab88:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVhN2RkNzI1M2ViZDkwODBjNWU3MDA0NzZkZThlNDAzYmY0NzNkM2IyMTAxZTQwMjY2NWZhYWM2MWY5OTVjYzMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRiYzM5NzI2N2E5MWE3OTA4MmY2MmE5NThhZDdmYzFiNzY5OTNkOTZjYWIyN2ExZGQ3NjA1NjVjMDU5YWFlZDEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjlhNzY2NDUxYjI3NTNhMjAxYzkzMWUwNTNhMTc1NWI5OTA0MzA4NTY5Nzg3MTRkNDM1OTA5MDYwYTc3ODdkMjciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImZkYzQyYmU1YjM2YzY5OWRkYTJkMjMwYzRjOThkYWM2ZWEzMDFhODQ0MzA3NWNiMWU0N2IxMTdkZDgwZTUzOGMifQ"
+        },
+        {
+          "resource": "repo://lib/studio/errors.ts#L1-L15",
+          "version": "repo-lines-v1:sha256:5acda7f65816605313e8297558126ee881c89d7e909a0676db77b97e76940b6a:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNiYWIzMWEyMmVhZTQwMGE2OTcxN2Y5YmEwYmQ3MGU5ZjdkMmY5MTIzMTA4YWNiZDU5ODQ3N2Q0YTBiNGE5ZTMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_a5e82cebce784debb9be9bc3808af1a9",
+      "statement": "Every domain module that changes content records the change with recordChange in lib/audit, including the acting person and any agent connection id, scope and before and after snapshots; undoChange reverses a change only inside a 30-minute window, and only for the person who made it or someone allowed content.takedown on that scope, and writes its own audit entry.",
+      "evidence": [
+        {
+          "resource": "repo://lib/audit/index.ts#L1-L125",
+          "version": "repo-lines-v1:sha256:6a6e0be6fc7cf3a47561229cb80a0ece23bd90c035e386769827e2ae5f7088d7:eyJzZWxlY3RlZExpbmVDb3VudCI6MTI1LCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiI3ZjhhOGUyMTA2NDdiMDc4MjZmZDQwNGQxOTdiYzQyZDU4ZWMxYzAyNGM3Y2U1YjVmYzAxNDZiNTZiZDUyYzJhIiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiI0MTJjYTM0NWNjZjc1YmY5YzA4MDZiY2U2OTViZThkZTgwOGI3OTk4NDI1MWE3YTU0ZDIwMmNmNjEwMWRkNDUxIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MCwicHJlY2VkaW5nQ29udGV4dEhhc2giOiJlM2IwYzQ0Mjk4ZmMxYzE0OWFmYmY0Yzg5OTZmYjkyNDI3YWU0MWU0NjQ5YjkzNGNhNDk1OTkxYjc4NTJiODU1IiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MCwiZm9sbG93aW5nQ29udGV4dEhhc2giOiJlM2IwYzQ0Mjk4ZmMxYzE0OWFmYmY0Yzg5OTZmYjkyNDI3YWU0MWU0NjQ5YjkzNGNhNDk1OTkxYjc4NTJiODU1In0"
+        },
+        {
+          "resource": "repo://lib/studio/stories.ts#L1-L70",
+          "version": "repo-lines-v1:sha256:acfbd482a3f541ddd6128a5517c2f447b00394aa582180c84051751fde0505de:eyJzZWxlY3RlZExpbmVDb3VudCI6NzAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg0MDE2ZWM5MTdjNTU0MjE4ZTU3ZGUyNjUwZGU5YTExNTVlOTI5ZWYzNDkwZTI4MmZiODMxZTE3MmJiMzdjNzkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImU4ZDA5M2ZhY2IzZTcxNGFmMGU3ZDczYmMwMWM3Nzc1MjM1MjU1OTYzYzY4MWM3ODFmNzMwY2RmNTBkMmM3YzUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_e6368719b5a646389befca6f2a9d1e68",
+      "statement": "Database selection in lib/db/client.ts: when DATABASE_URL or the RDS settings are present, getDb builds a pg pool through drizzle node-postgres; otherwise it creates an in-memory PGlite, applies the committed Drizzle migrations, and runs a prepare step once per process. Both drivers expose the same Db type so queries are written once.",
+      "evidence": [
+        {
+          "resource": "repo://lib/db/client.ts#L1-L56",
+          "version": "repo-lines-v1:sha256:972eac6f4476395de0bec8e268eed02d5a0588f5bfe4407564e033c8eef25fd7:eyJzZWxlY3RlZExpbmVDb3VudCI6NTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjkyYjRjMDAxZjgzOWQxYTZlM2NmNzY1MDY4YjU0ZWIzZGI3NWUxOGYyODQ3MTAzZjA2OWEzNWJhZGQyZDBjM2MiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://lib/db/postgres.ts#L1-L70",
+          "version": "repo-lines-v1:sha256:92091c14ec14bab7e6dc4874117c7dc0f45d3d0745a0b49aeb78ac42ef538bd1:eyJzZWxlY3RlZExpbmVDb3VudCI6NzAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZmNjcxYTI3NWI5ZmE4NTdmZThmY2U4Y2M0OWMwOThkM2I3OGViNzI1MWFjZThkNzg0YTc3ZTRiZTUwOGM0MGQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_6a915558c2694566a1ad141b052d4fd9",
+      "statement": "The app's appDb in lib/data/db.ts seeds the in-memory database from fixtures on first use and seeds made-up Studio people only when dev sign-in is enabled; seedFromFixtures does nothing when school rows already exist, so the seed is idempotent.",
+      "evidence": [
+        {
+          "resource": "repo://lib/data/db.ts#L1-L16",
+          "version": "repo-lines-v1:sha256:926573aec868a626b5d3d5a36def71e8a3b144ac92c2d7fbd6402d154a830568:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY3YWJjZjM3ODFjN2ZiMDdiNGEzZWVkNzZlMmE2N2U0M2I0YWViMTQ1MWUxNmQxMzZjMjBmMjRlNGJhMDQxNTIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://lib/db/seed.ts#L1-L80",
+          "version": "repo-lines-v1:sha256:4070506de791352bff98caf09a4d342eda9319b01a3a3322604a5bd353af505f:eyJzZWxlY3RlZExpbmVDb3VudCI6ODAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE3OTMyMzA5ZTEwYmNhZGUyMzk0OTY2YWYyYTA2MmYxNzA1OTg4ZTlmNTQ1MzIxM2M2ZTJmMjVkODA2MTcxYTciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg1ZjlhYjgyMWM5MzdkMTQ5MTI1OWFiOWQ1NWFjNWU3MjdiODNlNWZjZjE1ZjBmOTRlNGMzMzhiMmVlZGE3MGIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImEzNTliNDgxMmMzZDM0ZGU0N2I2MDU1NGViNTJmN2NlMjA4M2QyZjZmMzYzZmUxYzk1NWQxOTg5OWFhNzFjZDkifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_601efb75bc4b432d8ab57b6c01d646f0",
+      "statement": "With DATABASE_URL unset the app does not need a database server: the in-memory PGlite database migrates and seeds itself, while production sets DATABASE_URL or the RDS settings. Migrations for Postgres are applied by bun run db:migrate, which refuses to run without a configured target, not by the app at startup.",
+      "evidence": [
+        {
+          "resource": "repo://package.json",
+          "version": "repo-file-v1:sha256:c77b671a95791f28404c5ab3fd7689b03297c663bd02a369904a558d20d46e92"
+        },
+        {
+          "resource": "repo://scripts/db-migrate.ts#L1-L18",
+          "version": "repo-lines-v1:sha256:23d516d80ce5794110d000222c203fcb8cf3271d7a5725fef904cccb85afd8d3:eyJzZWxlY3RlZExpbmVDb3VudCI6MTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI0YmE0NTYyNjA0MGE2ZDdmZDMwNTBjOGY4ZTEyNjk1OTQzZDRiMzI4MWQ1N2Y1NTRkZmU3YmQ1NzE1ZDRmNjIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY4YzQ3NWRhZGEyYTFjOTUzMDJlZjBjZjI2YTk3NjlmMjdjMWM5MWRjNDI2MDg2MjNjYTc2MWZmMGUwZTlkNGYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_d96d08f5e6fa47379d095e63e48ae7bb",
+      "statement": "On RDS, the Postgres connection reads its username and password from the RDS-managed secret when a connection opens, caches them for a minute, and verifies the server certificate against the bundled RDS CA file with rejectUnauthorized true.",
+      "evidence": [
+        {
+          "resource": "repo://lib/db/postgres.ts#L1-L70",
+          "version": "repo-lines-v1:sha256:92091c14ec14bab7e6dc4874117c7dc0f45d3d0745a0b49aeb78ac42ef538bd1:eyJzZWxlY3RlZExpbmVDb3VudCI6NzAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZmNjcxYTI3NWI5ZmE4NTdmZThmY2U4Y2M0OWMwOThkM2I3OGViNzI1MWFjZThkNzg0YTc3ZTRiZTUwOGM0MGQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_2c267b3c5f974bb98904deb142c9e0f6",
+      "statement": "Photo bytes sit behind a PhotoStorage interface (put, get, deletePrefix) with memory, local-folder and S3 implementations; photoStorage() selects S3 only when PHOTO_STORAGE=s3 and PHOTO_BUCKET is set, otherwise the local folder under PHOTO_STORAGE_DIR or .data/photos.",
+      "evidence": [
+        {
+          "resource": "repo://lib/photos/s3-storage.ts#L1-L31",
+          "version": "repo-lines-v1:sha256:2e11fe3f44c663d6a5cb65fa135ea3b3b9360db27e4f38ff83f8dd96c20e476a:eyJzZWxlY3RlZExpbmVDb3VudCI6MzEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI3ZGYzYTFlZDhmNDZlM2IwM2Q0N2JjMDVkNGU4ZWQ0NzcyZWIzOWU3MzFkZWFlMDY1OGZlYmU5ODUyMzdiM2MiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://lib/photos/storage.ts#L1-L85",
+          "version": "repo-lines-v1:sha256:2f24910b9bac8aee05ceee9ef7d891b46e7a3c91d2c9de118995cf93448f78e0:eyJzZWxlY3RlZExpbmVDb3VudCI6ODUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZlOTRjMjk5ODhjZWYyZGY3MjE5MzI0NzdkNjhmYzQxNjY5MTVkMmFmMjMwNjM4Njk4MDRjOWRiMDQ2ODcwOGEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_60fce632b9c74744b78a83c3e6c9bc23",
+      "statement": "Every storage key is validated by checkKey, which rejects keys outside a short relative path and any '..' segment, and the local adapter also confines resolved paths under its root; photos are never served from storage directly, because the media route checks public status or the requester's upload or takedown permission before returning bytes.",
+      "evidence": [
+        {
+          "resource": "repo://app/media/%5Bphoto%5D/%5Bsize%5D/route.ts#L1-L47",
+          "version": "repo-lines-v1:sha256:41395f37bb50e1f06eb6b14ad31c9b071a12209f19d324ceff2118ba6f2cfeae:eyJzZWxlY3RlZExpbmVDb3VudCI6NDcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjUwMzM0NTI3NWU0MGMzNmYyOTZlNDE0YTc1YTY1N2M4NTM2NzI4ZGM0MjJjYTNiZTlkMTNjYWYxYzFiNmZjZDkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://lib/photos/storage.ts#L9-L45",
+          "version": "repo-lines-v1:sha256:436ed1d6da2bc68b0377155cd18daa1955da5f61edb82cbc6defb1c4295ff8d3:eyJzZWxlY3RlZExpbmVDb3VudCI6MzcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZmOTU3Yzk2ZWU5NTRiN2UwMmUyYjk0ZDAxN2ZmMmM0NjNjNjkzMDgzNzZhMTE1YWNkNDBkMjVlYTk3MTQ3NGIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImYwMzExYmY5NTcxN2I2ZjlkM2I0OTgzOTlkNjM3MDAxY2Q0MzdmZjQ1ZmJiNTUxNjAwNjNlMGE1NzlkYmQ1YmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjhlNzYxNmQ4NDJlZTY0NzRhMWJiMGZhY2YwYmRmYjkzN2RkZmE1ZjMzMzM4YmQ2MmM0NWZhMDMxNGMwYzczNjUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjA4YzU2NjViZjg3YTFkYzNhNzY0NDUwYTUxODQ5Y2E5ZWVhNzcwMmUyZTg2MGI2YWRiYWM5MjQ1ODE2ZTE1MzgifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_8b808552133e4420a2e57a277b01d5b7",
+      "statement": "Route files in app/ import lib/ entry points rather than reimplementing rules, but some read pages query lib/db/schema directly and call can or loadActor themselves (for example app/studio/stories/page.tsx and app/connect/page.tsx), so the thin-route rule is a convention for writes; lib/ modules import no app/ paths, and only lib/studio/context.ts and lib/auth/server.ts import next/* modules.",
+      "evidence": [
+        {
+          "resource": "repo://app/connect/page.tsx#L1-L17",
+          "version": "repo-lines-v1:sha256:bf641231e65ce18bcaa372c8598a802342e29c1f882e981f206eed26b72b8644:eyJzZWxlY3RlZExpbmVDb3VudCI6MTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZlZDAzOWNiMWM0MzA0OTlkYzkyNDZiZTdhNDIyMWYwMDM4NTU4ODhjMjk5YzMzMTk2MmQ1MDAxMWNjZjczM2UiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI0OGM3MTA4NmIxMDUwZTFhOWEyNDdlYjNlMTllYjczZDhiYzkxZTBkZjcwMTE4NjExNzhlZDZkM2E2YWIwNjAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjhlOTUxYjIwZDA5YzJjMDgyMzY2MmZiZDBhZmFhZWExYmQ1MTM5MjY5MmExOTQ0MzdlZjRlZWY4ODY1ZDJhOGYifQ"
+        },
+        {
+          "resource": "repo://app/studio/stories/page.tsx#L1-L10",
+          "version": "repo-lines-v1:sha256:c480a700b32d96110ad2970c97d0bdad490e6965ac80759e85b4cba747492402:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjBmMGU3NTFkMGI1MThiN2I2ZDk3OWEzYjllNWY3YTE2ZjJhOThiMGU5MWIzZTA0MmQ2NzkwOWQzMjNmZjNiNWQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImI2ZDI5ZWNiZTMyOTBjNzk2N2VlOWUxNDc1ZTI5OTc4MTQ5NWUwYzEyZDAzY2Q3MzhhNjk4YTZlZDZjMDYyMDQifQ"
+        },
+        {
+          "resource": "repo://lib/auth/server.ts",
+          "version": "repo-file-v1:sha256:a8b3dc9a2bd3f771c5d1776aa7048bb4210baee790af14f1733d2995bcced18d"
+        },
+        {
+          "resource": "repo://lib/studio/context.ts#L1-L10",
+          "version": "repo-lines-v1:sha256:4b34601b7eff6a46ab6f41fd555eadca8c0babad7d44f78b478071b9219ce8af:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjUwMzM0NTI3NWU0MGMzNmYyOTZlNDE0YTc1YTY1N2M4NTM2NzI4ZGM0MjJjYTNiZTlkMTNjYWYxYzFiNmZjZDkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjYzNzQ2YWIxYTJiYzI3ZTQwMDlkMTY0MWI5ZWEzMTQwNzc0MzQ1NTQwNGI4ZGIwOWY5NWFjZWM4MDAzYjA0OGYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImEwYzc0NWQ0NTU5NWZlYjcyYmE0ZmFjYzk1YjgxNzU5YzExMmNkOWQ0MTQ3NDYxZDU1NjVmOWM3NWI1ZjI3MzgifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_ab85671057cb41d59ab452048bf05316",
+      "statement": "Scheduled jobs are modules in jobs/ that export a default async function; scripts/job.ts runs one by name and prints its JSON result. The only job, deliver-alerts, drains the alert outbox with appDb and the configured senders, and EventBridge Scheduler runs it every five minutes in AWS.",
+      "evidence": [
+        {
+          "resource": "repo://infra/modules/athletics/jobs.tf#L1-L3",
+          "version": "repo-lines-v1:sha256:a43f699d23342502bf61c45033bcfc3a568cfe76b8ab6ec5e2b398e19927cb4d:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDAxNzQ3ZTk5NGFhY2IxYTJmMjcyYmEyNzI0ZjU1OWQ1NjEwMjA0NTIyM2RjNTdlNDkwYTBlZDBiOWQ5ZWMwZiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiM2IzN2FlZjJlZmEwOTk4ODQ5ZTY5OTYwZjYyMGIyYmE2MjcwNTE3ZjYyNjhlNDAwZTJlZDA1MTc2MDM5NjNhMSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYmIxNWJiZDI2MWQxYzk1Nzc5ZWU1NTQ0OTVmYTc1NjNhNjg3ODY1YmVlYWRlZjM1MDQwZGRhMTA3NmY1NzBhNyJ9"
+        },
+        {
+          "resource": "repo://jobs/deliver-alerts.ts#L1-L12",
+          "version": "repo-lines-v1:sha256:b57ddd3bd6da52a6db756b22100c87a80a9cee5f1536184ebd99314ca47f7bb9:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjBiMWEyNWRiNTFhY2IzYjE5MGE0ZDU3MzU1ZGM0ODcyNzY1N2RjZTJjNWY3YTk3ZjQ1ZjQwZWU5ZmIwMjEyMWUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://scripts/job.ts#L1-L10",
+          "version": "repo-lines-v1:sha256:3ab0416cc5e726939e2ca70d76a9948c732d6be1d087663063235d9dbfaa8ff8:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjgxNWM5NjBjNmFkNGI0NGYxMDI3MjM3NTQyODFhODljMzBiM2ZlOTg1MjczYTgxMWQ2MGI1NTRmZTA1YWZkNDkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQyYTkwZjhkNmEyYTI4NGMzZWY1YWViMzk1ZTdjMTU0M2Q4OTI0NDVhZGI1MmIwODkxNTkyMzljM2RmMWEwMDQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_b7a8fc01fe7941e09f1c85223fea0969",
+      "statement": "Alert senders are chosen by configuration: appSenders returns SES for email only when ALERTS_EMAIL=ses and End User Messaging for texts only when ALERTS_SMS=eum, while local development only logs messages with the contact masked.",
+      "evidence": [
+        {
+          "resource": "repo://lib/alerts/sender.ts#L1-L60",
+          "version": "repo-lines-v1:sha256:4b653426a6765425bb4acee81638c86ed55d8d82fe2c1bcd583279e5e9bfbc80:eyJzZWxlY3RlZExpbmVDb3VudCI6NjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjkzYjg4NjhmNWE3NTVmYjQ3YWYzMmZmOGU0ZDVhNDFhNDg0NDhiNGNjYWVkOGU2ZmMyNzRiZWJlMzIwY2IzYmQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU0ZjAwZjEyZDJkYjdlZjZhNThkNzcyNDk1MWI1NGFmNWE2ZTNmZjBlNGQ0ZjIzN2M3YmNlZWExZWI5OTQzNTYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjAwMDQzZWIxNjA5OGIxOWQzNGVmMjFlNmYyN2NmZjU0OWI4OGQ4YjM1N2I5M2M0OWNiY2ZiOTkyNzAxNDlhOTMifQ"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.9.0",
+    "at": "2026-12-14T08:19:45.764Z"
+  }
+}

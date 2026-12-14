@@ -1,0 +1,252 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:b29a05fc06d4c92703d4b168c525964f65e39bdcbac1d7399616d0c455089bd9",
+  "claims": [
+    {
+      "id": "claim_ce0efcb8aae2479c907af082abd77d56",
+      "statement": "Stories are created as drafts through createStory, which requires story.draft and records draftedByAgent when the actor acts through an agent connection; drafts are visible only in the Studio.",
+      "evidence": [
+        {
+          "resource": "repo://lib/studio/stories.test.ts",
+          "version": "repo-file-v1:sha256:d65eea04882d106c4d50d25cb426d0f10a8330b40f3e11470322fceabf5443d1"
+        },
+        {
+          "resource": "repo://lib/studio/stories.ts",
+          "version": "repo-file-v1:sha256:7973a0630865b538c6442a3111be8ae22b9e3434155af53985450dbc1e0a7fd4"
+        }
+      ]
+    },
+    {
+      "id": "claim_30f3b9bc8d474a9ea4764e9bdf124db8",
+      "statement": "Publishing a story sets status to published and publishedAt, requires story.publish, and unpublishing returns the story to draft with publishedAt cleared; unpublish is allowed for story.publish holders or anyone with content.takedown.",
+      "evidence": [
+        {
+          "resource": "repo://app/studio/stories/actions.ts",
+          "version": "repo-file-v1:sha256:c1053fdb96e3dc6e7a8c3ceb69bc214d767bfd88d6aefe6d198c34aabe3be76a"
+        },
+        {
+          "resource": "repo://lib/studio/stories.ts",
+          "version": "repo-file-v1:sha256:7973a0630865b538c6442a3111be8ae22b9e3434155af53985450dbc1e0a7fd4"
+        }
+      ]
+    },
+    {
+      "id": "claim_8959043e158242a6894769e4d19ef189",
+      "statement": "Coaches publish their team's stories directly with no review step; the safeguard against unwanted public stories is takedown by the school AD (or district AD), which unpublishes the story.",
+      "evidence": [
+        {
+          "resource": "repo://lib/permissions/index.ts",
+          "version": "repo-file-v1:sha256:1afdf153681e6700373073f18e07e5fa4d2a0ca574816900c3812771346bf926"
+        },
+        {
+          "resource": "repo://lib/studio/stories.ts",
+          "version": "repo-file-v1:sha256:7973a0630865b538c6442a3111be8ae22b9e3434155af53985450dbc1e0a7fd4"
+        }
+      ]
+    },
+    {
+      "id": "claim_dbbc50f63eaa4114b0efeab8d2dd22ed",
+      "statement": "Assistant coaches can draft stories and posts but gain story publishing only when the head coach has enabled assistantsMayPublish for the team's publish rule.",
+      "evidence": [
+        {
+          "resource": "repo://lib/permissions/index.ts",
+          "version": "repo-file-v1:sha256:1afdf153681e6700373073f18e07e5fa4d2a0ca574816900c3812771346bf926"
+        },
+        {
+          "resource": "repo://lib/studio/stories.test.ts",
+          "version": "repo-file-v1:sha256:d65eea04882d106c4d50d25cb426d0f10a8330b40f3e11470322fceabf5443d1"
+        }
+      ]
+    },
+    {
+      "id": "claim_6201aa85b5084e62a6b7d755bbad8141",
+      "statement": "Agent-drafted recaps go through the same createStory and publishStory functions as the Studio, so an agent can publish only when the coach it acts for holds story.publish; the Studio drafts list flags drafts made by an assistant.",
+      "evidence": [
+        {
+          "resource": "repo://lib/mcp/tools.ts",
+          "version": "repo-file-v1:sha256:07b7b8ab774f34437f8c4da9018871e93d62a94fef628783bb8d1af1525c4256"
+        },
+        {
+          "resource": "repo://lib/studio/stories.ts",
+          "version": "repo-file-v1:sha256:7973a0630865b538c6442a3111be8ae22b9e3434155af53985450dbc1e0a7fd4"
+        }
+      ]
+    },
+    {
+      "id": "claim_8a019a39a7e94b35898b0d0c07be1330",
+      "statement": "The new-story page can start from a final score: factsFromGame builds a title and body from the result, date and venue and names no athletes, leaving the rest to the coach.",
+      "evidence": [
+        {
+          "resource": "repo://app/studio/stories/new/page.tsx",
+          "version": "repo-file-v1:sha256:5657280d6de8016e68df55c81ca456caa9797abaf3e5c0d818af49d425e48a20"
+        },
+        {
+          "resource": "repo://lib/studio/stories.ts",
+          "version": "repo-file-v1:sha256:7973a0630865b538c6442a3111be8ae22b9e3434155af53985450dbc1e0a7fd4"
+        }
+      ]
+    },
+    {
+      "id": "claim_31f2db5fda854b1288cf6f3e5df733f9",
+      "statement": "Feed posts are created already published (publishedAt set to the current time) for photo, score and note kinds; score posts carry words only and do not change the game row.",
+      "evidence": [
+        {
+          "resource": "repo://lib/feed/posts.test.ts",
+          "version": "repo-file-v1:sha256:870e1d714b58096d0351ae4d0db3303c184c96a3e9906c518659592ad2abaec5"
+        },
+        {
+          "resource": "repo://lib/feed/posts.ts",
+          "version": "repo-file-v1:sha256:c34a0468ac06f74ba54ea935f0b4149da5dd0b78ef81ee815b20dfea7252cd5d"
+        }
+      ]
+    },
+    {
+      "id": "claim_7913b0cef97b4e1d8e6a98da0b3ef89c",
+      "statement": "Feed posting requires feed.post on the team, which head coaches, assistant coaches and school ADs hold; photographers cannot post to the feed.",
+      "evidence": [
+        {
+          "resource": "repo://lib/feed/posts.ts",
+          "version": "repo-file-v1:sha256:c34a0468ac06f74ba54ea935f0b4149da5dd0b78ef81ee815b20dfea7252cd5d"
+        },
+        {
+          "resource": "repo://lib/permissions/index.ts",
+          "version": "repo-file-v1:sha256:1afdf153681e6700373073f18e07e5fa4d2a0ca574816900c3812771346bf926"
+        }
+      ]
+    },
+    {
+      "id": "claim_8baad19f98e84d73b7b57630beea237f",
+      "statement": "Photo feed posts take 1 to 4 photos, each requiring an image description, and store the images in the team's published Sideline album for the day; photo posts are submitted through a route handler rather than a server action to allow phone-sized uploads.",
+      "evidence": [
+        {
+          "resource": "repo://app/studio/post/submit/route.ts",
+          "version": "repo-file-v1:sha256:f9bfc23ff70ee690601abae3c391f9a0942a425ed58355e2a5b7b8a48519a9a2"
+        },
+        {
+          "resource": "repo://lib/feed/posts.ts",
+          "version": "repo-file-v1:sha256:c34a0468ac06f74ba54ea935f0b4149da5dd0b78ef81ee815b20dfea7252cd5d"
+        }
+      ]
+    },
+    {
+      "id": "claim_1589a50bc9a04ccfafee5b30d0221a46",
+      "statement": "Removing a feed post sets publishedAt to null, turning it into a draft that can be re-published; removal is allowed for the author, the head coach, or anyone with content.takedown.",
+      "evidence": [
+        {
+          "resource": "repo://app/studio/post/actions.ts",
+          "version": "repo-file-v1:sha256:2540e9b864602865a5920ea82b0912084ebbc7b6e25a29ec6b209c24f958dba3"
+        },
+        {
+          "resource": "repo://lib/feed/posts.ts",
+          "version": "repo-file-v1:sha256:c34a0468ac06f74ba54ea935f0b4149da5dd0b78ef81ee815b20dfea7252cd5d"
+        }
+      ]
+    },
+    {
+      "id": "claim_3b2afbfe6bd44512b4725327375737ca",
+      "statement": "Public feed reads (listFeed) return only published posts and only published, non-hidden, non-held photos, and drop photo posts left with no photos and no body.",
+      "evidence": [
+        {
+          "resource": "repo://lib/feed/posts.test.ts",
+          "version": "repo-file-v1:sha256:870e1d714b58096d0351ae4d0db3303c184c96a3e9906c518659592ad2abaec5"
+        },
+        {
+          "resource": "repo://lib/feed/posts.ts",
+          "version": "repo-file-v1:sha256:c34a0468ac06f74ba54ea935f0b4149da5dd0b78ef81ee815b20dfea7252cd5d"
+        }
+      ]
+    },
+    {
+      "id": "claim_51479b09e2da4931a6fb77c8eb29d18e",
+      "statement": "Roster entries are added as drafts (no publishedAt) and become public only when publishRoster sets publishedAt on the team's unpublished entries; public roster reads include only published entries, with directory fields only.",
+      "evidence": [
+        {
+          "resource": "repo://lib/data/queries.ts",
+          "version": "repo-file-v1:sha256:1c106cec070bc60475d2b2fab368af63528f2dbfaad6493e5d67002bc62f8a2c"
+        },
+        {
+          "resource": "repo://lib/studio/team-content.test.ts",
+          "version": "repo-file-v1:sha256:ff5396400527b4917c9b4934e803a0145652b4f2764676abc34a66eeaf8bc005"
+        },
+        {
+          "resource": "repo://lib/studio/team-content.ts",
+          "version": "repo-file-v1:sha256:5ee6ff1617d90d456df7445da7707998931dd2906ff29454bba0cdfdce98036c"
+        }
+      ]
+    },
+    {
+      "id": "claim_f0efba65395747c4b9a9a06b0909fae0",
+      "statement": "Roster names must be first name and last initial, jersey numbers 1 to 3 digits and grades 9 to 12, which rosterFields enforces before a row is written.",
+      "evidence": [
+        {
+          "resource": "repo://lib/studio/team-content.ts",
+          "version": "repo-file-v1:sha256:5ee6ff1617d90d456df7445da7707998931dd2906ff29454bba0cdfdce98036c"
+        }
+      ]
+    },
+    {
+      "id": "claim_2aceada8c8e242159f6d7311df29267e",
+      "statement": "The coach's note is published on creation, and the team page shows the newest published note.",
+      "evidence": [
+        {
+          "resource": "repo://lib/data/queries.ts",
+          "version": "repo-file-v1:sha256:1c106cec070bc60475d2b2fab368af63528f2dbfaad6493e5d67002bc62f8a2c"
+        },
+        {
+          "resource": "repo://lib/studio/team-content.ts",
+          "version": "repo-file-v1:sha256:5ee6ff1617d90d456df7445da7707998931dd2906ff29454bba0cdfdce98036c"
+        }
+      ]
+    },
+    {
+      "id": "claim_8c58d3dc74bc45d7bff0e177a4ca4d2f",
+      "statement": "Public story pages and the school home Stories section show only published stories: the home loads the four most recent and hides the section when none exist, and the story page returns not found for drafts.",
+      "evidence": [
+        {
+          "resource": "repo://app/%5Bschool%5D/page.tsx",
+          "version": "repo-file-v1:sha256:cb2ace1928bee491a2c2982fd8b3680d9716ff87c4786c535975a879b692717b"
+        },
+        {
+          "resource": "repo://app/%5Bschool%5D/stories/%5Bslug%5D/page.tsx",
+          "version": "repo-file-v1:sha256:cc0057c64d76a39529bc20bfb1451c13c4c15b21ca80d9d84940775d6578994e"
+        },
+        {
+          "resource": "repo://components/school/stories-section.tsx",
+          "version": "repo-file-v1:sha256:77bcb1e39c27a6eee365d6c119a8c69054688fa6a00808b331708e3ccdd3a117"
+        },
+        {
+          "resource": "repo://lib/studio/stories.ts",
+          "version": "repo-file-v1:sha256:7973a0630865b538c6442a3111be8ae22b9e3434155af53985450dbc1e0a7fd4"
+        }
+      ]
+    },
+    {
+      "id": "claim_c8819151d3a3430a8dcb9339eaa18128",
+      "statement": "Every content change is recorded in the audit log with before and after snapshots and a 30-minute undo window; undo is allowed for the actor who made the change or anyone with content.takedown.",
+      "evidence": [
+        {
+          "resource": "repo://lib/audit/index.ts",
+          "version": "repo-file-v1:sha256:6a6e0be6fc7cf3a47561229cb80a0ece23bd90c035e386769827e2ae5f7088d7"
+        },
+        {
+          "resource": "repo://lib/studio/activity.ts",
+          "version": "repo-file-v1:sha256:562025cdc1c66623a5759ac0b504b329267a9dd8dae98e73a53cba32ef9caf5a"
+        }
+      ]
+    },
+    {
+      "id": "claim_2ccb7cc5a5e24a9c99dbe385e7096dd6",
+      "statement": "The Studio activity log shows a person's own changes plus, at schools where they hold content.takedown, all changes at that school.",
+      "evidence": [
+        {
+          "resource": "repo://lib/studio/activity.ts",
+          "version": "repo-file-v1:sha256:562025cdc1c66623a5759ac0b504b329267a9dd8dae98e73a53cba32ef9caf5a"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.9.0",
+    "at": "2026-12-14T08:19:45.764Z"
+  }
+}

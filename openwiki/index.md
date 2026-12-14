@@ -4,7 +4,7 @@ okf_version: "0.2"
 
 # Files
 
-- [PSD Athletics wiki quickstart](quickstart.md) - Entry point for the psd-athletics knowledge base, covering the Peninsula School District athletics platform (spec-stage, Next.js template starter), task-routing table, validation commands, page map and backlog.
+- [PSD Athletics wiki](quickstart.md)
 
 # Directories
 
@@ -15,3 +15,5 @@ okf_version: "0.2"
 - [operations](operations/)
 - [planning](planning/)
 - [product](product/)
+- [testing](testing/)
+- [workflows](workflows/)
