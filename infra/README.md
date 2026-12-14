@@ -10,7 +10,7 @@ infra/
   .tflint.hcl          tflint with the AWS ruleset
 ```
 
-**Account:** the district account shared with psd401-prr and psd-eoc, `338414773271`, in `us-west-2` (Hagel, 2026-10-09). The app has its own VPC, so it shares no subnets or route tables with those apps.
+**Account:** the district account shared with psd401-prr and psd-eoc, `<aws-account-id>`, in `us-west-2` (Hagel, 2026-10-09). The app has its own VPC, so it shares no subnets or route tables with those apps.
 
 ## What it builds (DECISIONS 107)
 
@@ -38,11 +38,11 @@ The org's reusable IaC workflow (phase 6 plan, `reusable-iac-checks.yml`) doesn'
 ## First apply (done 2026-10-09; kept as the record of how)
 
 1. Create the state bucket once:
-   1. In `infra/bootstrap`, run `terraform init` and `terraform apply` with local state. This creates `psd-athletics-tofu-state-338414773271`, following prr's tofu-state bucket.
+   1. In `infra/bootstrap`, run `terraform init` and `terraform apply` with local state. This creates `psd-athletics-tofu-state-<aws-account-id>`, following prr's tofu-state bucket.
    2. Add a `backend "s3"` block pointing at that bucket (key `bootstrap/terraform.tfstate`).
    3. Run `terraform init -migrate-state` so the bucket holds its own state.
 
-   Then copy `envs/prod/backend.hcl.example` and `terraform.tfvars.example` and fill them in. They're git-ignored.
+   Then copy `envs/prod/backend.hcl.example` and `terraform.tfvars.example` and fill them in. They're git-ignored. The account id has no default (DECISIONS 117), so `aws_account_id` and `sms_origination_identity_arn` must be set there. To re-init the bootstrap later, pass its bucket: `terraform init -backend-config="bucket=psd-athletics-tofu-state-<aws-account-id>"`.
 2. Set `create_github_oidc_provider = true` only if the account has no GitHub OIDC provider yet.
 3. Plan and apply. psd401.net's public DNS is the Route 53 zone `Z2B9XR5HEMTG1R` in this account. Terraform adds the certificate-validation and SES DKIM records and the `athletics.psd401.net` alias, so the certificate validates in the same apply. Only names under `athletics.psd401.net` are created. Today that name resolves through the `*.psd401.net` wildcard; the explicit record overrides it for this name only. The district's internal (split-horizon) DNS also answers psd401.net on the district network, so it needs a matching `athletics` record (QUESTIONS 29).
 4. Set the four secret values in Secrets Manager (`app_secret_names` output).

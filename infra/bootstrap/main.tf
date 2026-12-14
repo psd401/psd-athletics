@@ -16,8 +16,9 @@ terraform {
   }
 
   # Added after the first apply; the bucket now holds its own state.
+  # The bucket name carries the account id, and this repo is public, so pass
+  # it at init: terraform init -backend-config="bucket=psd-athletics-tofu-state-<aws-account-id>"
   backend "s3" {
-    bucket       = "psd-athletics-tofu-state-338414773271"
     key          = "bootstrap/terraform.tfstate"
     region       = "us-west-2"
     use_lockfile = true
@@ -26,9 +27,8 @@ terraform {
 }
 
 variable "aws_account_id" {
-  description = "The district account shared with psd401-prr and psd-eoc."
+  description = "The district account shared with psd401-prr and psd-eoc. No default: this repo is public, so pass it with -var or a git-ignored terraform.tfvars."
   type        = string
-  default     = "338414773271"
 }
 
 provider "aws" {
