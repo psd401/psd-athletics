@@ -1,3 +1,3 @@
 # Files
 
-- [Surfaces, routes and public site requirements](surfaces-and-routes.md) - The four PSD Athletics surfaces (district hub, GHHS, PHS, Athletics Studio), the planned route for each approved screen, and the cross-cutting public-site requirements (schedule states, ticker, countdowns, follow-a-team, staff directory, EN/ES).
+- [Surfaces and routes](surfaces-and-routes.md) - Maps every built public route, Studio route, alert and calendar endpoint, and the MCP endpoint in the app/ tree to its source file and design intent, and marks which Studio routes are built versus only designed.

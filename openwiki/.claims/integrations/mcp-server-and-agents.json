@@ -1,0 +1,290 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:13bb1d61d5ea74d843137b4a9183841397401ac75d9b8e3b5e80bcf6469fe023",
+  "claims": [
+    {
+      "id": "claim_586269f48f5c41e18f66ea1544b2c873",
+      "statement": "The /mcp endpoint accepts only POST; the POST handler runs requireMcpAuth and then serveMcp for verified claims, while GET and DELETE return 405 with Allow POST.",
+      "evidence": [
+        {
+          "resource": "repo://app/mcp/route.ts#L1-L24",
+          "version": "repo-lines-v1:sha256:b7174b4863fedc785d9e1567692610cd452d19dc03b08f51ec581bf90466e93b:eyJzZWxlY3RlZExpbmVDb3VudCI6MjQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjBhN2E0ZjA2Y2IxYzBhZmFjYWEyMDQ0ZTFmZWI0MjkxNGE3ZWUwZjI5ZTc4MTJhZWI5YjIyZDE5YzFjZTMyMjkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA5MjlhYWNlOTM4ZmNlMWRiZDZjYjY0ZTRiYzFlMzNjNTFjZDBkNThiYjgzNWFmYWEwYTM1YjJmYjE3MTE5YjAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_2c3fe972b2ae45f6829ffac2ccf25a71",
+      "statement": "serveMcp resolves the verified token to one person and one OAuth client via resolveConnection; a token that does not name both is refused with HTTP 403 and a JSON-RPC error.",
+      "evidence": [
+        {
+          "resource": "repo://lib/mcp/connection.ts#L16-L24",
+          "version": "repo-lines-v1:sha256:917fac4558b261cee47f4b30098abae8a8d029c89d10d2ab6b2148fa0e75579f:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMmFmOTFkNTgwMjUyMTVmOGM1NzdiNmJlNDQ3YzY0OTMzZGI4ZDQ1YWYwMjAxNjM0NTQ3YTA5MDJhNzEwNmMwYSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNzFkYjA0Y2ViNDk1ZDNmZTFjY2Q5YjY5MjBkYTQxNDFhNGJiN2QwODJhNGU3ZWUzNDk0NGQ2N2E0ZTYyOTlkNCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiN2VkYzY2YWE2MGZmZjIxYzY2MWE3ODJiMmE1MGRkNTkzYjIxMjc4YmU4ZGFkNmQxZjVjMTUwMjg3YzBkYzMwMSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYmI0MGIzMzVhNDRlOWEyODg3ZWI0YjZhN2RmMjdjOWI5YTIwNTcwOTJkZDQwNDk0MmVmOTcyOTZiNTNhMDI0OSJ9"
+        },
+        {
+          "resource": "repo://lib/mcp/server.ts#L118-L175",
+          "version": "repo-lines-v1:sha256:a3a06fe305f3c032f7deb8c366e308797b7c76a54cf0c951137a0b1d71d1dca3:eyJzZWxlY3RlZExpbmVDb3VudCI6NTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjUwZjQ3MmEyZTE4OTljMjUwMTQ0ZGE4OWIyOWNjOWY1MDJjZmE0MTAxNmUxNTVhZDI4ZTM2MjA4NDM2MjhlZTYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjM0MDc0ZGFjNmE0ZmY2OWM0OTUwMTE0MzJiZjYyODc0YmY2Njg2ZDc0MDE4ZThiY2MwZDI2YWY4MjdlYTlmZmEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_a320a1e2406b4eeb9de92376c66d6587",
+      "statement": "Each person and OAuth client pair has at most one live agent_connection row: resolveConnection reuses the newest unrevoked row, updating lastUsedAt and expiresAt, and otherwise inserts a new row.",
+      "evidence": [
+        {
+          "resource": "repo://lib/mcp/connection.test.ts#L19-L31",
+          "version": "repo-lines-v1:sha256:5c83038d57062da0028cddf6aec4659ed28ee31b72b3fbbdddfa2300d3731d24:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjVjYmZkZTY4ZTIwNDE1MTEwYzEwYWUwYjVmMjM0NmQ4YTc1Yzk5YjE4YWFjZTUyM2JmODM1ZGQ3NGIyODU3ZWEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImJhYWUzOTllMzczNmU4OTI4OTdhNTg2YmUwOWIzMmU4NGJlODQ4MjI2ZjYxMzhlZTdmZjFiYmRmMTBhMGYzNWUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImY3ZWY2ZmIxYzcwMzA3NDhkZTNjZjllYTg0NDU3ZDRmYjY5OGU3ZWIxOTFjOWZmMTU0YzE2MGE4OWRhODJkZTQifQ"
+        },
+        {
+          "resource": "repo://lib/mcp/connection.ts#L40-L62",
+          "version": "repo-lines-v1:sha256:f69100ea82e4ffa81cc4d9616c8ae95e574299c08dc7eadf73277eb3c93f9b45:eyJzZWxlY3RlZExpbmVDb3VudCI6MjMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM4MjUxYmRlOGRjYzY0M2QxYmI3OTg4MDU1MzRmOGIzY2EwYTIyNGU1ZTIwNDZlMWM5MDhjYWI4NDY0NTUzZGMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU0NzNlZGRiOWI1ZDk0ZWViMTMyOTY0MDY1N2E5ZWE4ZDM3NTRjYzhkOTRhMjE2ZmQ0MmM2NDIxMTExY2MxMjEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjZhNzIzMDM0MWY0ZmNlZTdjN2Y3MzIxYTEzYTQwZTliYWU4N2ZkYWZiMmQ5MTgzN2YzYjlmMGRkYzdhODY0ZTMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijc5NDFmMTM4MzFiMTIxYWQwZjAyMzJkZThhZmY2Nzk5MDdjMTJkNzM3ODIxYWExNjk2YmM1N2ZkZTI1ZTFhMDAifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_131bcfbbdce74362a7f41a3f9011fd84",
+      "statement": "A token issued before the latest revocation of the same person's connection to the same client is refused with the message to connect again, even after the person reconnects, because reconnecting creates a new unrevoked row and only tokens issued after the revocation are accepted.",
+      "evidence": [
+        {
+          "resource": "repo://lib/mcp/connection.test.ts#L33-L56",
+          "version": "repo-lines-v1:sha256:77da3af272c9607eb8ab5e221a70f777ea77a0bcc43af7c5cb22ac2e07695d75:eyJzZWxlY3RlZExpbmVDb3VudCI6MjQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk0MzBjNmVlMzMyN2RjMjdiMDI1Y2RmYTlhZjAyYjE2YjkwMmMxMmUwMmU5YTRhOTRhYTc0ZjFmNjRjOGEwMDEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY2ZjViNDBiMTU4NDU3ZDE3ODY0ZjIxNzkwNzg2ZGQ1YTJlY2RiNjRiNjZhNjUxZjc4OGQ0ZTI1Y2QzMzAzZDIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjU4MjZhZTUyZDM5ZTUyMzA0ODE4NGVlODA4NDk3YzA1MWViZGM2ZDIwNTJmOWFiMTEzOWFiMWFkYjc4YzU3MDMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImY5YzAwMGQ4MmYzZTZjOTMwNjU2OGEzZjJjN2U3NjEyMmRlNWUxNjkwYzgzMzI2NDljY2YzZGUzNDNmMGIwYTIifQ"
+        },
+        {
+          "resource": "repo://lib/mcp/connection.ts#L26-L38",
+          "version": "repo-lines-v1:sha256:5385be2bb591d0d882f55adc56a4609150e2fd62d2aa7a2815025d62fc7d5c86:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3ZTU3ODhkNWQ5ZDczZDI0YTgxZGJjMGE1YTc0YmZhODJjOWMzYjNhZjk5ZTUyYWY3OTZlOTBiNDY4YThhM2QiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjA4MWRkZjc0ZjM5ZGQ0YTliNDAzOWM2ZjQ2M2ZlNDRmZGNkYjc0OTk1MWM1MmNlY2U1NjkwZTRlOGQyYTg3MmIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjhlYTE4OTNhZDZjNzg4M2RiNGJjODY1YzAzMmFjOTM1MzExNzZlNDE1NTJjMGE5N2QwYTZmNjg1MzNkMjc4MTkifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_97e35edba1684306b74a4c3823918628",
+      "statement": "revokeConnection affects only the person's own active connection: it sets revokedAt and, in one transaction, deletes that person's OAuth access tokens, refresh tokens and consent for the same client; it returns false for another person or an already revoked row.",
+      "evidence": [
+        {
+          "resource": "repo://app/studio/assistants/actions.ts#L1-L13",
+          "version": "repo-lines-v1:sha256:96da5999de12d5458e1b46b890cc059c68e5dd831d6f9b3627808733aff0d31c:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY5ZmRiNmE5NjYxNWI2MDQzZGRhYzA0OWM0YTg3ZGZmMDgyZDIyZmJhNGZkOTkzMTBhMGRkOTJhNGU3Yjk5NjMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://lib/mcp/connection.ts#L64-L84",
+          "version": "repo-lines-v1:sha256:ad3dd8fa33f0d95c8cb541268cb55943c6c8c55153003db446f718da90add607:eyJzZWxlY3RlZExpbmVDb3VudCI6MjEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImJmYjc5Y2EyMjdlY2MxOTlmYTlmZTdjNWUxNDJiODc5MDZhNWZiNjBhYjkzNmViYjI1ZWNjMmEyMmYxYzUyNWIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQ2YjdiMTUzMTVhMjVjMGZhMTY2ZmZkNGE0OGQ2NGY5MDQzOTMxMzY3MTFiZTFhNzc2MGE0NTVlYjM1MjdiNDIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjZhOGExYjM3MTU1M2MyOGEyNjJhN2JiMjUxMjQ1NDFlYzZjMzQwM2NkN2JmMjZiZTA3NTkxNzY1ZDMwMDE4ODgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImU3MjhlNDMzMjcyYzFhYTdjNGNiZjJjN2NiNmIyZmUzYjE0Njg3OTZkNzBmN2YyOTIyMTcyMzYwMjEzYzVhNjgifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_9104e3415fe948f2b68d18054b358187",
+      "statement": "Authentication is OAuth 2.1 through Better Auth's jwt and mcp plugins: access tokens are JWTs bound to the /mcp resource, dynamic client registration is allowed without granting access, and consent is requested on the /connect page, with Google sign-in restricted to verified psd401.net accounts.",
+      "evidence": [
+        {
+          "resource": "repo://app/connect/page.tsx#L1-L30",
+          "version": "repo-lines-v1:sha256:e85a5106a3334a8fc79d4da492920c7947b284d5955b9c62232133c0216f3314:eyJzZWxlY3RlZExpbmVDb3VudCI6MzAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZlZDAzOWNiMWM0MzA0OTlkYzkyNDZiZTdhNDIyMWYwMDM4NTU4ODhjMjk5YzMzMTk2MmQ1MDAxMWNjZjczM2UiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImIwMDYxYzA5MTc0OTZhZmFhYjMxZjNiYWUyOGQ1ZjlhYjc5MTE3ZDIzYjlkOTllOWEyODQzZmE0NGVmMGQ0MWMifQ"
+        },
+        {
+          "resource": "repo://lib/auth/server.ts#L104-L122",
+          "version": "repo-lines-v1:sha256:c307c28faec92014575f2cb1180bb692431b0e74145b2835fbd3c900e7fb3bc4:eyJzZWxlY3RlZExpbmVDb3VudCI6MTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMxMWUxZWQ4MGQyYTI1NDZkMDg5YTY2YjI2NDE1ZDBhMmM1ZTljYmI5MDg2NmZlZWZhMzJkNWNmZTljNjU3OTAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM2M2Q1MzVjZTM4MDYzZDZiNGM1MWQ4YzM4NmE3ZjliM2U1ODBhMTRhMTBjMDdiMTk4ZGZhZjE5YzkzYTNiZmUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImRlYjc4ZDM4OGMwMTM2ODZlZTM0MWNmNDg2NmEyYTE0MjJlNDk2YTg0MTk4NDliMDQzNzNlOWRkYTBmZTU4NDEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImJkMGYyZDNhM2FhZGEyNzU4NjQ1NzhkMGE0MzkxNTYzOGQ1NDNmZWNhMmM5NDg1OGRiOTQxMjExZTg2Y2VmMmIifQ"
+        },
+        {
+          "resource": "repo://lib/auth/server.ts#L58-L70",
+          "version": "repo-lines-v1:sha256:124b817e9ee70d96547fc46ca7ba0d825f5ddefb154532cb3aa8f577af9981c9:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQzZjdjNDcyYTMwOTljNzVjMDg2YWQ2YTU0ZGU1Y2MyNThkMjQ2MDZlY2M0MWViYTFmMzIzNzRmN2M2YzliOTYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI1NmMzM2Y3NmU4ZDIzMGQ3ODBlNTQ0NWViOTEyNmMwYzBkMDYyMjQ0Mjk2MGI3MThmYmQ0N2FkNzQ0Y2UxN2QiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImQ2ZDBmOTdjYzdlY2UxZjkzYWE0NjcxOWZlNmYzNGY1YWYzMzZhY2U1MmJmNTNhYmM5Njk4MjZhMzhiNTk4ZWIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImIxMmQ0ZDA2NjAzN2Q1MjhhZTE5OTc1NzExMTdlY2Q4NGQ2Njg3ZjNjNDM5ZDQ3ZjBiMTAxOGNjMjNjYWVkYjIifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_2543b3898ae34cc39e3a056733181096",
+      "statement": "Assistants act with exactly the connecting person's grants: serveMcp builds the actor with loadActor from the person's active role assignments and attaches the connection id, and the permissions module states that agent grants are unchanged, so each tool's permission checks are the Studio's checks.",
+      "evidence": [
+        {
+          "resource": "repo://lib/mcp/server.ts#L160-L175",
+          "version": "repo-lines-v1:sha256:871ca00271c051c1239fd4e664bda98b1ae2727f725dbe9ae683e07533d421c3:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk3MmE0MjkzODJiMmUxNDcxOGUwZTM3YjA1NzBhOGExNzAyOTkxZmNkODQ5OGNkODQwNjBhOGJmNGYwNTAxN2IiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjY1ZmNkNDIxYTU1NDExNWZlOGQ0YjM2NDBlN2MxNTgwNzUwNTk1YjE0YjMxYmVhMTU0MzRiODc3OGYwMmRjMmUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://lib/permissions/index.ts#L123-L144",
+          "version": "repo-lines-v1:sha256:461642c263f2c17c8322538f29c343092a77f4994d81ae4b2afd8a1587fef47e:eyJzZWxlY3RlZExpbmVDb3VudCI6MjIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk3MmE0MjkzODJiMmUxNDcxOGUwZTM3YjA1NzBhOGExNzAyOTkxZmNkODQ5OGNkODQwNjBhOGJmNGYwNTAxN2IiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM3YmRhMjdmNGZlZjQyZmQ1OGM4MjM4ZDlhN2I2N2JiM2M3NjVjZWY1NDliMmEyNzY1NmQ4NTJkYjhlNzk0ZjIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjAzNzhiMDBhYjBmZDYzNmI4MGYzY2VlODlmNjRkNzk0ZjM4NTYxMGRlMmJiNDlhZDQzNWEyYjAyNTM1YWI5NjUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijg5ZTQ1ZTY3YmEzYzBiN2IwYmY1ZTQ1ZDAzYzc4ZGU1NTE4MjA0NWVlYTAyMDViYTAzNjdhM2ZmNWEwYjJhOWUifQ"
+        },
+        {
+          "resource": "repo://lib/permissions/index.ts#L36-L46",
+          "version": "repo-lines-v1:sha256:50762cd0e2c02a85987d842af233cf55597fa06bad171fc18cef40fcca67bca3:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjIwZTEyNmRlMmRkMjZmZTZjMDNjYWU0MWQ1ZmMwNWU5ODkyMGYyNjhmYzYzZTkxNDc3MGFkNWNjZjRkNmViY2YiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImJiZGY2MzE4OGZhMjRjMDRlZDM5YzNiZGFhOTg0ODVmZDQ4NDQ2N2M0ZTkwMjNkNDc0NzNjNWY4MGVhZTliOGUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_f788a52269424505b23a2f1e148bfe16",
+      "statement": "The MCP server registers exactly seven tools, named psd_athletics_teams_list, psd_athletics_schedule_get, psd_athletics_drafts_list, psd_athletics_story_draft, psd_athletics_roster_update, psd_athletics_feed_post and psd_athletics_content_publish, and each maps to an exported function of lib/mcp/tools.ts.",
+      "evidence": [
+        {
+          "resource": "repo://lib/mcp/server.ts#L43-L146",
+          "version": "repo-lines-v1:sha256:4e9d23e38e79220ea092f059c28ee934d0725f2ed0b7480c5e12e994c6a8b40e:eyJzZWxlY3RlZExpbmVDb3VudCI6MTA0LCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiI0ODkzZjQwZTM3ODFlYjg5NmM4MmQwNDZhMDgwNjdhMTFlMzVjZGYyZjFkZmFmMjZmZWE5MGI4ZGI2Njc2NDEzIiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiI4MDE1ODlkYjVmMTAyN2I2MzJlOTQxODUwMjRmMGY0MDVlYjZhZGRjYzk2ZmI2NTA3YjJjZTAzNGQ3MTMyMTQ1IiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiI4MjY1YzdhZjY5YmRjY2ZkZmNmOWRhMDM4MDBhYzRkNjNhNjAwOTIzNjJhZGI0ODA2YWU2NDlmZDRhN2ZjMjgzIiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MywiZm9sbG93aW5nQ29udGV4dEhhc2giOiIxZGE4ZmQxZDc1MTdmNDA0N2ExYWQ4ZWIwNjViYzA2YTBjMmI3M2Q0YTE4ZGJlNTEzYjFkZTE0NDY3ZjM4OWU3In0"
+        },
+        {
+          "resource": "repo://lib/mcp/tools.ts#L60-L229",
+          "version": "repo-lines-v1:sha256:5d445ecb78d6d17cb2e2f367ba14dcfcecf205323a11831b7a89cc452a8ff19a:eyJzZWxlY3RlZExpbmVDb3VudCI6MTcwLCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiJkMmViYjk5M2VkODQ5MjdiNjUyYzgyZjhmYjg0ZTY5MTVlNDk0N2E2YjRhZmE1ODRiMmMzZjgwZTFkMTFjYjI5IiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiI0MTJjYTM0NWNjZjc1YmY5YzA4MDZiY2U2OTViZThkZTgwOGI3OTk4NDI1MWE3YTU0ZDIwMmNmNjEwMWRkNDUxIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiI1N2YxYjU5OGYwOTBmYzc1YWE0N2M2MWQzODM2ZDI5OTNkM2YxZmYwNTIwOTlkZjUyYWIyYzQyODEwYjJmM2JiIiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MCwiZm9sbG93aW5nQ29udGV4dEhhc2giOiJlM2IwYzQ0Mjk4ZmMxYzE0OWFmYmY0Yzg5OTZmYjkyNDI3YWU0MWU0NjQ5YjkzNGNhNDk1OTkxYjc4NTJiODU1In0"
+        }
+      ]
+    },
+    {
+      "id": "claim_1f27b998e9294eac8dfc0f2f9a126c53",
+      "statement": "No update_schedule, share_to_social or upload_media tool is offered; the documented exclusions are that schedules are owned by Arbiter, there is no official-account social integration, and photos come through the Studio.",
+      "evidence": [
+        {
+          "resource": "repo://docs/MCP.md#L17-L33",
+          "version": "repo-lines-v1:sha256:35cdac91a7a8743fda5ca98c8be3789610d726b72cfeb2e3ae468357da306b9a:eyJzZWxlY3RlZExpbmVDb3VudCI6MTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjVjMWIyYTdiMmVlODNkODI5ZDNmZmI1Yjk2Yjc5N2QzNmUwYTZkZWM3YjA3ODIwMzk5MzVkOTE2MDQwNDAzZTMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFmYjQ1NTJmODliNjFlNDQ1ZDQxOGM5ZGM4OTk1NGZiMjk1N2IzNzJhNzFlMzM0OGMxMzFlYTRjZWM0NjFiZTIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjZhMGY3ZGM5MTM2ZjE3YTY0NjI2ZjY3MTkyZmJmY2I3YjgyNzg4NWFkMjA2ZmNlOGIxOWNlODUxZjI0MmY3YzUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://lib/mcp/server.ts#L43-L146",
+          "version": "repo-lines-v1:sha256:4e9d23e38e79220ea092f059c28ee934d0725f2ed0b7480c5e12e994c6a8b40e:eyJzZWxlY3RlZExpbmVDb3VudCI6MTA0LCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiI0ODkzZjQwZTM3ODFlYjg5NmM4MmQwNDZhMDgwNjdhMTFlMzVjZGYyZjFkZmFmMjZmZWE5MGI4ZGI2Njc2NDEzIiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiI4MDE1ODlkYjVmMTAyN2I2MzJlOTQxODUwMjRmMGY0MDVlYjZhZGRjYzk2ZmI2NTA3YjJjZTAzNGQ3MTMyMTQ1IiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiI4MjY1YzdhZjY5YmRjY2ZkZmNmOWRhMDM4MDBhYzRkNjNhNjAwOTIzNjJhZGI0ODA2YWU2NDlmZDRhN2ZjMjgzIiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MywiZm9sbG93aW5nQ29udGV4dEhhc2giOiIxZGE4ZmQxZDc1MTdmNDA0N2ExYWQ4ZWIwNjViYzA2YTBjMmI3M2Q0YTE4ZGJlNTEzYjFkZTE0NDY3ZjM4OWU3In0"
+        }
+      ]
+    },
+    {
+      "id": "claim_fcec2a590f9c41df86c4e4bffb4fcaf6",
+      "statement": "Read tools return only the documented fields: teams_list shows team ids, school, sport, level, page link and the assistant's permitted actions; schedule_get pages games at most 50 per call and returns unknown values as null; drafts_list shows drafts and unpublished counts, with no contact, medical or eligibility fields.",
+      "evidence": [
+        {
+          "resource": "repo://lib/mcp/tools.test.ts#L60-L80",
+          "version": "repo-lines-v1:sha256:ff678133bc281e13c79fedd5cfaf0baf73486e922c30f1361e5010a8e7552d25:eyJzZWxlY3RlZExpbmVDb3VudCI6MjEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjhmNWViNWQxODcwZjdhYzYzMzk1MTAyN2RmYzdlMDgxNzM3NzhkNzU0ODJiNTc3ZmZmNGI4YjZmMzY3ZjFhZDAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY0NGU5ZmE2OTQzMDU3OWFjMjllYzlhOGQ4YTEzOGY3OTU1YmVhN2QyOWVlMDViNDVlODQzODA3YWY5MjgyZTAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImQ1Y2Y0NzU5MmU2ZjdjNzhjYmZkMGRjNDkzMDRlNmUwMmQzMGFmYWNhMzNmZjg1MTljMWVkMjBlNTgxOTNiMmYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImVkMGZkMTYyZjUxZTNmNWJkMjdkNWM0ODJmN2FiZTVlMDhmNDY5ZDcwMDZhYjQzZjkyOGJkM2EwNzA5NjNmMmIifQ"
+        },
+        {
+          "resource": "repo://lib/mcp/tools.ts#L60-L165",
+          "version": "repo-lines-v1:sha256:c4146788a850c4668a9bd93f013eeb07209a7deed5e32a4e7f092054c9a4694d:eyJzZWxlY3RlZExpbmVDb3VudCI6MTA2LCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiJkMmViYjk5M2VkODQ5MjdiNjUyYzgyZjhmYjg0ZTY5MTVlNDk0N2E2YjRhZmE1ODRiMmMzZjgwZTFkMTFjYjI5IiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiI0MTJjYTM0NWNjZjc1YmY5YzA4MDZiY2U2OTViZThkZTgwOGI3OTk4NDI1MWE3YTU0ZDIwMmNmNjEwMWRkNDUxIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiI1N2YxYjU5OGYwOTBmYzc1YWE0N2M2MWQzODM2ZDI5OTNkM2YxZmYwNTIwOTlkZjUyYWIyYzQyODEwYjJmM2JiIiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MywiZm9sbG93aW5nQ29udGV4dEhhc2giOiI5ZGI2MTYzZGJkNWJjYTVhMzdmN2NmZWE2MTljZmFkNmQxNzE3ZDRjODJjNzU3NDE1YzY1MjAyMDAxNDE2NmE5In0"
+        }
+      ]
+    },
+    {
+      "id": "claim_25ee81c8e8e4417992531e06c1cd8d4a",
+      "statement": "Write tools use the shared Studio functions: story_draft creates or edits stories with the connection flagged as drafted by an agent, editing a published story needs publish rights, and content_publish publishes a story, a team's unpublished roster entries or a draft feed post only when the permission module allows it.",
+      "evidence": [
+        {
+          "resource": "repo://lib/mcp/tools.test.ts#L82-L104",
+          "version": "repo-lines-v1:sha256:02cb652c82957f1f904967b60eafb0e8886f4dc0fbfeb6134dee624cdf1f67df:eyJzZWxlY3RlZExpbmVDb3VudCI6MjMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRlMWM2YTM5MjAzMzE5YTQwMDI5NDVjMThlODY1OGFlZWNhYTMzZGEyYWZlNzdiNzUwMjUwMmRiZTY3OTk3MWUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImMyOGYxNDc3MWFmOGIzNTZkNWM0MDVlZmJiY2ExZTZiOGNkNzcwYTQyZmJlMTljZDVkYzE4MWJlYmJjNThmNWEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjA0ZDUxMjZhNGYwY2RiN2YzOTQ3ZjMwOTI3ZTEyODY3ZWUwZmUyZDA1MTA1YWVhY2E4NzcwZDdlMDk0MzI0NjAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImQwYjRhYjAyMThlMDQ2YWUwN2FlODE2ZjgzMTQyNGU4MDZmOGM2MzkxMzY1NmM3ZTM5OGRhNTljOTEwMDIzY2EifQ"
+        },
+        {
+          "resource": "repo://lib/mcp/tools.ts#L166-L229",
+          "version": "repo-lines-v1:sha256:0a0c7f53955fcfe6ff8092ae791a1353539ce48db5b26af7b9bade08346642af:eyJzZWxlY3RlZExpbmVDb3VudCI6NjQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjVhZWYzNGI4YTE3NGYwYWE5ZWU2MWMwNTQ3ZTRiNTk1NjhkOGUxNDZlZjMzZjdiNjFkNjFlN2YxYjgwNGRhNWMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://lib/studio/stories.ts#L80-L125",
+          "version": "repo-lines-v1:sha256:3fc408806196ce0a27df471175fe268fa1241f993db0e25ac8f9c9940bef2866:eyJzZWxlY3RlZExpbmVDb3VudCI6NDYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFjZWE3MzdjZTc2ZDhjYmEwNTNhYzQzNjkxZDI4YmZjZWU5MjIwMjQwMjgyY2JhMDRmOWYyMGQwZTNjYjgzZGQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZlYjAzYTMwZDdiNjk4YzlmNDM5Y2IwYWMxZTUxNzk1YWYzMTFkY2E1OTc4MTE1YWMwNmJkMzJkYjZiNWFmN2UiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzMTUxMTUzOGNjZGMxMTc5ZTkyNmJmNWVkMzcyMDE1Mzc4NDRkNjlhOWM3ZWYxNzdmZTc2ZjVkZjEzOTdlNjQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjU2MmMyMDNkM2FjZjA5ZWNhMTMzMjhhNGQ0NDVjYTY0YjdjMzA5NDkyYjRjN2I2ZDA3ODFlOGIyNjc0NTAwNDIifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_22f9491220834249ac6408d0dbe9c267",
+      "statement": "roster_update accepts only directory information validated against the district name rule (first name and last initial, 1 to 3 digit jersey numbers, grade 9 to 12); added entries stay unpublished until a roster publish, and removals are annotated destructive.",
+      "evidence": [
+        {
+          "resource": "repo://lib/mcp/server.ts#L93-L110",
+          "version": "repo-lines-v1:sha256:e373d0297cb578f90b70127d86fbed05b13536f455b9b9bac5e444374e70583d:eyJzZWxlY3RlZExpbmVDb3VudCI6MTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk3MDMzYjczZTMzYjI3YjNhZWYzNTUxZjAwOTljMzhhNjBhYWY1OTUwZTJjYjMyMTQ4ZjQwZDQ1MWY1ZGNhMTAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjlkNGFjYzZkMzM0NzkwOThmYzkxOWU2Y2VjMWE1NjExNzY2MTNiZWU4ZDBiOWIwMjVhOThhMzk1NzI2Zjc1YTkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImQ3NjkzMTNjNjkyNGUzMTA3MjM0Zjk2ZDZlMDc5NmI2YjA4NmIyNDk5ZDY5MzRiZDA2ZTgyMWIxZjVhYzA2MDYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjIxYjc2YmU0M2IxZjY0OTEzMThlZjE1ZjJkYzhiNTcxM2VmN2UwMzAzYzU1MTI5ODQzNWYzODY3M2JiODIwZTAifQ"
+        },
+        {
+          "resource": "repo://lib/mcp/tools.ts#L107-L135",
+          "version": "repo-lines-v1:sha256:7196a7c6dce4b1cbf8b73f141c462c8880b9952f2fc6daf8bd4359d666ab3b6e:eyJzZWxlY3RlZExpbmVDb3VudCI6MjksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNkYmNhY2Q2ZWU5NzkxNmZmYjE4NGZmY2UyNTQ4MDAwMmYxNTMzZGMwMmM1NDNkMzkyMTE3MzhhZjNiNjEzYzgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRkNzcyZDQzZWNiY2NkMjk5MjU2MGFlYmE4OTg1NTIwNmE5NDg0MTJlNGE3YmFlODU4Y2U1MzVmYzg4MTgzMTYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjhiZjYxYmZkZjYwNGNkNWNjMDQ4NTY5MmNlZDI4NmU2NDc5ZDcxZDRjZjIyYzUxZDMzY2YwMTZmZDQyNmM1ZWQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQyNjMyZjcxOGI2M2U4ODk4NjJlODRiM2RhMmQ5OTkzODZmZWQ2NGQxNDZiOWU2OTdjOTQwMmVjMjcyYmNlN2IifQ"
+        },
+        {
+          "resource": "repo://lib/studio/team-content.ts#L36-L62",
+          "version": "repo-lines-v1:sha256:60c632c4295f9c7363685607d75f6bd6e09ceb21bece77d823cdd1660974e096:eyJzZWxlY3RlZExpbmVDb3VudCI6MjcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZkYzMwNjQyMGMxNDQ3ODYyMWM3NjhmMzU5M2Y3Yjc1MDA4MTE1NzU5NDAyYWNmZTg1YTM4MDE4NjViMGRlMTAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFjNGY4OWNjYWFmYWJiMWVkZTI0YjA3MDAyYjZiNmNiM2UyMjVlMzdjMmZkZWY3ZTM5ZjcwMDRjNjVkNDhmM2IiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjI5NmMzNDdmM2YwOTJhNzJkZjhjNWZjMjY4MjNmMjdmM2M1YzMxMTU4OTk3ZjQxNGZiYjc1OTgwZDQ5NGZmZDAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYzFiZjFlNjVjZTY3YWI2OGEyMDkzZjdhZmQyZmRmM2QwZDJhZDlmMTE4ZDE1OGViNzJjMjU5NmFmNDQzZGEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_11f3ef2a88f540e0b2ca5dfedb4adcbd",
+      "statement": "Feed posts from an assistant go live at once and never carry photos, and score posts are words that do not change a game's recorded score.",
+      "evidence": [
+        {
+          "resource": "repo://lib/feed/posts.ts#L1-L12",
+          "version": "repo-lines-v1:sha256:22fb3f63e4df295ef9629db2fbfd8b78ab73b4155b6086ee9fe9b03b855f5c77:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjhiYTY1ZWQ5NTEzMzM2ZDdlNGExMzAzYTM3ZmIxZWI1MDY2Njk1OTcyMjgzNWQ0NmRhZDIwYjA4N2QwOWYwM2EiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY2YTQxZGY4MTBhNDdiMjFmMTViNWI4YjViYTlmNTY3MWVmYzA2Nzc1YTA5MDVlMmY4YjgzN2UxMDkyMWQ4ZTkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImYyNGVhODRkN2E5YmM4MWEyOTE3M2RmODEwMzI1ODY3MTY1OTcyMjdmMjFhYmVlN2EyMzY0ZGQyZmQyMjcyZWQifQ"
+        },
+        {
+          "resource": "repo://lib/mcp/server.ts#L112-L124",
+          "version": "repo-lines-v1:sha256:2d8faa62d0bce039b0cf40d63eebdaf31568c8a97fdb1ecfe28982f541406b66:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE4Y2EwOGI0YWIyMjA1MDA2ZGY3YTNhZWZhZDhkMzFmOTBhYTNiNjY0MzJiODNjZmRhNjkxOTQ1ZmYzNTMyN2MiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFmMGNkYjk3MmE3YmZiN2VkMjQ2ZjlmZjY3MjM4NWU1NWY0OTY4ZmMxMTA0M2RjNWI2ODRkNTFkZmEzMWRiY2IiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjUzYjhiOTNkYjBkNWEzMzhiMjhiYjUyMjI2ZWRjOTRhYWMyY2UzZjExMTVmOWI2NzM2MTA4OWQzYjg4MzBkNzUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImNhYjY2MzZkNjQ0NWNmNDE5NjllZjBmMmNkNzA2YzViNmU3M2NlNmY3MDU1MTg0Y2U5MjlmOTc0OWJhYTI5ODcifQ"
+        },
+        {
+          "resource": "repo://lib/mcp/tools.ts#L137-L150",
+          "version": "repo-lines-v1:sha256:69f83c52b6d58eb60bb07c9803b9ae02929ee283781357fe5342de6c37d6c659:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY3ZTVhYmJiODBlM2MzYWZjNjViZjc2NmE3NjdkNTgwODhjYTBkZmUyNWU5ZGZhYTExZDgyMjU2ZDMxMjMxYmQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU0ZTQ1MWMzMDhhMzgyZTU3MmI4YTcxODcyODNmMDg0Yzc1NWQ5OTVjMzYxODQ2N2EwMDczMjM2MDUxYmY0MDEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImQzYjg1M2RhMGFiMzFlMjFmOWI0YzE3NWJkNDViMmJiNTBmNTM5ZDIwZDdmY2RlNmJiNTI4ODJlMDg0MDE5ZjQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQ2NzAzMTkzMWVlZmU2NjMyMWY0YmZmNmI4NTk5OWU2ZmZiODA2Y2Y5YzAwNzEyYjQyYTk4NmQ3ODhiZThkMmEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_69eb44ca4199469da7da2e76d584ddb5",
+      "statement": "Every change made through an assistant is recorded in the audit log with the connection id by recordChange, which stores before and after snapshots and a 30-minute undo window; read tools write no audit rows.",
+      "evidence": [
+        {
+          "resource": "repo://lib/audit/index.ts#L1-L60",
+          "version": "repo-lines-v1:sha256:bebd81cfe2949f760324b22b4c346ea87ca19126b3b3d01fd1419b9a5b0d7202:eyJzZWxlY3RlZExpbmVDb3VudCI6NjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdmOGE4ZTIxMDY0N2IwNzgyNmZkNDA0ZDE5N2JjNDJkNThlYzFjMDI0YzdjZTViNWZjMDE0NmI1NmJkNTJjMmEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI4NzRkZTAxNzgyNDE4OTE1NWZlZmViMDU5YjIyNDk3YzEyM2VmMjY2Yjg3ZDQzZjdmYmEzMWExODQ5YTc1NmEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImFmMzQ2MTM3M2EyMzlkZGJlNDE1NDQ5MTdhZmZiNWM4YjA3NGJhMTBjOTAxYjc3NDU1N2Y3ZDIxOGQ1YzFlY2QifQ"
+        },
+        {
+          "resource": "repo://lib/mcp/tools.test.ts#L82-L90",
+          "version": "repo-lines-v1:sha256:007d1ebc47be22674e61355312036d3390a699138ed7cde00d9155bffc02c703:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNGUxYzZhMzkyMDMzMTlhNDAwMjk0NWMxOGU4NjU4YWVlY2FhMzNkYTJhZmU3N2I3NTAyNTAyZGJlNjc5OTcxZSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOTgwNzczMTdlZWUyNTY1NGUxNDJhNzZlZDAyMGU0NTNmNzdiNTcyZGZmNzRiNzg3NjU3ZmE2MmE0YWIwNGNjYiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMDRkNTEyNmE0ZjBjZGI3ZjM5NDdmMzA5MjdlMTI4NjdlZTBmZTJkMDUxMDVhZWFjYTg3NzBkN2UwOTQzMjQ2MCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiM2M3YmJiYmI4ZjhjZjE3MjY2ZmU2MjBjN2I1Y2U5YTUwMGY5ZTgzZGQ0ZjE4Y2Y2NDU0YjU2MGIxYTg5ZTIzMiJ9"
+        },
+        {
+          "resource": "repo://lib/studio/stories.ts#L60-L78",
+          "version": "repo-lines-v1:sha256:579d88cdb2d36f2317496483143c36d0b5df1596c492096d9cd775fab47979f9:eyJzZWxlY3RlZExpbmVDb3VudCI6MTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3ZTU3ODhkNWQ5ZDczZDI0YTgxZGJjMGE1YTc0YmZhODJjOWMzYjNhZjk5ZTUyYWY3OTZlOTBiNDY4YThhM2QiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjNkNDlkNGIyMzMyM2RmN2IzZmIzMjg5YTNmMThhN2Y4YTA1N2VmMGM2YzA5MDY2ODNkNWFlNWIxOGZjZGNiYmIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImEzNmZkMTI0YjU1NDAyNGNlY2I5YjUzNDcwYTY0MWQ2NDkyODExNzZmMGQ5NzY0MDcxMjcyNTZhNThlNzViZTYifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_8367018794c347b097b890f027e2e5e0",
+      "statement": "Undo happens in the Studio Activity list rather than through MCP: the person who made a change or anyone with content takedown rights can undo it within its window, and an undo is recorded as its own non-undoable audit row.",
+      "evidence": [
+        {
+          "resource": "repo://lib/audit/index.ts#L62-L125",
+          "version": "repo-lines-v1:sha256:77ff2a9a092fd5087fb870a653951d81638d2141a8e686d11b3d51dbc454e810:eyJzZWxlY3RlZExpbmVDb3VudCI6NjQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjYzZWI5ZmIyMzRlNTg1NzMzODMyMGYzNGJjZjAxMDA2M2ZkNDZhODExY2NhMzllNGI2NjNkZjViNGI5YWEyNjciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjUzZTdjMzQ3ODkxYjU3MjUxNmY1ZTk1OGIxYWM2NTU2YzBiZGY1NzYzZWYyMmE0NzRkNDUzN2ZlOTA4YWYxN2EiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://lib/studio/activity.ts#L35-L60",
+          "version": "repo-lines-v1:sha256:6f9778c0df542a1d2fd66c0f8f970e52645bbf5cb0af3fb376878ae3cc6c5e41:eyJzZWxlY3RlZExpbmVDb3VudCI6MjYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAzMmZiZjNlYzU5Yzk1ODVkODkxZGVhZDQzMmYxZGY3YmVhMzRhOWZkOTQyNGNjOWI0NWE5N2JmZTU3YmI5ZGUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdhNmU0YzYzNzk2ZDMzN2FjMTViMTZmMGEwNTI4Mzg1ZWJjODg2ODE4N2ZkNzdmMzY4YWE1ODRiYzBmZWQ4NjUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijg5MTA2YTI0Zjk2MGJhNTM4ZDUyNTY3NzExNTZlODUwZDZmZWJkMGUwOTUxYmQ2Y2Q1ZDA1Y2JkYzU5NWM4MDgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijg2OGEyYzBmZmRhNzZiMWQ1OTQ0ZTg2YTIxZDcxNGFlNWY2MTRmZTVmNGY4ODZjYzNmODM3NDgxMTYyMDRlNDkifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_eefdd9f0104549b197a5ad87e5947c7f",
+      "statement": "Tool errors for validation and permission failures are returned as MCP tool errors with plain-language text, and tool results longer than 20,000 characters are truncated with a note to narrow the request.",
+      "evidence": [
+        {
+          "resource": "repo://lib/mcp/server.test.ts#L60-L75",
+          "version": "repo-lines-v1:sha256:0e9586b29dd1334c95827e8cb50b0a7850dc3a8465e39ff464fc6888a731af1f:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijc4OTM5NDU5M2NiMDY2ODk2NmRhNGQ1ZDk5NzY5ZmE3MjM3YmI3NGExMmE4OGEyN2I2OTEyZDdmYjc5ZWNmYmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImUxYWYyYTg0MjYxNzhkY2U4OGMyNDIwNzQ3YmViZmJkNTEzN2M5YTA5MTY3YzQ4NDM0MGYxMmEwMjQzYzA1ZDMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjEzY2I4MzU1NmQ1NGYxNmM3MGNhNTAyMzRjNGU4MWMxMzIzN2NiZGQyYzBmMTdjYzc5MjJmOTA5YTM1YTE4MzYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjUzZWNjZWMwOTE3NTU2MjEwY2ExYjdiYTUwMDE1ODhlZDQ2OTNiZmUwZDFjODYyNGYwNzNiNGRjNDc5MTE3MGIifQ"
+        },
+        {
+          "resource": "repo://lib/mcp/server.ts#L20-L40",
+          "version": "repo-lines-v1:sha256:834ef8ab1de7052331a118116704177e072e8dc96b7d298b5919723b95a8992e:eyJzZWxlY3RlZExpbmVDb3VudCI6MjEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFkYzhmMzQ0NTUwZGQ1ZDRiZDRmYWMyNjU0ODE5ZjllMDk1OWE2YmVhYzU1YWM4NTkwOTljZTlhY2Q3ZWU0NTkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjIzMTM2NWFhNDQ4MWYwMmQ1Y2E5ZTAwMzVhZTUwZTgzNWNkMWUwMzU4ZTU4MDAxZTI4Njc5MTQ1ODdmYmQwMjIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjJmYWVmNDVhMTk1NmI1MWE1ZTdjYTQ3YmMxZDY1ODhlZmI0N2FmZWJkNjFjMTM0ODNiNGEwODhmZDRmMTMyZWEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjgxNWZhZGI5MmI5ZTAwN2JmZmY0OWE0YjdkYjYyNzhmNDM4N2E5ZWFlYjY2N2JhNzdmOGNkMjY4ZjY0MGRmNjcifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_c7c31e1ac53644228e817724e3a47fbe",
+      "statement": "The MCP server is described publicly in server.json as a streamable-HTTP remote at athletics.psd401.net/mcp with risk tier MCP-3, and docs/MCP.md is its tool inventory; production readiness still needs gateway placement, MCP scanning and an eval suite in CI.",
+      "evidence": [
+        {
+          "resource": "repo://docs/MCP.md#L1-L33",
+          "version": "repo-lines-v1:sha256:db1c314b0966673012eaa183be14bf1a9be66182023aeefe83462a99846a1342:eyJzZWxlY3RlZExpbmVDb3VudCI6MzMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNiYzE5MTYzYTAzY2QwMzA0YmE0OTRjMmY5MGVhYjY2NDQ1NDE2MjY3MTc3MTdkYTdjOTBlMzM5ODk3ZDI0MmMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFmYjQ1NTJmODliNjFlNDQ1ZDQxOGM5ZGM4OTk1NGZiMjk1N2IzNzJhNzFlMzM0OGMxMzFlYTRjZWM0NjFiZTIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://server.json#L1-L29",
+          "version": "repo-lines-v1:sha256:4a873d99b8ecc0ccb4a5f05271dd1ecdc112b77ce27e5746ddcdca36c950479e:eyJzZWxlY3RlZExpbmVDb3VudCI6MjksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE2ZmIwOGZkYTFhY2I5NTdiNjExNmJkMzc4MTFhMWZlNDFhMDE2MTFjMDYzMWVkYmY3ODZkNjg4OWEyN2E1NWMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_f0abd7808f5940359d42db07b2428f7c",
+      "statement": "The automated tests cover the MCP layer at three levels: connection lifecycle and revocation in connection.test.ts, endpoint behavior and the seven-tool list in server.test.ts, and tool behavior against seeded data in tools.test.ts, with an end-to-end OAuth flow in e2e/mcp.spec.ts.",
+      "evidence": [
+        {
+          "resource": "repo://e2e/mcp.spec.ts#L1-L121",
+          "version": "repo-lines-v1:sha256:7e093ae531b2b92b385cd9769646f298ab7c27306d2034e5609b4ddb8497fdac:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIxLCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiIyMjZlY2JlZGIxMWY5NDUyNDdlYTI3ZTg3NmE0M2VhNDVlYmUyMzIyNTkwYmU4OTZhNWJhZDEzY2QyYTlkNGY2IiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiJmNmY1YjQwYjE1ODQ1N2QxNzg2NGYyMTc5MDc4NmRkNWEyZWNkYjY0YjY2YTY1MWY3ODhkNGUyNWNkMzMwM2QyIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MCwicHJlY2VkaW5nQ29udGV4dEhhc2giOiJlM2IwYzQ0Mjk4ZmMxYzE0OWFmYmY0Yzg5OTZmYjkyNDI3YWU0MWU0NjQ5YjkzNGNhNDk1OTkxYjc4NTJiODU1IiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MCwiZm9sbG93aW5nQ29udGV4dEhhc2giOiJlM2IwYzQ0Mjk4ZmMxYzE0OWFmYmY0Yzg5OTZmYjkyNDI3YWU0MWU0NjQ5YjkzNGNhNDk1OTkxYjc4NTJiODU1In0"
+        },
+        {
+          "resource": "repo://lib/mcp/connection.test.ts#L1-L67",
+          "version": "repo-lines-v1:sha256:56e77eb3476d01624dff41cf5027adfff9f9ab75e85d67bc980c1d0e34831f07:eyJzZWxlY3RlZExpbmVDb3VudCI6NjcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRjZDBkMmE3MjMxZTI2OTRjODhjZGQ1NWNlZTE1OGRmMjUxOTg0YTc5ZjQ0YTUyNTgwYTI3YmUwOWQ5NmIyN2YiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY2ZjViNDBiMTU4NDU3ZDE3ODY0ZjIxNzkwNzg2ZGQ1YTJlY2RiNjRiNjZhNjUxZjc4OGQ0ZTI1Y2QzMzAzZDIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://lib/mcp/server.test.ts#L1-L79",
+          "version": "repo-lines-v1:sha256:4365415074155bfa8084cb1dd358f3ffe9e9f05dfb2f64118e82f5be4f97dcfc:eyJzZWxlY3RlZExpbmVDb3VudCI6NzksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRjZDBkMmE3MjMxZTI2OTRjODhjZGQ1NWNlZTE1OGRmMjUxOTg0YTc5ZjQ0YTUyNTgwYTI3YmUwOWQ5NmIyN2YiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY2ZjViNDBiMTU4NDU3ZDE3ODY0ZjIxNzkwNzg2ZGQ1YTJlY2RiNjRiNjZhNjUxZjc4OGQ0ZTI1Y2QzMzAzZDIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://lib/mcp/tools.test.ts#L1-L135",
+          "version": "repo-lines-v1:sha256:81b76e03025b6df7ca05d92265fe0de74a5351a4acded1833c0083a9625c61ea:eyJzZWxlY3RlZExpbmVDb3VudCI6MTM1LCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiI0Y2QwZDJhNzIzMWUyNjk0Yzg4Y2RkNTVjZWUxNThkZjI1MTk4NGE3OWY0NGE1MjU4MGEyN2JlMDlkOTZiMjdmIiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiJmNmY1YjQwYjE1ODQ1N2QxNzg2NGYyMTc5MDc4NmRkNWEyZWNkYjY0YjY2YTY1MWY3ODhkNGUyNWNkMzMwM2QyIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MCwicHJlY2VkaW5nQ29udGV4dEhhc2giOiJlM2IwYzQ0Mjk4ZmMxYzE0OWFmYmY0Yzg5OTZmYjkyNDI3YWU0MWU0NjQ5YjkzNGNhNDk1OTkxYjc4NTJiODU1IiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MCwiZm9sbG93aW5nQ29udGV4dEhhc2giOiJlM2IwYzQ0Mjk4ZmMxYzE0OWFmYmY0Yzg5OTZmYjkyNDI3YWU0MWU0NjQ5YjkzNGNhNDk1OTkxYjc4NTJiODU1In0"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.9.0",
+    "at": "2026-12-14T08:19:45.764Z"
+  }
+}

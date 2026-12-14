@@ -1,3 +1,3 @@
 # Files
 
-- [Roadmap, decisions log and open questions](roadmap-and-decisions.md) - The eight build phases for PSD Athletics, the kickoff sequence, repo-setup decisions already made and the open district and standards questions that gate work.
+- [Roadmap, decisions and open questions](roadmap-and-decisions.md) - Current status of the eight PSD Athletics build phases, the decisions recorded in docs/DECISIONS.md with their dates and supersessions, and the open district questions in docs/QUESTIONS.md that must be asked before changing behavior.

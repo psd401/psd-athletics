@@ -1,0 +1,298 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:6d37008c8dc5d672545d52e1e4d2413f9340a00693401f5193d9c4a7e5742fc8",
+  "claims": [
+    {
+      "id": "claim_2a2b69cb73ad4bcea07605819203d37e",
+      "statement": "Vitest includes every *.test.ts and *.test.tsx file in the repository, uses jsdom as the default environment, enables globals, loads vitest.setup.ts (which imports jest-dom matchers), and excludes node_modules and .next, so Playwright specs in e2e/ are not run by Vitest.",
+      "evidence": [
+        {
+          "resource": "repo://vitest.config.ts",
+          "version": "repo-file-v1:sha256:efb405c55d58a388c33841c7ea42896c12c431d8ac659755d74a4abb72eca0a8"
+        },
+        {
+          "resource": "repo://vitest.setup.ts",
+          "version": "repo-file-v1:sha256:9b328c4843431fa76d8de00008fc159e95f99a840211085ff3b8f25e53d14409"
+        }
+      ]
+    },
+    {
+      "id": "claim_39b1da66e6494ada9049a630b573293e",
+      "statement": "The repository has 56 colocated Vitest test files (37 under lib/, 15 under components/, 2 under styles/, 2 under app/) and 19 Playwright spec files under e2e/, with e2e/axe.ts and e2e/studio-helpers.ts as shared helpers rather than specs.",
+      "evidence": [
+        {
+          "resource": "repo://app/api/health/route.test.ts",
+          "version": "repo-file-v1:sha256:a1ddb5825b9836272e9f9d38fe72ec2961406e0d45d1cded3b08198282f1d03f"
+        },
+        {
+          "resource": "repo://components/studio/ui.test.tsx",
+          "version": "repo-file-v1:sha256:4c58daf25d65b96c6740577d8d926b3a51b9b48a39b2bb7821cba60c5abca0d7"
+        },
+        {
+          "resource": "repo://e2e/axe.ts",
+          "version": "repo-file-v1:sha256:c8d46fba27a9f6fe2de1d65e94e1ad31ff7a260cd3a6e30ac20a757b719886ec"
+        },
+        {
+          "resource": "repo://e2e/smoke.spec.ts",
+          "version": "repo-file-v1:sha256:4abc0a32eea27b20e3d610c86c6986b720c1a7722f4e5ae254274e16f5794a86"
+        },
+        {
+          "resource": "repo://lib/permissions/permissions.test.ts",
+          "version": "repo-file-v1:sha256:fac81906c49b02daa8c62b94042c77c2025bbb8ca18ed5ad5f81491b677c2734"
+        },
+        {
+          "resource": "repo://styles/tokens.test.ts",
+          "version": "repo-file-v1:sha256:3b97220eda2aba7d46a863587ebe3a7462ebac4ad24fac7bb787ee4f744845f9"
+        }
+      ]
+    },
+    {
+      "id": "claim_c1441201bb62405c97c0c4a27e5149d0",
+      "statement": "Server-side and permission suites opt into the node test environment with a per-file // @vitest-environment node comment, while component tests run under the jsdom default.",
+      "evidence": [
+        {
+          "resource": "repo://lib/permissions/load-actor.test.ts#L1-L2",
+          "version": "repo-lines-v1:sha256:d6902e9f6f7a2ce63774db0102c40520abf4767b201714b6b76733a998c7e270:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNGNkMGQyYTcyMzFlMjY5NGM4OGNkZDU1Y2VlMTU4ZGYyNTE5ODRhNzlmNDRhNTI1ODBhMjdiZTA5ZDk2YjI3ZiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNmE3MmRhMzM4YjZiMDc0NWUyMGIwMDFkZmIyZTU5NGEzZWM3ODlmNGU1NmNmYzkyODQ1MzA0ODViN2JhNzJkYiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYjQ1NTQ2YTY3NjZhZjY1MjJiMjRmNjZjNmVlZDQ4NTk2MjBjNGE1NmZlZDBiNjg3NjMxMzA2NWViMzQyNjU1YSJ9"
+        },
+        {
+          "resource": "repo://lib/permissions/permissions.test.ts#L1-L2",
+          "version": "repo-lines-v1:sha256:6723623f62533895136f266daee4c591a6b4d97340849a0c288c04a464f133e7:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNGNkMGQyYTcyMzFlMjY5NGM4OGNkZDU1Y2VlMTU4ZGYyNTE5ODRhNzlmNDRhNTI1ODBhMjdiZTA5ZDk2YjI3ZiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYWI5NTA2YjIxZjQ4M2RjOTVkZjJmMmIzNWY3MGMwYTQ0M2IwNTNhN2I5NjQ5Zjc3NDY3ZTY4OGEzMzIwMDQwNCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNDhkNmY3OGJjNGZhYjVkNWFmN2FjNzk5NWY4NjVlNzhlYTM1Yzc3NDE3MzM0N2ViOTdhZWYwYjVmNjg0MWZjMCJ9"
+        },
+        {
+          "resource": "repo://vitest.config.ts",
+          "version": "repo-file-v1:sha256:efb405c55d58a388c33841c7ea42896c12c431d8ac659755d74a4abb72eca0a8"
+        }
+      ]
+    },
+    {
+      "id": "claim_da564c0d8b9443a0ab60548f7b94bf20",
+      "statement": "Component tests follow a rendered-behavior convention: they query by role and accessible name (for example finding each Decision as a region named by its title, or the countdown as a timer), assert visible text and interactions, and do not use snapshot assertions.",
+      "evidence": [
+        {
+          "resource": "repo://components/school/countdown.test.tsx#L1-L40",
+          "version": "repo-lines-v1:sha256:0f6ccb46e9d79a05646b394cca3f88867dee5b1bcc4912ad3a26b2759633452a:eyJzZWxlY3RlZExpbmVDb3VudCI6NDAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjJjYTE1NWY1OWNhZTdiYjU2YzczODkwMDExOTBjNTk1OTIwMGRjNTU3N2E1Yjc3YjE0YTk1ZGQyZmFiMDYxOTEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk4ODdlMmUxMmE4ZmUxYTk5NjJjZTU3MmZhMWM4OTJjMDI2ZmRhNTRmYmQ3ZWFiOWEwMGFjMjA0MGIyNGQ4MDYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjUyNjUwMThiNzlmNjhjNDY3ODI4ZmYzMTVhMWUyMzYwZDIwNDJjZWVlN2QyOTg4NTBkMzdlODdiYWZmYTc2YTkifQ"
+        },
+        {
+          "resource": "repo://components/studio/ui.test.tsx#L1-L18",
+          "version": "repo-lines-v1:sha256:4c58daf25d65b96c6740577d8d926b3a51b9b48a39b2bb7821cba60c5abca0d7:eyJzZWxlY3RlZExpbmVDb3VudCI6MTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjYyZmM3M2QyZTY0NTAyNTBhMTg4NTJlNDg0N2RjZmVmMmNlMDQ3MDRhN2M1NTRhNjY4NzU0MzJmODE5ZGQ5NjUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY2ZjViNDBiMTU4NDU3ZDE3ODY0ZjIxNzkwNzg2ZGQ1YTJlY2RiNjRiNjZhNjUxZjc4OGQ0ZTI1Y2QzMzAzZDIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_f7cef3b19d3d46d789f5d05e664464f6",
+      "statement": "Library tests for alerts, photos and people build an in-memory database with createMemoryDb and load the committed fixtures with seedFromFixtures in beforeAll instead of mocking the database, and pass a fixed now value so time-dependent rules are deterministic.",
+      "evidence": [
+        {
+          "resource": "repo://lib/alerts/alerts.test.ts#L1-L31",
+          "version": "repo-lines-v1:sha256:6653d2922a59941ba1d83ee72c862cce3cfbc29afafa62223e4a50291485499e:eyJzZWxlY3RlZExpbmVDb3VudCI6MzEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRjZDBkMmE3MjMxZTI2OTRjODhjZGQ1NWNlZTE1OGRmMjUxOTg0YTc5ZjQ0YTUyNTgwYTI3YmUwOWQ5NmIyN2YiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRiNmZlYThmNGMzYWNmMWM3MDlmNDVkNTBhY2Y5YjhkYWI1MmY2OTBlNGVkMTNkNDk0Y2I3NTVhZjNiYmFmMDUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjgwZjNiZGQ2ZGZiZTJkNDZiNTU1NTE1NmI5Njc0YjFkZDU1NmU4YzI2MWFiN2EzOGViOTU2N2MwMjdmYzZiM2MifQ"
+        },
+        {
+          "resource": "repo://lib/photos/albums.test.ts#L1-L50",
+          "version": "repo-lines-v1:sha256:fea299d6c9c375b804cc5fac9b4d7c084a936d639750ba59424d611fda0bae45:eyJzZWxlY3RlZExpbmVDb3VudCI6NTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRjZDBkMmE3MjMxZTI2OTRjODhjZGQ1NWNlZTE1OGRmMjUxOTg0YTc5ZjQ0YTUyNTgwYTI3YmUwOWQ5NmIyN2YiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU0NjE0MTc4YzMwODljN2I1ZjQ1NmZlN2NmMWMwM2IwMDE5MmFkOWJkNDc5Y2NkY2Q3ZDk3OTkyN2Q5NGIxMDEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjExZTY4ZmJhMWZlZjllOTJjYTMzMzkzN2M3ZDZiM2YzODk5OThhOGFjZjhmODVmYzM2MWIxZGU0YWJiYzcwNzgifQ"
+        },
+        {
+          "resource": "repo://lib/studio/people.test.ts#L1-L30",
+          "version": "repo-lines-v1:sha256:3af99d2ea305a17b5a92855a2b3fe07c811fd4781c5c01df525a839fceaeab8f:eyJzZWxlY3RlZExpbmVDb3VudCI6MzAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRjZDBkMmE3MjMxZTI2OTRjODhjZGQ1NWNlZTE1OGRmMjUxOTg0YTc5ZjQ0YTUyNTgwYTI3YmUwOWQ5NmIyN2YiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjgxNDY3NWUxOGU5NjI5YTM4N2NkNGY2OWQ1MmNhMWUyZWIwNjQ0NWQwMzBkNGE2ZTUzODhjMTNkZjczMTY0NjQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjM2ODZmMGNjZTk3NTM5ODZjNWRkMjBmYWU3YzZkNDdmNzhjZmIxMGMxZmM1ZTc1ZTRhMzA5MGNlNmQ5MTUxNmQifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_85a3a46247b1455aa4547bc86311b4f1",
+      "statement": "Style tests enforce design-token and accessibility rules as code: a scanner fails on raw pixel spacing and radius values in app and component CSS and TSX where a token covers the value, and a theme contrast test checks school theme text pairs against 4.5:1 for body text and 3:1 for large display type.",
+      "evidence": [
+        {
+          "resource": "repo://styles/themes.test.ts#L1-L40",
+          "version": "repo-lines-v1:sha256:bcf2c3002bb0e547d0914b36ab80aeea62e29f6e17a66516cb8d26e00ddda355:eyJzZWxlY3RlZExpbmVDb3VudCI6NDAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRjZDBkMmE3MjMxZTI2OTRjODhjZGQ1NWNlZTE1OGRmMjUxOTg0YTc5ZjQ0YTUyNTgwYTI3YmUwOWQ5NmIyN2YiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFhZGE2NzY2ODAwNzg5MGVkMzRmYWViODg0NTUxNDc0NTkyNWIyZGE1MTc4OTM1NjIyMThiZmQ0OWM3ODdhZDgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImMxZTQ3MmIxYmUwYWFlZGM0MDM4NWYyZWM4YTEwZjQ2ZDQ3MzBjNmZjNzNmYzQ2YTY3ODRjYTMyMWI1NTM1NzIifQ"
+        },
+        {
+          "resource": "repo://styles/tokens.test.ts#L1-L40",
+          "version": "repo-lines-v1:sha256:cc135a9974db6d11dab7ff422ee21a252c5598ec0b4deac55a044e18bc1b2550:eyJzZWxlY3RlZExpbmVDb3VudCI6NDAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRjZDBkMmE3MjMxZTI2OTRjODhjZGQ1NWNlZTE1OGRmMjUxOTg0YTc5ZjQ0YTUyNTgwYTI3YmUwOWQ5NmIyN2YiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM5NmU1NDJjZmMzMTVlMTIxZjI1NDE3NTQyYjA2NGViODNiODVkNzYyODM2YTRmYWU3M2JlZWZhMjdhMmNjMzQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImRhOTFlZjBiZjJmOTkxN2ZjNThiMmIwZmQyODc3ODZlNjAzMmE0MmQ3YjFmMGJlMmQ2ZTZkNTViNTMwZDg3NjgifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_cc9a1c16234142ceb16468be1a9f4fd1",
+      "statement": "Permission tests are a role-by-action-by-scope contract for can and canAssign: head coaches publish only their own team and cannot take down content, assistants publish only when the head coach allows it, photographers cannot publish albums or see the roster, school ADs act only at their school, and only the district AD shares to official social; tests also deny team grants leaking to school scope or to same-id teams at another school.",
+      "evidence": [
+        {
+          "resource": "repo://lib/permissions/permissions.test.ts#L1-L104",
+          "version": "repo-lines-v1:sha256:fac81906c49b02daa8c62b94042c77c2025bbb8ca18ed5ad5f81491b677c2734:eyJzZWxlY3RlZExpbmVDb3VudCI6MTA0LCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiI0Y2QwZDJhNzIzMWUyNjk0Yzg4Y2RkNTVjZWUxNThkZjI1MTk4NGE3OWY0NGE1MjU4MGEyN2JlMDlkOTZiMjdmIiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiJmNmY1YjQwYjE1ODQ1N2QxNzg2NGYyMTc5MDc4NmRkNWEyZWNkYjY0YjY2YTY1MWY3ODhkNGUyNWNkMzMwM2QyIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MCwicHJlY2VkaW5nQ29udGV4dEhhc2giOiJlM2IwYzQ0Mjk4ZmMxYzE0OWFmYmY0Yzg5OTZmYjkyNDI3YWU0MWU0NjQ5YjkzNGNhNDk1OTkxYjc4NTJiODU1IiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MCwiZm9sbG93aW5nQ29udGV4dEhhc2giOiJlM2IwYzQ0Mjk4ZmMxYzE0OWFmYmY0Yzg5OTZmYjkyNDI3YWU0MWU0NjQ5YjkzNGNhNDk1OTkxYjc4NTJiODU1In0"
+        }
+      ]
+    },
+    {
+      "id": "claim_7a5539d4acdc4ce99c53dd8ac0601295",
+      "statement": "Actor loading is tested so that assignments past their end date grant nothing, assistant publish rights appear only after a publish rule is stored, and an agent connection identifier does not change the grants.",
+      "evidence": [
+        {
+          "resource": "repo://lib/permissions/load-actor.test.ts#L1-L57",
+          "version": "repo-lines-v1:sha256:74441f87a053c6c8b8d0e5e510a65fe9d7da9a8139da0de2ae1ac1daba1e6483:eyJzZWxlY3RlZExpbmVDb3VudCI6NTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRjZDBkMmE3MjMxZTI2OTRjODhjZGQ1NWNlZTE1OGRmMjUxOTg0YTc5ZjQ0YTUyNTgwYTI3YmUwOWQ5NmIyN2YiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY2ZjViNDBiMTU4NDU3ZDE3ODY0ZjIxNzkwNzg2ZGQ1YTJlY2RiNjRiNjZhNjUxZjc4OGQ0ZTI1Y2QzMzAzZDIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_666518bbca6248a8a136da87215a333c",
+      "statement": "Photo hold tests require a volunteer photographer's uploads to carry the reason 'Waiting for the coach to review' until the head coach releases them; the photographer cannot publish the album or release a photo, and publishing with no released photos fails with an explanatory message.",
+      "evidence": [
+        {
+          "resource": "repo://lib/photos/albums.test.ts#L92-L101",
+          "version": "repo-lines-v1:sha256:fabb781ac138d6bcdc1c6cd9b24640e1e44691c9c7bba58343e9db9ae9e73467:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRjZjBmNTM1NTNkMmFlMDQ4Yzk2MGQwMWM3NTYyNjYxNTZmMWIzOTZlYTFiN2VhYjEwODhlOWIyOTc2YWE4ZjAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNkM2ExYWE1OWEwODhmMzdlMGFlMDdhNzk2NjRmMmUwMjkyYWQwZTNkY2I5ZWYyZWY2ZDAxZmY2N2UzMjI2NTgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjJiZGJmMmE1NDcxNDIzNWI1N2ViNjg2YjI4NDhjYTk0MjU0YjhmZmE1ZjhkZDIzMjUwZTcyYzIxOTc0ZjE3ZjAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImFmOTk1ZjQ2M2MzY2E3YmZjMmMyMTUwNzdmNTNmNjljMGVhY2Q4NTNkNGZjMjQ5N2M2NmVmMTk4OTNhNjgwY2IifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_db63a3836bdb47e9b269d932b17e4020",
+      "statement": "Photo ingest tests verify that uploads are re-encoded into thumb, card, full and original variants with all EXIF, XMP and IPTC metadata stripped, that capture time is read in Pacific time or the camera's offset, that sideways phone photos are rotated before sizing, that small photos are never enlarged, and that non-image files are refused.",
+      "evidence": [
+        {
+          "resource": "repo://lib/photos/ingest.test.ts#L1-L56",
+          "version": "repo-lines-v1:sha256:2805efaa216ceb355adb62aff5cdce45bcb8e14f478c225e6f642aafa570aeed:eyJzZWxlY3RlZExpbmVDb3VudCI6NTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRjZDBkMmE3MjMxZTI2OTRjODhjZGQ1NWNlZTE1OGRmMjUxOTg0YTc5ZjQ0YTUyNTgwYTI3YmUwOWQ5NmIyN2YiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY2ZjViNDBiMTU4NDU3ZDE3ODY0ZjIxNzkwNzg2ZGQ1YTJlY2RiNjRiNjZhNjUxZjc4OGQ0ZTI1Y2QzMzAzZDIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_c916a40f2dd34fe18d8c10916541d0d8",
+      "statement": "Alert and outbox tests treat follower verification and delivery rules as contracts: codes are six digits that expire after 30 minutes and lock after five wrong tries, a new code cannot be sent within two minutes, each change yields one message per follower, quiet hours hold non-same-day messages while a same-day game's change is sent, finals are queued only with a recorded score, and stopped followers or provider opt-outs receive no further messages.",
+      "evidence": [
+        {
+          "resource": "repo://lib/alerts/alerts.test.ts#L129-L198",
+          "version": "repo-lines-v1:sha256:3cd18bfd5c7a29807a8092072f076536e21cc7bd8d56fe22d5f32520940ed2e0:eyJzZWxlY3RlZExpbmVDb3VudCI6NzAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI4NTY2YmFkNmVjNzkzMjA1OWFmY2M2OTMyNGQxMzg3NmMxMzFkYzg4NWY1NzkwZjdjZTY0YWY2NTQ5OThlNjEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY2ZjViNDBiMTU4NDU3ZDE3ODY0ZjIxNzkwNzg2ZGQ1YTJlY2RiNjRiNjZhNjUxZjc4OGQ0ZTI1Y2QzMzAzZDIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjY0ODgwNDc5NmIyM2Q3YjI2YjczOGYyNWQ5YWY5Zjg5MmI2Y2FiYWQyY2VjYzAwZTE3ZDRmNTAxNGYwZDU4YmEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://lib/alerts/alerts.test.ts#L53-L120",
+          "version": "repo-lines-v1:sha256:b213cf8309df4fc6480a13640147072cb56029d18aba00e8942c3d6a6bdb0e74:eyJzZWxlY3RlZExpbmVDb3VudCI6NjgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImYwMTEzNGFkODZkMWM4YWI5NWYxMWJmNTdlYWVlYWNkOGMzYTczMTcxZWVkYTg1NTNhNTZhMGZmZTQyNzc0NDMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk2NjhmYTIzM2MwOTFkMGQxMThkMTgxZTAwYmNhMDM2Y2YxMDk3MTljYTBiYmQxYzJiZTNiZTAzZGFkMTI4NzEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjdhMGViNzJmOWIxNzgzM2JkNTRkN2FlODY2ZTFhNzM4ZmRhNmRiYzcyNDY4NGQ5M2IwNzg3Y2U4ZjdmZmI2MjYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImFmNmEyMDM0MzU0NjQ2NDlkZDU1NWI5MWU0MmJkMzc0ODMwMzcyYTUwNWEzNmZhNzAzMTA4NTBiZWQyNjE2YzgifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_c6fa56a5239f41ef809adc9b0c1ded43",
+      "statement": "The Arbiter schedule sync and its hold rule have no implementation and no tests: the alert enqueue functions queueGameChange and queueFinal are tested directly, and their documented caller, the sync rules, does not exist yet, so the two-hour hold and publish-or-hold decisions are untested.",
+      "evidence": [
+        {
+          "resource": "repo://lib/alerts/alerts.test.ts#L129-L140",
+          "version": "repo-lines-v1:sha256:8cbb6f71d0f54b678548bb70642d16a1315eb24e0b47aa30d046ad3819ccb453:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI4NTY2YmFkNmVjNzkzMjA1OWFmY2M2OTMyNGQxMzg3NmMxMzFkYzg4NWY1NzkwZjdjZTY0YWY2NTQ5OThlNjEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE4ZGI4OTliZWIwNTJmNjMxNjMxMmZlYTU3ODhkZmNkMTY4NTBlOTBkMTQyZGUzZjM0ODRmYmNhMGEwM2UyZTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjY0ODgwNDc5NmIyM2Q3YjI2YjczOGYyNWQ5YWY5Zjg5MmI2Y2FiYWQyY2VjYzAwZTE3ZDRmNTAxNGYwZDU4YmEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImY1MzRjNWFhYWNmYzA5YWVlZjAwYzkyYmRlN2RjN2FlZjljZGJiMzlmNmUyMDA3NjJhYmE2YWY2OGFjNTlhMmMifQ"
+        },
+        {
+          "resource": "repo://lib/alerts/outbox.ts#L46-L60",
+          "version": "repo-lines-v1:sha256:84b78362c64a6f45d58d41d841b0a19ea0abb49e8203fae190b7a80bb6d68613:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQwM2Q2NmEwMmUxNDc3M2IzZWJkZjQxNTMyNzZlMjA1NjEyMWZmMDg3YmMyMzA5NWJiYjk1YzNkNGU4MDkwYzkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjFmNDJmN2VjMmU1MmMyYWMzODk0YzIzNTIxYzg3YWFhYjk0ZGI5OTQxOTlhOTJkMjkzMjU0YzU4YzNhMDY1YTgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImY3YjBlM2U3ODFkODkzNzU0NDVkOTYxYTAwZDk5NzMyNWZkMzViODFmYTczNjRlZDczNWFhNDA3MDMwMjc1MDcifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_edf877cc49c54a59b50ae4003ccb115f",
+      "statement": "Playwright runs the production build on port 3210 with the clock pinned by ATHLETICS_NOW and dev sign-in enabled, in two Chromium projects: desktop at 1440x900 and phone at 390x844 with isMobile and touch; tests run fully parallel, forbidOnly rejects committed .only, retries are zero, and traces are retained on failure.",
+      "evidence": [
+        {
+          "resource": "repo://playwright.config.ts#L1-L36",
+          "version": "repo-lines-v1:sha256:3c48bebd65a3f558ff7498b49b6478e91b00a5ce50cc5458994a570a3d2beba3:eyJzZWxlY3RlZExpbmVDb3VudCI6MzYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjEyMTI1YWI1ZWI3N2JiZjk0ZjljZGRkZDMwYTRmMDMyYjAyMmMyNWYwOGZjNmExNWNiNGZiOTYxZDI3N2E0MWYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY2ZjViNDBiMTU4NDU3ZDE3ODY0ZjIxNzkwNzg2ZGQ1YTJlY2RiNjRiNjZhNjUxZjc4OGQ0ZTI1Y2QzMzAzZDIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_ece27a14c29a4b818af099e7ec2d3614",
+      "statement": "The axe helper runs axe for WCAG 2.0 and 2.1 A and AA tags and returns readable violation lines, and hasHorizontalScroll reports whether the document scrolls sideways so that 390px layouts can be checked for horizontal overflow.",
+      "evidence": [
+        {
+          "resource": "repo://e2e/axe.ts#L1-L15",
+          "version": "repo-lines-v1:sha256:c8d46fba27a9f6fe2de1d65e94e1ad31ff7a260cd3a6e30ac20a757b719886ec:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImJkZjc4YzFjNjg0Yjk0MjllNTJlMGFlMGNhNTJjMmMxZWE2NDc4MTYyOWQzOWE2OGJkYjZhYTAzODE3ZDg5M2YiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_24dc8a47bd554beeb53f308d6e1c6e2c",
+      "statement": "The smoke spec checks that signed-out Studio visitors are sent to sign-in, that the sign-in page explains a missing Google client, and that sign-in errors are announced, and it requires the sign-in pages to pass axe with no horizontal scroll.",
+      "evidence": [
+        {
+          "resource": "repo://e2e/smoke.spec.ts#L1-L26",
+          "version": "repo-lines-v1:sha256:4abc0a32eea27b20e3d610c86c6986b720c1a7722f4e5ae254274e16f5794a86:eyJzZWxlY3RlZExpbmVDb3VudCI6MjYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA5NzA4OTE3YTlmMzg4YWMxZTkzZTRhMjBlNDY1Y2I5NWM0NjdlMTg3YzhlMWRhN2JlOWY3NGFiYWM1ZWFiYzMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY2ZjViNDBiMTU4NDU3ZDE3ODY0ZjIxNzkwNzg2ZGQ1YTJlY2RiNjRiNjZhNjUxZjc4OGQ0ZTI1Y2QzMzAzZDIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_40c760c030ce4c2186910b279650ba28",
+      "statement": "The MCP end-to-end spec walks the full assistant path: protected-resource discovery, a 401 challenge without a token, dynamic client registration, the coach's consent, token exchange, tools/list expecting seven tools, a draft and publish that appears on the public site, and a 403 after the coach turns the assistant off; it also refuses a forged token and a consent request without a valid signature.",
+      "evidence": [
+        {
+          "resource": "repo://e2e/mcp.spec.ts#L35-L121",
+          "version": "repo-lines-v1:sha256:9eda6e1f37219176961e382047a0f91d3cd47a012181fb286db36999288c0a76:eyJzZWxlY3RlZExpbmVDb3VudCI6ODcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjIwZmI4YjU2NjcwMjVkNmNlMzg1NmM2MzYxZTYxZDU0NWM5NzE0NGYyZDdhMzMzMDBmMWQ0ZmI3NTcxN2MzOWUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY2ZjViNDBiMTU4NDU3ZDE3ODY0ZjIxNzkwNzg2ZGQ1YTJlY2RiNjRiNjZhNjUxZjc4OGQ0ZTI1Y2QzMzAzZDIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImVhOGNhNDM4OTEzMDBmZmEyYTUxMDI5MGJhMGY5NDJlMGQ3YWQ3MzQxOWUyNzA4ODNkNTEyZWQ5NTE4ZTM5MDciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_99307230d2b34bec88a1637d66b30571",
+      "statement": "Phone-only layout checks are written as project-conditional tests that use test.skip keyed on isMobile, so the tab bar, My teams section and 16px side gutter are checked on the phone project and phone-only sections are checked as hidden on desktop.",
+      "evidence": [
+        {
+          "resource": "repo://e2e/phone.spec.ts#L1-L57",
+          "version": "repo-lines-v1:sha256:4bc759115110cd5939a453fbb1b2d4959447e1222a88ac53e8891a6410975bd9:eyJzZWxlY3RlZExpbmVDb3VudCI6NTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA5NzA4OTE3YTlmMzg4YWMxZTkzZTRhMjBlNDY1Y2I5NWM0NjdlMTg3YzhlMWRhN2JlOWY3NGFiYWM1ZWFiYzMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY2ZjViNDBiMTU4NDU3ZDE3ODY0ZjIxNzkwNzg2ZGQ1YTJlY2RiNjRiNjZhNjUxZjc4OGQ0ZTI1Y2QzMzAzZDIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_86c6e7f741344c6e87c42b86594c71d6",
+      "statement": "E2E specs sign in as made-up dev people through the signInAs helper, which opens the sign-in page, clicks the named person and waits for the redirect, so Studio journeys do not depend on real Google accounts.",
+      "evidence": [
+        {
+          "resource": "repo://e2e/studio-helpers.ts#L1-L13",
+          "version": "repo-lines-v1:sha256:ff1b521276c08b9b6b6ac8ad1a1233fb2ff767e6c77101567374e2ababe791f2:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQzYmVmMGMyM2M2ZTlmN2M1ZTgzYWRmMzljZGUzZGM1OTFkNzFjYjk2MTRkMDEwNWYzYmQzZDZmM2Y5MzQ4MDkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://playwright.config.ts#L27-L33",
+          "version": "repo-lines-v1:sha256:52cdcc52c9292e357eb26a4dacbf52625df70c49cfa705c3962cbfb49d4cbec3:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiN2ZkZmYyMDk5ZGQxNjg5MmFkNzYxODhmY2RhMGRmMWQzNTU4N2FmYTdkNzc2MTVkNWE0MzczZWM2YmY3YTA5ZCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNjE5OGU4ZGEzNTBkY2M3N2QzZDI4YjEwYWM0MjBmYjJkNjg1Yzg1ZDU4NWMxZmNmZDY5YjEwZjdjMjIyNjllYiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMzlkNTZmN2ZhZTk2MDQzMjFhNmE4YzZlYzRhZWYzMDg1ZGY1NDEzMjYwNzgwZDc0YjVjZGI0NzE5NWJlZjMwOSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMDlkZjkwZjFlNmIxODgzZWViMzM1NWMyYWUzMDhmMGE4Mzg1MDYzYTBmOTQwMGIyNzRmNzE5ZGZiZjFkMDZiNiJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_b73277c741bb40058eaee6176812f31e",
+      "statement": "ESLint applies the vitest rules expect-expect, no-focused-tests and no-disabled-tests as errors to **/*.test.{ts,tsx} and e2e/**/*.spec.ts, so assertion-free tests and committed .only or .skip tests fail lint.",
+      "evidence": [
+        {
+          "resource": "repo://eslint.config.mjs#L1-L22",
+          "version": "repo-lines-v1:sha256:b78fc05fec235b6853d6a4e51315fa7156e443df391f1cde8c46ce594d6f1ef5:eyJzZWxlY3RlZExpbmVDb3VudCI6MjIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijc1OWVmZTY5OGU1ZjUyYzQ5NjM5NTljZGVkYzM4MTg1ODBlMzJiNjk0ZDliYjAyYWI0ODM1NWY3N2VhMTU0NDYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU1ZTI2Y2Q5MjM2NmY2MGQ4ZWQ5MmQwMjM5ZjA3ZmVmNzRjYWMxNGFhNjlhZGRmOWMyY2MwZDExZWIwMGE0NjMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_98d34852edfc42eab18ea2d125de47a0",
+      "statement": "Tests run with bun run test, which maps to vitest run; bare bun test invokes Bun's own runner and must not be used, and bun run test:e2e runs next build followed by Playwright.",
+      "evidence": [
+        {
+          "resource": "repo://AGENTS.md",
+          "version": "repo-file-v1:sha256:10757cd34dc10eed57db98edc4f3dd6d0383370ac85b484db9eef7c15cfb421f"
+        },
+        {
+          "resource": "repo://package.json",
+          "version": "repo-file-v1:sha256:c77b671a95791f28404c5ab3fd7689b03297c663bd02a369904a558d20d46e92"
+        }
+      ]
+    },
+    {
+      "id": "claim_ab72b68d73b14d228f5b0c97e9bb0fc4",
+      "statement": "The psd-ci workflow runs on every pull request as the required build gate through a reusable workflow, and its caller passes no E2E input, so the Playwright suite is not a CI gate and its output is pasted into PRs by hand.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/psd-ci.yml#L1-L11",
+          "version": "repo-lines-v1:sha256:c49a1c68d4048f44665a67d27c69bcf26997c9932bc1b546d04f71c701c50be1:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA2ZTFiMzJmYTA5MDc5YWUyZjAwMDFmZmYwZWNhMjdiNDk4NTk1N2Q0ZWI0ODU3OTI5YjNjZjA1OGZhYWU1NDEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijc4ZTQ5NWViMGNhZDAxYTQ3ZTExMzQxYjVhNWNjNGU3YTExYjA5NjRhOTRmOTQ1ZDNkMWRkNzY5MmQ2YTFjZGIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://AGENTS.md",
+          "version": "repo-file-v1:sha256:10757cd34dc10eed57db98edc4f3dd6d0383370ac85b484db9eef7c15cfb421f"
+        }
+      ]
+    },
+    {
+      "id": "claim_a443b1b73626482ba697acf763d61fb5",
+      "statement": "Permissions, sync rules and photo holds are test-first: the failing test is written and watched to fail before the implementation, bug fixes include a failing-then-passing test, existing tests are contracts, and any weakened or deleted assertion must be declared in the PR body.",
+      "evidence": [
+        {
+          "resource": "repo://AGENTS.md",
+          "version": "repo-file-v1:sha256:10757cd34dc10eed57db98edc4f3dd6d0383370ac85b484db9eef7c15cfb421f"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.9.0",
+    "at": "2026-12-14T08:19:45.764Z"
+  }
+}

@@ -1,0 +1,368 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:dab05076e3536677737d4441db85e66351c8af6fbec9223dfe2cd9f65f5d755d",
+  "claims": [
+    {
+      "id": "claim_1beea89f6d2d45b6b5aa8e4eded68e17",
+      "statement": "The game-day page resolves a game only when the school slug is known, the game id is a canonical UUID that exists, and the game's schoolSlug equals the requested slug; otherwise it returns 404, so another school's game under a school URL is not found.",
+      "evidence": [
+        {
+          "resource": "repo://app/%5Bschool%5D/game/%5Bid%5D/page.tsx",
+          "version": "repo-file-v1:sha256:e413091090550270a9b98a7aca6ff4c182bf233d4ef404efd8cdbdc17d25c0db"
+        },
+        {
+          "resource": "repo://e2e/gameday.spec.ts",
+          "version": "repo-file-v1:sha256:e6dd2252ced4317067e898177d984f88812823c5fbd4051b115403d44bc4282c"
+        },
+        {
+          "resource": "repo://lib/data/queries.ts",
+          "version": "repo-file-v1:sha256:1c106cec070bc60475d2b2fab368af63528f2dbfaad6493e5d67002bc62f8a2c"
+        }
+      ]
+    },
+    {
+      "id": "claim_e050c0645d324d80a0ffc983b97c475b",
+      "statement": "The game state (live, tonight, today, upcoming, final, unreported, postponed, cancelled) comes from the source status for live, final, postponed and cancelled games; for scheduled games the Pacific clock decides: past dates with no result are unreported, future dates upcoming, and today is tonight from 5 PM or when no start time is listed, otherwise today.",
+      "evidence": [
+        {
+          "resource": "repo://lib/schedule/games.ts",
+          "version": "repo-file-v1:sha256:0949ee48fd8805530e87acb29ea9bf43a0acd44fd5080c44748f56de97e77aed"
+        },
+        {
+          "resource": "repo://lib/schedule/time.ts",
+          "version": "repo-file-v1:sha256:807fffe96559f28d781cd5054f974151dd6d9b1f23a9914e90fc275829d768a8"
+        }
+      ]
+    },
+    {
+      "id": "claim_df3fe77e3cd343dd90cf453f25ddf0e6",
+      "statement": "The game-day hero shows the final score only for a final with both scores, shows a countdown only for live, tonight, today or upcoming games that have a start time, and otherwise renders an empty placeholder.",
+      "evidence": [
+        {
+          "resource": "repo://app/%5Bschool%5D/game/%5Bid%5D/page.tsx",
+          "version": "repo-file-v1:sha256:e413091090550270a9b98a7aca6ff4c182bf233d4ef404efd8cdbdc17d25c0db"
+        },
+        {
+          "resource": "repo://lib/schedule/games.ts",
+          "version": "repo-file-v1:sha256:0949ee48fd8805530e87acb29ea9bf43a0acd44fd5080c44748f56de97e77aed"
+        }
+      ]
+    },
+    {
+      "id": "claim_440b09c9788f4b8e826b56d3fa4c5dad",
+      "statement": "Game-day action buttons are conditional: tickets use the game's ticket URL or, for home games, the school ticket link, and are hidden once the game is final; Watch replaces Calendar when the game has a stream URL; Calendar links to the per-game ICS route otherwise; Directions appears only when a venue address exists.",
+      "evidence": [
+        {
+          "resource": "repo://app/%5Bschool%5D/game/%5Bid%5D/page.tsx",
+          "version": "repo-file-v1:sha256:e413091090550270a9b98a7aca6ff4c182bf233d4ef404efd8cdbdc17d25c0db"
+        },
+        {
+          "resource": "repo://components/athletics/game-actions.tsx",
+          "version": "repo-file-v1:sha256:2cb7db0385bc89658b80f422ef64f88b1bdd264117d84a1ad9e44ed4f3e03d22"
+        },
+        {
+          "resource": "repo://e2e/gameday.spec.ts",
+          "version": "repo-file-v1:sha256:e6dd2252ced4317067e898177d984f88812823c5fbd4051b115403d44bc4282c"
+        }
+      ]
+    },
+    {
+      "id": "claim_597b5784cd194f64bf2bad0d08057b1b",
+      "statement": "The know-before-you-go section appears only for home games and its entries still contain bracketed placeholders such as [time], [lot] and [Cash policy] until the athletics office supplies the venue details, so those placeholder strings are visible to families.",
+      "evidence": [
+        {
+          "resource": "repo://app/%5Bschool%5D/game/%5Bid%5D/page.tsx",
+          "version": "repo-file-v1:sha256:e413091090550270a9b98a7aca6ff4c182bf233d4ef404efd8cdbdc17d25c0db"
+        },
+        {
+          "resource": "repo://e2e/gameday.spec.ts",
+          "version": "repo-file-v1:sha256:e6dd2252ced4317067e898177d984f88812823c5fbd4051b115403d44bc4282c"
+        }
+      ]
+    },
+    {
+      "id": "claim_0b206d8f021e41d8956aca966e509e42",
+      "statement": "The schedule page loads all of a school's games, passes them to the client ScheduleView with the filters parsed from the URL, and the view filters in the browser and writes the active filters back into the URL with history.replaceState, so filtered views can be shared and reloaded.",
+      "evidence": [
+        {
+          "resource": "repo://app/%5Bschool%5D/schedule/page.tsx",
+          "version": "repo-file-v1:sha256:40e472c8d6d12633e4a44620fb58204b52d03dac282fb243cd623836da938143"
+        },
+        {
+          "resource": "repo://components/school/schedule-view.tsx",
+          "version": "repo-file-v1:sha256:daca89e60457b342c7d0e5544a2a772b0e05c895c5c9eaa46a812a9fcc66d140"
+        },
+        {
+          "resource": "repo://e2e/schedule.spec.ts",
+          "version": "repo-file-v1:sha256:f8a12887b19d933c080b7c734cf6565cc60c8aeea893a3e18d12b20e5617d660"
+        }
+      ]
+    },
+    {
+      "id": "claim_3fe43a063889427b94b7f2c673926f49",
+      "statement": "parseFilters drops unknown or malformed filter values silently instead of failing: sport must match a lowercase slug pattern, level must be a known level, where must be home or away, and q is trimmed and capped at 60 characters.",
+      "evidence": [
+        {
+          "resource": "repo://lib/schedule/filters.ts",
+          "version": "repo-file-v1:sha256:39ad9ea85806d8ef7278f35c7e9814c9d1a93f1ad6322c349cd20a52c9bb3a72"
+        },
+        {
+          "resource": "repo://lib/schedule/schedule-lib.test.ts",
+          "version": "repo-file-v1:sha256:8bad52f391abc962e5ca8190447e5420bb760c4d1d682a92e6b416074bea19d6"
+        }
+      ]
+    },
+    {
+      "id": "claim_2f84d15cda3d4ed89ea154f6d63231a4",
+      "statement": "The schedule subscribe links are built from /api/calendar/{school}.ics with the current filter query string, producing a webcal address, a Google Calendar add link, an Outlook add link and a copyable HTTPS link, so the subscribed feed matches the filtered view.",
+      "evidence": [
+        {
+          "resource": "repo://components/school/schedule-view.tsx",
+          "version": "repo-file-v1:sha256:daca89e60457b342c7d0e5544a2a772b0e05c895c5c9eaa46a812a9fcc66d140"
+        },
+        {
+          "resource": "repo://e2e/schedule.spec.ts",
+          "version": "repo-file-v1:sha256:f8a12887b19d933c080b7c734cf6565cc60c8aeea893a3e18d12b20e5617d660"
+        },
+        {
+          "resource": "repo://lib/schedule/calendar-links.ts",
+          "version": "repo-file-v1:sha256:6018ea07962e21c43db68e4b74f311779c515b0f91557fa345b85b3dc6bb861d"
+        }
+      ]
+    },
+    {
+      "id": "claim_d50571fb8c4942fc8ff1a61e9aded24d",
+      "statement": "The calendar feed route serves only the schools ghh and phs through the path pattern ghh.ics or phs.ics; any other feed name, or a school slug with no row, returns a 404 plain-text response reading Calendar not found.",
+      "evidence": [
+        {
+          "resource": "repo://app/api/calendar/%5Bfeed%5D/route.ts",
+          "version": "repo-file-v1:sha256:ba5c5d003b29664a677ca068ff1e470953ae23672f5016d2b9cdb15dfbc02394"
+        },
+        {
+          "resource": "repo://e2e/schedule.spec.ts",
+          "version": "repo-file-v1:sha256:f8a12887b19d933c080b7c734cf6565cc60c8aeea893a3e18d12b20e5617d660"
+        }
+      ]
+    },
+    {
+      "id": "claim_589dccf6039345ad9693fba912b07894",
+      "statement": "The calendar feed applies the same parseFilters and filterGames logic as the schedule page to the query string (q, sport, level, where), so the feed contains exactly the games shown by the filtered schedule; unknown filter values are ignored and return the wider set rather than an error.",
+      "evidence": [
+        {
+          "resource": "repo://app/api/calendar/%5Bfeed%5D/route.ts",
+          "version": "repo-file-v1:sha256:ba5c5d003b29664a677ca068ff1e470953ae23672f5016d2b9cdb15dfbc02394"
+        },
+        {
+          "resource": "repo://lib/schedule/filters.ts",
+          "version": "repo-file-v1:sha256:39ad9ea85806d8ef7278f35c7e9814c9d1a93f1ad6322c349cd20a52c9bb3a72"
+        },
+        {
+          "resource": "repo://lib/schedule/schedule-lib.test.ts",
+          "version": "repo-file-v1:sha256:8bad52f391abc962e5ca8190447e5420bb760c4d1d682a92e6b416074bea19d6"
+        }
+      ]
+    },
+    {
+      "id": "claim_5823d99c0f10435eb97296ef67728b4e",
+      "statement": "The feed's calendar name is built from the school mascot and the filters, and the sport name is taken from the whole school schedule so a filter that matches no games still names its sport in the feed.",
+      "evidence": [
+        {
+          "resource": "repo://app/api/calendar/%5Bfeed%5D/route.ts",
+          "version": "repo-file-v1:sha256:ba5c5d003b29664a677ca068ff1e470953ae23672f5016d2b9cdb15dfbc02394"
+        },
+        {
+          "resource": "repo://e2e/schedule.spec.ts",
+          "version": "repo-file-v1:sha256:f8a12887b19d933c080b7c734cf6565cc60c8aeea893a3e18d12b20e5617d660"
+        },
+        {
+          "resource": "repo://lib/schedule/filters.ts",
+          "version": "repo-file-v1:sha256:39ad9ea85806d8ef7278f35c7e9814c9d1a93f1ad6322c349cd20a52c9bb3a72"
+        }
+      ]
+    },
+    {
+      "id": "claim_8df19d420ed649e18e80fb497ab5953a",
+      "statement": "The calendar feed responds with text/calendar and inline content disposition and marks it public with max-age=900; its body contains one VEVENT per matching game with no past-date or status filtering, and cancelled games carry STATUS:CANCELLED.",
+      "evidence": [
+        {
+          "resource": "repo://app/api/calendar/%5Bfeed%5D/route.ts",
+          "version": "repo-file-v1:sha256:ba5c5d003b29664a677ca068ff1e470953ae23672f5016d2b9cdb15dfbc02394"
+        },
+        {
+          "resource": "repo://e2e/schedule.spec.ts",
+          "version": "repo-file-v1:sha256:f8a12887b19d933c080b7c734cf6565cc60c8aeea893a3e18d12b20e5617d660"
+        },
+        {
+          "resource": "repo://lib/schedule/ics.ts",
+          "version": "repo-file-v1:sha256:3b0b0cad26db4d09e3d87612d424b2e256b88ee41432bf4968bd3f2b9a4eefb8"
+        }
+      ]
+    },
+    {
+      "id": "claim_8b9282879c384e4987822df4fa4a7b5b",
+      "statement": "In the iCalendar output a game with a start time is written as a UTC DTSTART with no DTEND, and a game without a start time is written as an all-day event on its date with the description Start time not listed yet.",
+      "evidence": [
+        {
+          "resource": "repo://lib/schedule/ics.test.ts",
+          "version": "repo-file-v1:sha256:df8250c19952e2a86aa5f2a11a1afc003851d50929604905364887a1fa59c392"
+        },
+        {
+          "resource": "repo://lib/schedule/ics.ts",
+          "version": "repo-file-v1:sha256:3b0b0cad26db4d09e3d87612d424b2e256b88ee41432bf4968bd3f2b9a4eefb8"
+        }
+      ]
+    },
+    {
+      "id": "claim_82ab2ced14104bb2844115b8acd0fdc8",
+      "statement": "Postponed games are not marked in the ICS output; only cancelled games receive STATUS:CANCELLED, so a postponed game appears in a feed with its original date and no status marker.",
+      "evidence": [
+        {
+          "resource": "repo://lib/schedule/ics.ts",
+          "version": "repo-file-v1:sha256:3b0b0cad26db4d09e3d87612d424b2e256b88ee41432bf4968bd3f2b9a4eefb8"
+        }
+      ]
+    },
+    {
+      "id": "claim_0d1f021358884936b973b8fc682f3578",
+      "statement": "The per-game ICS route returns a 404 Game not found for unknown or malformed ids, serves an attachment with no-store caching, and does not check the game against the school slug, unlike the game-day page.",
+      "evidence": [
+        {
+          "resource": "repo://app/api/games/%5Bid%5D/ics/route.ts",
+          "version": "repo-file-v1:sha256:d9e50b4315d33c0cce4cef7db6817fa90a90b1433f18cb0fdd4d387093e1a25b"
+        },
+        {
+          "resource": "repo://lib/data/queries.ts",
+          "version": "repo-file-v1:sha256:1c106cec070bc60475d2b2fab368af63528f2dbfaad6493e5d67002bc62f8a2c"
+        }
+      ]
+    },
+    {
+      "id": "claim_fdbf5942d3f74da08c37741b8c8043e7",
+      "statement": "Photo visibility for families requires an album with status published, a photo with publishedAt set, no hiddenReason and no heldReason; album listings and album and photo pages read only visible photos and return 404 when an album has none.",
+      "evidence": [
+        {
+          "resource": "repo://app/%5Bschool%5D/photos/%5Balbum%5D/page.tsx",
+          "version": "repo-file-v1:sha256:efb5b1ff67a0c5bd94fc74d3b284eaaa8e7c4b204a12c130e8cef866467ca17b"
+        },
+        {
+          "resource": "repo://lib/photos/albums.ts",
+          "version": "repo-file-v1:sha256:b513a738e4bc4df30c0318ea78e95c95eb8de0217b19369653f43d186058390d"
+        },
+        {
+          "resource": "repo://lib/photos/cards.ts",
+          "version": "repo-file-v1:sha256:a7223a7d3e19e9de54b39395a68255d89e1a520f53114b2efcbd58ea6eda8376"
+        }
+      ]
+    },
+    {
+      "id": "claim_1086e67663c643e3a32b25ee9a9c96fb",
+      "statement": "Photo uploads by people who cannot publish albums are held with the reason Waiting for the coach to review, and publishing an album is refused unless every photo that is not held or removed has an image description.",
+      "evidence": [
+        {
+          "resource": "repo://lib/photos/albums.ts",
+          "version": "repo-file-v1:sha256:b513a738e4bc4df30c0318ea78e95c95eb8de0217b19369653f43d186058390d"
+        }
+      ]
+    },
+    {
+      "id": "claim_72a5c7bb16f4413ba90678402780fe60",
+      "statement": "A family can report a photo without signing in; the report requires a contact and a reason, immediately hides the photo with a reported reason, records a photo report row, and redirects to the album index with a reported notice.",
+      "evidence": [
+        {
+          "resource": "repo://app/%5Bschool%5D/photos/%5Balbum%5D/%5Bphoto%5D/actions.ts",
+          "version": "repo-file-v1:sha256:b9ff32cd2b4c47f5b69dc1a3a74adda35b2ce713bda7ee687d0353c80ac98bcb"
+        },
+        {
+          "resource": "repo://e2e/photos.spec.ts",
+          "version": "repo-file-v1:sha256:96705151843d4cef1592376211a47897e4371a85b836436bbca672e71751c545"
+        },
+        {
+          "resource": "repo://lib/photos/albums.ts",
+          "version": "repo-file-v1:sha256:b513a738e4bc4df30c0318ea78e95c95eb8de0217b19369653f43d186058390d"
+        }
+      ]
+    },
+    {
+      "id": "claim_c3062db7a2684a70b98eed86e1f26690",
+      "statement": "The media route serves only thumb, card and full sizes as image/webp; published photos get a public 300-second cache, while held, draft, hidden or removed photos are served only to a signed-in Studio actor with photo upload or takedown rights for that team and otherwise return 404; the original file is never served.",
+      "evidence": [
+        {
+          "resource": "repo://app/media/%5Bphoto%5D/%5Bsize%5D/route.test.ts",
+          "version": "repo-file-v1:sha256:84d91ab33e65085b928c038cbfacc7fa733a5c02d325a3ef4e7f4b5d7675bfa4"
+        },
+        {
+          "resource": "repo://app/media/%5Bphoto%5D/%5Bsize%5D/route.ts",
+          "version": "repo-file-v1:sha256:41395f37bb50e1f06eb6b14ad31c9b071a12209f19d324ceff2118ba6f2cfeae"
+        }
+      ]
+    },
+    {
+      "id": "claim_10e47aa799b642adb9de2ef9308a4ed3",
+      "statement": "Public pages expose athletics office contacts only as names and roles; email and phone stay in the database and are not returned by listSchools.",
+      "evidence": [
+        {
+          "resource": "repo://lib/data/queries.ts",
+          "version": "repo-file-v1:sha256:1c106cec070bc60475d2b2fab368af63528f2dbfaad6493e5d67002bc62f8a2c"
+        }
+      ]
+    },
+    {
+      "id": "claim_1abc784a3e0a44439d1eeb06a508c31c",
+      "statement": "Schedule, game-day and feed pages call connection() before loading and so render per request, since their live, tonight and countdown labels depend on the time of the request; the school pages are generated only for ghh and phs and other slugs are not found.",
+      "evidence": [
+        {
+          "resource": "repo://app/%5Bschool%5D/game/%5Bid%5D/page.tsx",
+          "version": "repo-file-v1:sha256:e413091090550270a9b98a7aca6ff4c182bf233d4ef404efd8cdbdc17d25c0db"
+        },
+        {
+          "resource": "repo://app/%5Bschool%5D/page.tsx",
+          "version": "repo-file-v1:sha256:cb2ace1928bee491a2c2982fd8b3680d9716ff87c4786c535975a879b692717b"
+        },
+        {
+          "resource": "repo://app/%5Bschool%5D/schedule/page.tsx",
+          "version": "repo-file-v1:sha256:40e472c8d6d12633e4a44620fb58204b52d03dac282fb243cd623836da938143"
+        }
+      ]
+    },
+    {
+      "id": "claim_d456b3d8145044929a2397529d9dca13",
+      "statement": "The e2e suite pins the server clock to Thursday October 8, 2026 at 7:00 PM Pacific so the tonight fixtures are stable, and the schedule, game-day, photo and feed flows are covered by Playwright specs plus unit tests for filters, ICS output and the media route.",
+      "evidence": [
+        {
+          "resource": "repo://e2e/gameday.spec.ts",
+          "version": "repo-file-v1:sha256:e6dd2252ced4317067e898177d984f88812823c5fbd4051b115403d44bc4282c"
+        },
+        {
+          "resource": "repo://e2e/photos.spec.ts",
+          "version": "repo-file-v1:sha256:96705151843d4cef1592376211a47897e4371a85b836436bbca672e71751c545"
+        },
+        {
+          "resource": "repo://e2e/schedule.spec.ts",
+          "version": "repo-file-v1:sha256:f8a12887b19d933c080b7c734cf6565cc60c8aeea893a3e18d12b20e5617d660"
+        },
+        {
+          "resource": "repo://lib/schedule/ics.test.ts",
+          "version": "repo-file-v1:sha256:df8250c19952e2a86aa5f2a11a1afc003851d50929604905364887a1fa59c392"
+        },
+        {
+          "resource": "repo://playwright.config.ts",
+          "version": "repo-file-v1:sha256:3c48bebd65a3f558ff7498b49b6478e91b00a5ce50cc5458994a570a3d2beba3"
+        }
+      ]
+    },
+    {
+      "id": "claim_d7666ab0cfec4fc496356ccc0ff903f9",
+      "statement": "Pages read data through appDb, which without DATABASE_URL uses an in-memory PGlite database seeded from fixtures on first use, and seeds development sign-in people only when dev sign-in is enabled.",
+      "evidence": [
+        {
+          "resource": "repo://lib/data/db.ts",
+          "version": "repo-file-v1:sha256:926573aec868a626b5d3d5a36def71e8a3b144ac92c2d7fbd6402d154a830568"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.9.0",
+    "at": "2026-12-14T08:19:45.764Z"
+  }
+}

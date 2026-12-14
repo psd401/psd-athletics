@@ -1,0 +1,262 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:30ff94aa9385e3cddac3bbf6afa4fd8a8a1e6f449c1543add51e3a14410d0699",
+  "claims": [
+    {
+      "id": "claim_78840e8732034d17a0cbadfd04f65536",
+      "statement": "All access decisions go through one server-side function, can(actor, action, scope) in lib/permissions/index.ts, which returns true when any of the actor's current grants allows the action on the given school and team scope.",
+      "evidence": [
+        {
+          "resource": "repo://lib/mcp/tools.ts#L48-L48",
+          "version": "repo-lines-v1:sha256:b505023a9d9d5f09a4a1b7c9f4052e8af8de9cfb51b314e54190f718928c6839:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYjUwNTAyM2E5ZDlkNWYwOWE0YTFiN2M5ZjQwNTJlOGFmOGRlOWNmYjUxYjMxNGU1NDE5MGY3MTg5MjhjNjgzOSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYjUwNTAyM2E5ZDlkNWYwOWE0YTFiN2M5ZjQwNTJlOGFmOGRlOWNmYjUxYjMxNGU1NDE5MGY3MTg5MjhjNjgzOSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNWRkMzJhYjY4MDBkYzYzYzkzNTBhYWViMDExYmJjYjc2NjQ1NDFhNzk2MWZkYjZmMjUwMDE1ZWZjYjI4MDE0ZSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTMxM2Y1NzFmYmMwOWNiMmU0OWZlZWJhM2MzMTFjYjRiNjNkMDkxYmQwYzRjZDMzNDIyYjc1MmE4YzQ2MjE4MiJ9"
+        },
+        {
+          "resource": "repo://lib/permissions/index.ts#L115-L118",
+          "version": "repo-lines-v1:sha256:fabc39e0a52b6603ade60b3485d37b6d7ce3f03700b5a97024a9615ca22c4def:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMjVhMGQ5YWZlODcwYWYwNjFmZTEyZTk5MWE4ZThhYjk4NWNiYzA1M2QwODIzNGNhNDdiOTVlNGY1MTliMGJhMiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZDZmNzViOTc4YTA0MzE3MTg3ZGMwODg4MjhjYjdiODg5OGQzM2M5N2EyNWI0YjA3ZGNkZTFmN2JkYzYzMWQxNCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiY2QzNjM5ODIyMDIwYWZlMGRkMjdjYTg5OWZkNTBiZDQ3Y2JkZGNjNjdhMTBhMzQzMzk0NzRiYzdiY2I0ODRhOSJ9"
+        },
+        {
+          "resource": "repo://lib/studio/context.ts#L35-L35",
+          "version": "repo-lines-v1:sha256:789b6e145ab9e38be0c12b6be6d724f5a76c6b7c402308d5b2eb0521626f68d0:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNzg5YjZlMTQ1YWI5ZTM4YmUwYzEyYjZiZTZkNzI0ZjVhNzZjNmI3YzQwMjMwOGQ1YjJlYjA1MjE2MjZmNjhkMCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNzg5YjZlMTQ1YWI5ZTM4YmUwYzEyYjZiZTZkNzI0ZjVhNzZjNmI3YzQwMjMwOGQ1YjJlYjA1MjE2MjZmNjhkMCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYTgzZjliZDcxN2E0OTBjYzYyNjc3Y2QxY2M1MzU3MjY5NWM5YjU3Y2I5ZjMzNWE1NjIwZTkxMjhjZjllM2U3YyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNTg5ZGIyYmI4MWVjY2IzOTJiYTNjYjZkMmIwMjdjM2IxZmE0ZjdjYWJkOWI5ZjBlOWM3MWFhMDYzMzg4Mjc2YyJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_74a58eeb9820488fa68547fa6cd4a841",
+      "statement": "The district AD grant allows every action at any scope, and social.share is allowed only for the district AD, so no school AD or other role can post to official school social accounts.",
+      "evidence": [
+        {
+          "resource": "repo://lib/permissions/index.ts#L109-L116",
+          "version": "repo-lines-v1:sha256:91957d25575ebf7099f33b517e8cc82029b0a1d938385a51594d6b0806c66da7:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNDAyMTU2NDZiN2NkNzFhZGI1ZDMzZGYxMDQ0ODhmNzNmMjJlNmQ4NjZhMTVmMjk3MWVlMThjODYxYWY2OWZhYyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYmFjYzYyYjM4ZDBjOTMyM2UxZmQ3NDAzNzM2NzI2YWRmMmQxNDEzZjdlZTdlMDg2MWUwYThlZTI0YTBiODI2OSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYTgzMzNkZTEzMDY5Mzg1YmE1ZjQ2ZjYxY2U1ZjNmODM3NDBlNWRiZDkyMzlhY2NlZjVkMjEwMjRlODM0MzFkMiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMjZkZDU4YmVkNzMyMWE2ZjkxZGVmODAxNzJhNTgyZGYyZjdhOTU3MWVkOWJmNTI3ZjA1MjI1ODQ2NzNhNDdkMSJ9"
+        },
+        {
+          "resource": "repo://lib/permissions/permissions.test.ts#L60-L63",
+          "version": "repo-lines-v1:sha256:3c7dc524ed069ea8b80f0777ab00a5f56ce75fec80ac29d0bcc463c59f228693:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYmRiYWViMzljYTMxMmYxNTlmNjBjMWI2YzBmMGNhNjBhZDQ3N2NlOThiMDBiZDgwZDFmODVjYTNhMTAzYjRkYSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOTQyNmYyMjc0MmJlNDk4ZDE2Y2Q4ZmQzMzUyYmRjZjUzMzNmODU4Y2IwOGZiYWY0YmI4OGI0MjFkMmU1MmFjMSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZGMxZmI5OTQzYTczOGE5Njg1NjAzYTExNjhhZTljN2Y1YTk1NjY0ZTllZTZiOWYxMTNhZjc4ZWE1NTAwMzZjMiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMjllMDUxZjE1YmRhODk3Y2RmOWRiM2E1NWU3NTVkM2JjMmJhZTBmYzMyMGE2NWIxZTg0ZDJlNzRhZDBjZjJjMiJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_7cd05a85b8a845bfb08d22a229d1d5d1",
+      "statement": "Team-scoped grants (head coach, assistant coach, photographer) match only when both the grant's team and school equal the scope's, so a team grant does not apply at school level or to a same-id team at another school.",
+      "evidence": [
+        {
+          "resource": "repo://lib/permissions/index.ts#L92-L95",
+          "version": "repo-lines-v1:sha256:3278a733a78e6b3e4fd1da027b543341a0a760a42fcde8c7a51e21557ffc3120:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNGU3ZjgzNWVjZjQ5ZTY5MmM2YjRjNGE1YTRlN2YzMjdlNzBjMDEzZWVjYjg5ZjhmNzU4Y2I2YzZkNzA0NjIyZiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNTU2YTc2ZmRmMjdkZTE4ZTc5ZGM1ZTYwNjA5YjE5ODYxODhkNzk3ZWZlZDQwYmMwNTExOWQwMzcxOWQ1ZmEzYiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTA0MGQyODY4ZjkzNDc0OGFjYjRiNjZhMDFkZGZiNzY1NTU2ZDU3YWI0ZDNkYzYwNGUwMzE1ZjViNDg1NDU2OSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNzJkYmNlOTQ0M2M5ZWMxMzg2ZDNhZDVlZGQ4NjUzZWQ3YzFlZGRkNTkwZWQ3MjY5MjFjMjQwMWU2OTNhYThlYSJ9"
+        },
+        {
+          "resource": "repo://lib/permissions/permissions.test.ts#L72-L80",
+          "version": "repo-lines-v1:sha256:842713f1a0167ac8ff331c330f886868209a659de675ab2adea3bb04a82b271f:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiM2EzZTQ2Zjk0Mjc2YjZmNmY0ZWQxZjAyYWY3OGJlZjZhMmVlMWM0MzlkZDU1ODRiOTczOTQ4MzEzMjE0ZDJiNyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZThlNzZhYjAyYzZkY2QzMTk3ZDFjYWE2ZjM2MzI0YmEyOGJmNzFmODRlNDFiYzUyODIxMGZkYmMzYTUxZmM5NiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYWQ5YjFlZWYwZTNkYzdmMTI1MzM4Mzk3ZjNlMzM1ZTViYWNjNTUxZGFhYTFhOThmYmNlZmRkMjFmM2RkOTcyNCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_33aeac1d42d540b7ac5a9d068fb0b0fe",
+      "statement": "The role action maps define the role matrix: school ADs get the full school action set, secretaries get school.edit, photo.upload and people.invite only at school level, head coaches get team and publishing actions for their team but not content.takedown, assistants get drafting, feed posting and photo upload, and photographers get photo.upload only.",
+      "evidence": [
+        {
+          "resource": "repo://lib/permissions/index.ts#L100-L105",
+          "version": "repo-lines-v1:sha256:75eb8a9dbb16f01935056ca40b7e6d4cea128e3b478071fcf36c2e3d8f16366b:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZDRmM2MxMDgxNDc5OTk5ZDY4ZGZkY2I4Yzc0MzM0ZWFjMDI1N2FiMTQ0NGYzZDQ3NjVkYmYyNTk1ZTU4MDRkOSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZmQ2ZmVjN2RlNDYxY2M0MDU1ZGVlN2ZjNWYxYzEyY2E3NTY0MDc3MTMwMWJhMWM5Y2QwZDg4ZTJjYjk5MzFkNCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZDQ1OWQwYzk4YWM0MGIxY2RkMjE3MDczMWZlNDdiNTFlZTMyNjY0ODU0MTdlNWM5Y2M1OTczNjk5YTk2MjA3NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYTgzMzNkZTEzMDY5Mzg1YmE1ZjQ2ZjYxY2U1ZjNmODM3NDBlNWRiZDkyMzlhY2NlZjVkMjEwMjRlODM0MzFkMiJ9"
+        },
+        {
+          "resource": "repo://lib/permissions/index.ts#L59-L89",
+          "version": "repo-lines-v1:sha256:92b2235f33ac1b5e80e5b6fc9e9523ffde2a59b0d7604eb2fd926467b6206758:eyJzZWxlY3RlZExpbmVDb3VudCI6MzEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk2NDU5ZmNiY2M5YWI3YjAyYTk5ZDlkMGVjMTZlNmI4NzE4MzdiNTBiYjY4ODRlMGU1Njg0ZGRmMTFkNGE1NzkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg4ZTUxZGVjOThmMWZhZTYyNGRmMDE0MmUxMTc4M2M1NGY1MmI3MTBhMjcyOWE0YzI5OGUyYjkzZDQxNzA5ODQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImJkMDU2NmI4YzM3YjQ5MDA2ZjVjMmJkZmMzN2Y2NzVmNTRjMmQxOTc1NGM0YWZhZWFmZGU0YmVhZmY2ODM0ZDAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjY2MTExYWEyMDc1MzZlYTM5MmRiNGMxM2E4OGZkMzliMTY2NjA1NmJkYTkwYTQ3YTUwYTk5YjcyMzJlN2ZmYTgifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_251698bf1ffb4474bc8cf6c1337b8fa3",
+      "statement": "An assistant coach gains story.publish and album.publish on a team only when that team's head coach has a publish rule with assistantsMayPublish set to true; loadActor collects those team ids into the actor.",
+      "evidence": [
+        {
+          "resource": "repo://lib/permissions/index.ts#L124-L144",
+          "version": "repo-lines-v1:sha256:1581a820e49c29b3fb2faef4839d500109487abc9fd10ef97a0eab50d60213a2:eyJzZWxlY3RlZExpbmVDb3VudCI6MjEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQyMTAzNWM2OTZiNzFmZWE5NjI1Yzc4ZjUzMWZjYjhhNTU2ZDExNDM4YTNlNjBkMzFjMmVkZDk4OWE1M2JkZWEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM3YmRhMjdmNGZlZjQyZmQ1OGM4MjM4ZDlhN2I2N2JiM2M3NjVjZWY1NDliMmEyNzY1NmQ4NTJkYjhlNzk0ZjIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImI0NDhjZDdmNmNjNTEzZGNlNjkzZDc0MWFmYjViZmM5ZWNiMTJlMWEyMDEzM2JhYTc2OWQyYjhjNzdiMDQ1OGEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijg5ZTQ1ZTY3YmEzYzBiN2IwYmY1ZTQ1ZDAzYzc4ZGU1NTE4MjA0NWVlYTAyMDViYTAzNjdhM2ZmNWEwYjJhOWUifQ"
+        },
+        {
+          "resource": "repo://lib/permissions/index.ts#L76-L77",
+          "version": "repo-lines-v1:sha256:778e330197069a17454a9d4da86508892887b5c04e73a0580f9c148c3d0cccf8:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiODIwNDI2ZjQ4ZjY1NmQ1YjZhOWEzMDM4NjlhMTQ3MGFhNTgwNTdkNGQxZjRkOThkYWNmZGM5NGZiNjU2NTAwMiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOWM2ZTk0MjBjN2YwZGRiOGY4MjU0MWVmYTc0ZWQ2OGE5NTFkMWJmZGFlOGVlZWM4YWYxOGZjZjRiOWFmNWEyNyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMGNhM2IwN2EyODU5MDNiYmUwN2I3ZDJjZWQwMDhkZDgzNDBlYTY3NTgxNzVjY2I3ZmZhZmNlNTRhYjU2NWViYiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNGJhZTkwNzg4OTQ3NjgxMzliMGYxYjJhMDg2ZjJkZDY4OGM4Njc0YWY3ZGUyNTI3NjczZDdkNWUxYTMxNjkyZSJ9"
+        },
+        {
+          "resource": "repo://lib/permissions/load-actor.test.ts#L43-L49",
+          "version": "repo-lines-v1:sha256:30d91c4c293c51076892b7ee3b9a944d62bd02b180cde8c099555d8025c00dcf:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZDg2ZmNiODA3ZGExMzA0ZDdmYzgzZjA4MTE5MjhiNTM0NGNmMTMzMzU2OWNhY2ZlNGQwMWIwYzhkN2IwNzU0YSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiM2EzZTQ2Zjk0Mjc2YjZmNmY0ZWQxZjAyYWY3OGJlZjZhMmVlMWM0MzlkZDU1ODRiOTczOTQ4MzEzMjE0ZDJiNyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYTkyNDJmYzYzZGZiNmUyNDllNDBlZTc2ZGE4NzdmZGZjZjljMTIxOWMzM2Y2NTcxMzM1MWM1YThjMzdhMmM1ZiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNjA2NjlmYTM1ZmI4ZWQyNzE5OTVmOTc1ZDBlYWQwMjQwMWRlZDJhOGNjNzRkNGJiN2NjOWNjOTQ0ODQ3OWJlMyJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_fda0548b21884f63b50aa3c13d84ba3d",
+      "statement": "loadActor builds grants only from role assignments active on the given day (started on or before the day and not ended, or ended on or after it), so access stops the day an assignment ends without a separate revocation step.",
+      "evidence": [
+        {
+          "resource": "repo://lib/permissions/index.ts#L124-L137",
+          "version": "repo-lines-v1:sha256:07573f87b0676c1c0fc4ba00446332b7eb8414230046f2dd144faa881097f6e1:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQyMTAzNWM2OTZiNzFmZWE5NjI1Yzc4ZjUzMWZjYjhhNTU2ZDExNDM4YTNlNjBkMzFjMmVkZDk4OWE1M2JkZWEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjVmMzZjOTdlNmU2MDNlYWJjYWFhOTNkMTU4ZTZmYTk4Yjc4NWRhODc5NTI1YTQ4YjYzYmY5NTczZDk1YmEwODkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImI0NDhjZDdmNmNjNTEzZGNlNjkzZDc0MWFmYjViZmM5ZWNiMTJlMWEyMDEzM2JhYTc2OWQyYjhjNzdiMDQ1OGEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImFlYjBiYzIzNjczOGUxOThjYTFhYTNmNzU4N2JjYzExNTExNmJjN2JlYWJkMDI0YjNlOGJjNWJlZWI4ZmZlOGMifQ"
+        },
+        {
+          "resource": "repo://lib/permissions/load-actor.test.ts#L36-L41",
+          "version": "repo-lines-v1:sha256:ff86248217e7be88d947b8c10d2c3cf19bd14d32fb5367e0af8fde80232e0a09:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiM2EzZTQ2Zjk0Mjc2YjZmNmY0ZWQxZjAyYWY3OGJlZjZhMmVlMWM0MzlkZDU1ODRiOTczOTQ4MzEzMjE0ZDJiNyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNjAxYTQyNjM3MmM2ZGJmOWMxZGVmNDA5YzZkZTEwMWJkY2MwYzQ1ZWEyMzY4M2RiZjU3YzAzMjAzMjZiMzhjMSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOTM4ZWYzZjMzNzNmNTZjYTcxOTE2NjhkMzI5ODNhOGNmYzRjYzFmZDBkNzJjNTFjNzMxMTE2MTliNzZkY2Y4YSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_21657700c9a34094b56124abeb5477c0",
+      "statement": "canAssign limits who may hand out roles: nobody assigns the district AD role in the Studio, only the district AD names school ADs, and school-level people managers or invitation holders add secretaries, coaches and photographers at their own school; the Studio also blocks anyone from ending their own access.",
+      "evidence": [
+        {
+          "resource": "repo://lib/permissions/index.ts#L152-L172",
+          "version": "repo-lines-v1:sha256:73f5b8756b7b224938d084c04cd09c3f97e24217b24a7d3fa2527395e8c93b60:eyJzZWxlY3RlZExpbmVDb3VudCI6MjEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVhZjIyY2YwNzMyNTkyYzI0NzE0MWNiZTYxZWZhMTEwMTI2MTJmNWEzMTIyYjlhZjliYmFmNTJmNTcyNGQxOTQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImMzYThkZTA4OGQ5ZGM2ZDUwOWQ2YmVlOTkyNjIxNDgzYTA5MGQxNTk3MTMyYzk3Y2M0M2NiZWQyNDYzZjU4MzgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://lib/permissions/permissions.test.ts#L86-L101",
+          "version": "repo-lines-v1:sha256:4623c41728fe9ae559543d769795895111ac8a0e0ce55becec01ee34c770a53c:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImIyNzZhZWRmMTUwZTRkODc4OWQyOTdhNzIyOWIyNGY3MGUyMDQ5Zjk3ZmM5NjBhOGU0ZTczODBhZjcxYTM2MjMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU4OGJkM2ZmOTVmZmMzN2ZkNjhlODFkMDllMGFmNGUxMDNlMDYxODkwZjc4N2E4N2Y1MDczZDFhZmYxYjk4N2YiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjkwNGZmYTIyMTk0ZTE4ZTljNTA4NzI4MWI5YTE2Mzk3MTIzYjU3OGFmODlmYjRmOWRjYTQxYzc4NjI5NDI5M2EiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjUxMDQ2MzhiYzVlZWVjZTU1NmUwODBhYmE2MWM1MGNmNjQ4YTRlYTBjYjZjYTVmZjQ4ZWZjOTBmOGU3ZjQ4NTYifQ"
+        },
+        {
+          "resource": "repo://lib/studio/people.ts#L147-L147",
+          "version": "repo-lines-v1:sha256:071ac20f1cae0152aa74e9f8398bea29490f8b7ff51aae2384b4f53a1a5468e1:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDcxYWMyMGYxY2FlMDE1MmFhNzRlOWY4Mzk4YmVhMjk0OTBmOGI3ZmY1MWFhZTIzODRiNGY1M2ExYTU0NjhlMSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDcxYWMyMGYxY2FlMDE1MmFhNzRlOWY4Mzk4YmVhMjk0OTBmOGI3ZmY1MWFhZTIzODRiNGY1M2ExYTU0NjhlMSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOTc5NjUzYjM4NWYyNjVmNzZiZjcwNzJmYWI0NmIwZGI2ZmM5YmZmZmE2MjJhMDVmYTA3MDc2MzU0NTY0MzhkZSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTcyM2Q0NDIxYTA4YjM0ZGI2MTZlNTk4Y2E2YmVhZTY1NjBiYzYzYjQzYTZkM2M0MjM5NTlkZDUwYmQyM2Y3MyJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_47b576cd70704c40b65759dbbf965723",
+      "statement": "Every recorded change writes an AuditLog row with the acting person, the agent connection id when an agent acted, the school and team scope, before and after snapshots, and an undo_until timestamp set 30 minutes ahead by default.",
+      "evidence": [
+        {
+          "resource": "repo://lib/audit/audit.test.ts#L20-L50",
+          "version": "repo-lines-v1:sha256:88330f2a64f48518f6642ae918acfa35dfc060656bf9bfc8208ddb07994a22b6:eyJzZWxlY3RlZExpbmVDb3VudCI6MzEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU4NGE5MTE4MjM2NjQ1MmI1NjlmNDk0NzE5OGFkNzI0MzhjNmM3YzBhNzY5MTc4NzJjY2QwMDM4MGNjY2Y4YjciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijk4NzU5YWU4MzVjOTIwNDY1MTlhOWMxNjk5YzczOWJlODVkMGJkNmUwMjNkMDQyYjNmOTJlZDFiZmEyZjMwY2QiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImU1OTZjYmM2NTQwZTAyNGQ3MTVmMjRiYjVjZDNhMTgyNTM5MTc5YjNhNTU1NjRiNzQ1YzI1NzAwYTlhMmNiNmEifQ"
+        },
+        {
+          "resource": "repo://lib/audit/index.ts#L26-L58",
+          "version": "repo-lines-v1:sha256:5783109d3d43a8418bb82133e32da74187d5353da4f465e64c95b9c6124302c2:eyJzZWxlY3RlZExpbmVDb3VudCI6MzMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjgwNTg4ZmY0OTRmZTZjNmY0N2MyYmFjYTBjOGZmNmI4NTA2ZWNiOWRmZGI0YzVkOWJhZWNkM2EwN2M1NDNhYzQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFlMTAzYTdiMmFkY2QwNTY3ZDMzODliZmE4M2Q2MGQ2OTAyMDFlNjJjOTY4YzBhMzM4MDlkYWYxODIyOTEzNDMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImZmNjRhYjU5YmJhYWVhOGY4NGE3ZmQyNDJlMzZkYzZhNDFjNzBjMDVmOGRmYmE5ZDJiZGM3MTliOGM4ZTQ2ZWMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjUzZTdjMzQ3ODkxYjU3MjUxNmY1ZTk1OGIxYWM2NTU2YzBiZGY1NzYzZWYyMmE0NzRkNDUzN2ZlOTA4YWYxN2EifQ"
+        },
+        {
+          "resource": "repo://lib/audit/index.ts#L5-L8",
+          "version": "repo-lines-v1:sha256:1eca817b6b46262c0825ea3819dbcbb71cdeb2fcc1bfddcc41fa8ffd32ae63bf:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMWRlMjRlM2E3MTJkODE2YjY5NzQyNzZmNjhhZTZhMGFlNGEyYTNhYzM3NWY3ODE2MGZkODY5NjE0YzVkZDVhYSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMTU1YmU5NmQ0NTRmOTliMTA5NGY0ZGMwYjNjOWMzNDEyNThiMGU1MGY1MzJiOTg4OTUwZTYzZGRlM2ZiNWQwYiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMTA5MzNmNmYzODk1OTc2NzM1MWE1ZGY0NjEzNjhiYzdmYzU5MzRjZmUxMjIxMTE2MTU4ODY4NzkxMjZlOGMxOSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMWYyYzQ2YzA3MDNjNzlhMjIzYmVjZjIwZWFlZmFjYTRjNzc2OWI0YzVkN2E2ZTEyZDU5ZWZhZTMzMzAwYzkxMiJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_e9fe033c54d7473fb1610f1cb12a1f03",
+      "statement": "An undo restores the before snapshot only inside the undo window and only once; it is allowed for the person who made the change or for anyone holding content.takedown on that scope, and the undo is itself written to the audit log.",
+      "evidence": [
+        {
+          "resource": "repo://lib/audit/audit.test.ts#L106-L118",
+          "version": "repo-lines-v1:sha256:d6431b1f635f0f3527eb6f06e2cc4b6e2c4f9dbc8835967c209c97829105b8f9:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE3ZDQ2YWI1NDI5MGIyNmE1YmIyODZjYWY5ZTRlMmRjNGM0MmFjYzQyNmU2ZTAzMzc0MjEzMzg4ZjFmOTQ4NjMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNhM2U0NmY5NDI3NmI2ZjZmNGVkMWYwMmFmNzhiZWY2YTJlZTFjNDM5ZGQ1NTg0Yjk3Mzk0ODMxMzIxNGQyYjciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImZmOWY4Y2FjODVmNDY1MjRiZjExYzBhODIzMDY5MDEzZDBmYWViNzE1YTFkZDZmOTA1NjYzMTY0OTk4MGYyODMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImY2ZjViNDBiMTU4NDU3ZDE3ODY0ZjIxNzkwNzg2ZGQ1YTJlY2RiNjRiNjZhNjUxZjc4OGQ0ZTI1Y2QzMzAzZDIifQ"
+        },
+        {
+          "resource": "repo://lib/audit/audit.test.ts#L81-L104",
+          "version": "repo-lines-v1:sha256:0ab29db03c1f5afe14f90b0026c3f245d10b6e1e09bbff2cf9dfff752790b643:eyJzZWxlY3RlZExpbmVDb3VudCI6MjQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRjYTUzNmNiNDQ4ODJkNjYwZDFiZGRmOThjY2U3NWY5YjM1NzljYzY1ZTU3Y2JlZDNmZmFmMjkwMTEwMjI4M2QiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjBkODkzZDFiYzUwMjEwNzUwZjFlMjhjMzBmZTIyZDU2NmEyMjRjYTA5MDg3N2MxYTUyYzRhZmYxZDg0MjNlN2YiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImIyZDJmZGQzOTJhYmMwZmE1MmU3MDgwZmZlMmMzNTM0Y2YwNzA1OTQxYjUwYmM2MTFhZjNjMjI3ZThkN2Y1YzMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjU0NTgwMTkwMzZmMmFlNzljNTJiZWVjOTI4NWI5YTc2NzExZWZkY2FhYjE5YzdiOGJkNzhkMTZmOTAxNzYyNTIifQ"
+        },
+        {
+          "resource": "repo://lib/audit/index.ts#L83-L125",
+          "version": "repo-lines-v1:sha256:7cfb6a63c7bb10f1f525eec757544e092d79a2eeb699b049222096cc7576c1e0:eyJzZWxlY3RlZExpbmVDb3VudCI6NDMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE0ZmM1M2I5N2JjYWZmNWNlZDk4MWUxZGU0Mjg1ZWJlNmEzYjhkY2RjNDk4NTY4YzA5MmE4ZGZhZWQ2MTM0MGYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijg2NzQ5ODFlZWU1Y2M0M2MxODI2NDlkZWZlZmJmMGZlMDIxMzRlNDQ1MjFlZmMyNGNkMGI4Mzk4MjEyMmMxZmMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_901804e9af494c52ac7827a54faf3fd7",
+      "statement": "An AI agent acts with exactly the grants of the person who connected it: the MCP server calls loadActor with the connection id, which carries the id into the actor without changing the grants, so the audit row names the agent.",
+      "evidence": [
+        {
+          "resource": "repo://lib/mcp/server.ts#L169-L169",
+          "version": "repo-lines-v1:sha256:ed63e00867e7308870edf7183bfad1a1d92cc6e7133b3adfb42ea01ac4d28e13:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZWQ2M2UwMDg2N2U3MzA4ODcwZWRmNzE4M2JmYWQxYTFkOTJjYzZlNzEzM2IzYWRmYjQyZWEwMWFjNGQyOGUxMyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZWQ2M2UwMDg2N2U3MzA4ODcwZWRmNzE4M2JmYWQxYTFkOTJjYzZlNzEzM2IzYWRmYjQyZWEwMWFjNGQyOGUxMyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMjY5MGY0NjU5YmFiYzdjMzg2ZTA0YThiMzY1NDY0ZjRlZDU0OTlmYWQwMjg0YzBhMWY5ZGZmMjIzNWZmYjAzZCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMzcyZDAzOTE0MTNkYjllNWY4NTk4NDJjMmM3NzFlYjBmM2Q2OTU5MmEzYzk4YjY0NTI1Nzc3YTIwZjdiMzFkNSJ9"
+        },
+        {
+          "resource": "repo://lib/mcp/tools.ts#L1-L8",
+          "version": "repo-lines-v1:sha256:5faef3e641fc3e408832a519970270e43daa7a538148e27184bf8902cec5b2fc:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZGNkZWZhYjQ3MjJjOWM3NDkxNGE3ZDRlODJiM2NmOTc5Yjc1ZWIyNTQ2ZmQ5ODI5ZGM5ZTgyMmIzZmZjOTQzZCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNWNlODI3NjA2ZmMxYTMwZWUzYWNiNzA4YzZlZmQ1Mjk4ZTExMGMyNTFiMzNmZTQ4ZmE5ZjVhYWUxZWFiMDg2YyJ9"
+        },
+        {
+          "resource": "repo://lib/permissions/load-actor.test.ts#L51-L56",
+          "version": "repo-lines-v1:sha256:871856ca63625dc4903629f510039efdcd4fc16a5383599fd23e5182b6a4655e:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYzczYjZkZjYyMjlkMjY0YWFhZmM4MjVkODBmMTQ2ZDhlODkxYmM0MzkzYmIxYjM2OWM3OTJiN2VmYWE5Y2MzYyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiM2EzZTQ2Zjk0Mjc2YjZmNmY0ZWQxZjAyYWY3OGJlZjZhMmVlMWM0MzlkZDU1ODRiOTczOTQ4MzEzMjE0ZDJiNyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNjZjOWM0NGQwMjBjNjNlZWVlMGI5NzBmZjkwMzAyMWYzZjJlZWU3MTgyNGI1ZGYzODIzMGE2Y2JkZGQzZWQ3MyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjEsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZjZmNWI0MGIxNTg0NTdkMTc4NjRmMjE3OTA3ODZkZDVhMmVjZGI2NGI2NmE2NTFmNzg4ZDRlMjVjZDMzMDNkMiJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_4c948b3f09a74eeb9355d4b8265cd7c6",
+      "statement": "The MCP tool layer publishes stories, roster entries and feed posts through the same domain functions the Studio uses, so an agent publishes only when the connected person may; the seven exposed tools include no schedule-update, media-upload or social-share tool.",
+      "evidence": [
+        {
+          "resource": "repo://lib/mcp/server.test.ts#L42-L55",
+          "version": "repo-lines-v1:sha256:fa94e2673830ab7dc42b23489fa18bcf95b906ebe633a8e041a0e60167483f74:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA5ODE2MDY4NzIzYzM0NjVjZTk0N2E2YjRjNGY3YTZlMTk3YWM0OWFjNjBkYTUxOTJmMjlmYjE0ZTY1OGVkNjYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI4Y2FmMjE3Yjg5ZmJjZGIxNjQyMzRhMGI0Mjk4ZTJjOTAxNDdmNWUxNmM0NDNhZmE5OWZkYzkzY2M0MTM1NTQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjY5Yjg3MGJiZjQ2ZWFlMzQ3ZjNjYTAzOTljYjYxOWNiNDU3NTZkMzE5MjhjZjNmZmZiYTQzZjA5ZDViMjcxZjciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImYyMDM3MTRmOTRiMDg0NGVhNDhkMmVmM2U1YzRmNzg3ODNmNTNiZmYyYzQwOGI1MjY0M2I2OTk2NzIyMjY5MzMifQ"
+        },
+        {
+          "resource": "repo://lib/mcp/server.ts#L51-L130",
+          "version": "repo-lines-v1:sha256:243c88d6e7434809ed32c1d330fce6a1ed7924d3f2e0e380896657db1f177d2d:eyJzZWxlY3RlZExpbmVDb3VudCI6ODAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImJkNThmN2E4YjBlMTMyZGRkOGEzZGRhMjk1MGQ3Yjg2NTVmMWQwNTgwYjBlZWFhYmU1NzkwZjk0MTMxOGY4YjAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY5Y2E4OTFiZmY3YWMxZjdjZWFhZTQwZWYwNTEwNjZiZTllZmU0N2I0ZTQyODFlODZjMzE5YmUyYzU1ZWJjZTQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjlhNTQ2N2FlMzA0NGUyZDdjNWUyY2I3NDQ1MTZkZjAwOGMwYzQ3NWI0YTY1NTZlMjM3MjMyZWJlNTRlNDA1MzUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjUyNGFjYzM5Mzg4MDE1YjcxNjJjYTcwYzMwNDc5ZjFiNzE1MDY3NDM3YWY3ZWNiODc2ODg1M2NmYTAwNTJhOTUifQ"
+        },
+        {
+          "resource": "repo://lib/mcp/tools.ts#L203-L229",
+          "version": "repo-lines-v1:sha256:acefefc6bd4b91af33af5526fd3b8c2274db107e4e920e446b4ceefcc8eaf1b5:eyJzZWxlY3RlZExpbmVDb3VudCI6MjcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI5MDU4YWZiOGIyMzRiMjI5NmFiZTI4YjQwMjY0MDdkNTczYzY3Yjg5N2Y3OGQ3NTdmNTY4ZjU4M2QwZTBiMjIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjM2M2U0ZGQ4MDgzYTE3ZThmZWY3ODQ5MTg4NDMzOTNiNGJhNWM3ZjkzNDZhZjI1N2YyZmIzNTZlMWRmZGFlZTIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_a1549f77e67a40fea47e43522bae3aea",
+      "statement": "Uploaded photos are re-encoded with sharp for every stored size, which drops EXIF, XMP and IPTC metadata including location; only the capture time is read and stored, and the private original is a metadata-free JPEG rather than the camera file.",
+      "evidence": [
+        {
+          "resource": "repo://lib/photos/ingest.ts#L1-L4",
+          "version": "repo-lines-v1:sha256:7e6be2011874684125fdf4bd682ebd77c90d847cb58215dc49ac3e12eff90f80:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMWE1YWRkNTA4OTMzYWU2MmJmZGJhY2RmOGMwZjQzMzQ1M2I0YTU5ZDQyZWQxYTRjZjUxMGQ5NmQwMTJmYTgzYyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNTk3YWRjNzBiMjFjZDlmZTI4N2Q2ZjJkMDdkYjFjOGE5NjQwMDRjNDM3ZTcxYTY1NjJkOWQwMzI1N2FiYzNmMyJ9"
+        },
+        {
+          "resource": "repo://lib/photos/ingest.ts#L56-L85",
+          "version": "repo-lines-v1:sha256:26b5bffd8451b2d0a00428a1c85f63a8a68082cf9f81c8f0f6184c93c8e7bd38:eyJzZWxlY3RlZExpbmVDb3VudCI6MzAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRiNzBhZjYyOWFhMWEzMjQ3MDI3NDc4YmQyOWRiOTIzNjVmMjhiMjE2NjA5ZWE2ZmU4ZDM4NzA1M2ZjNGNlOTMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjIwYzM2N2YyZTIzNWQ3ZTUxYTA4YjEzMDY5NjU3ZGZlNDAwMzI1MGY2YjE2NzI1ZDhkMGI5YjgzNTAyZGIzZjciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImE1Mzc2MTM3NzRlZmMyM2EwMjU5N2U2NmMzNTUyZGI0ODQ2Y2Q5NzYzNDhhMGUwOGNmMWRkMmQ5ZTVmNDkzZGEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjJkNzhhY2U5YWY4MjY4MGMxZmMwNTQ2N2E4NDNkNzVlZjQ3OWJiY2Y3MmEzZWM3NjkwMDg3M2Y2MDJhOGJlOWYifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_5981db8cf3f345c49b2477f984704998",
+      "statement": "The media route serves only the thumb, card and full sizes and only public photos to anonymous visitors; held, hidden or draft photos are served only to signed-in people with photo.upload or content.takedown on that team, and the original file is never served.",
+      "evidence": [
+        {
+          "resource": "repo://app/media/%5Bphoto%5D/%5Bsize%5D/route.ts#L1-L47",
+          "version": "repo-lines-v1:sha256:41395f37bb50e1f06eb6b14ad31c9b071a12209f19d324ceff2118ba6f2cfeae:eyJzZWxlY3RlZExpbmVDb3VudCI6NDcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjUwMzM0NTI3NWU0MGMzNmYyOTZlNDE0YTc1YTY1N2M4NTM2NzI4ZGM0MjJjYTNiZTlkMTNjYWYxYzFiNmZjZDkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_4561e91dfaf64a0b83eb6faefa0de808",
+      "statement": "Uploads by people who cannot publish albums are held for the coach, and publishing an album skips held and removed photos and refuses to publish while any photo lacks an image description.",
+      "evidence": [
+        {
+          "resource": "repo://lib/photos/albums.test.ts#L94-L100",
+          "version": "repo-lines-v1:sha256:f2fa731d3cd24ebd08b319797232a70b83ef2aecd8f70ec3ff52b10b39967d0c:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYjYxYWI5ZjE4MDkxZDFlZGM2YjlmMGQ3NjE5ZDI2ODdmMjEwZTY1ZGMzYjk2N2FjYTZkZGM3MjA0MWJhMzE4YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDdlMjlhMzBhY2Y3ZDU4YzNjOTk4ZDQ1YWM3N2VhMmYzNzRhM2U2MzdlYTA2MzQ2ODNjMjhiMGVkZWYxMzViZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZDdhYjQxM2ZiNTllOTdkOGM2NTM0YzYyNWQ2NGE4NzAyNjliYTQyNTIzMDBjNGJiNDZjZWRjNDI4MTc1NjQwYiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYjMxZGZmNTUzMmM3ZmRmMjNkNWM3MmJlNDNmYTk4NWI1OTgxZWZjNjdhZDI4NTZkYTY0N2IwMWUwOTYyY2FlYSJ9"
+        },
+        {
+          "resource": "repo://lib/photos/albums.ts#L129-L140",
+          "version": "repo-lines-v1:sha256:6d3dc0e0a05763c0c3cac24a796f0c198b166ccbbef7f4b0c5bd3c34b06d76cd:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjVhYWU3YjI2Mzg3ODJjY2Y1ZDQ3YzM4MjYwNzI1NTcwNGViMzcxOTJhOTRhMTNmZmI0ZjE5ODAyZDA1NWM4NmUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZmNjEzYjU1M2QwZGU4YjY5NTcxMDFkZjhiNjU0MjM2MDE5NDYyZTk4NWNhMTA0ODFmN2E5ZTYyOGRlM2I5MTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjZkOTJmNWE0ZGEyMGYzZTY2YzEwMjg5YjA2N2E4OTlhZGYzYzg4NTNmYjZhNzgyYjFlNTBkMzQ0YWYyN2IxNWYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImI0OWI0OTRiZjYyMWYwYWE2YzU3NWRjNzJmMjg0NzA2MTYwNzU2N2RhNTY3MDM1YmZjY2UzZWY4M2MzYWI2NDQifQ"
+        },
+        {
+          "resource": "repo://lib/photos/albums.ts#L76-L92",
+          "version": "repo-lines-v1:sha256:8ec38098ece6e32f840a5cbc061ff4b8ea0f1c29d021b12626ba269c8b7932b1:eyJzZWxlY3RlZExpbmVDb3VudCI6MTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFjZjBhNmE0NDRmMzliMTU3MTkzZTY1NzljMTBmZjg2NmM2ZmQ3NTNiYjVmN2Y3Y2U2MTBjMTA5NDFkOTI1MjAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQ1ZDE4ODRhMzhjMWY5MGRjMWZmZjBhODY5MGNiYjQ0YTMzODFhNjBkYzVkZDI0Mzg4NDM5YTdiZjkzNmEwYTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjI4MjdlOGI3ZTRjNTRkMTNmN2MzMjdiN2Q4ZWNmY2RiMGUxZGRkMzZkY2E5ZjhiNWUzNjdkOWVhOTgzYzkyYjUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImVmNGQwMWRlZjZkOTc3NTA4ZjU0YzQ3YWQwMzM2Yzg5ZTcyOWNiZjBiMGY1MTZjMzRiNjg5MDAyMWVlNWY2M2UifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_24e1bbd4ea704297bca7a00bc6daf69a",
+      "statement": "Jersey-number photo holds are not implemented: roster_entry carries a photo_release_opt_out flag, but no code reads it to hold photos, so the photo hub must not claim that check.",
+      "evidence": [
+        {
+          "resource": "repo://lib/db/schema.test.ts#L171-L171",
+          "version": "repo-lines-v1:sha256:3f151c4ba231beb2f18a8886a5b2cad1c6678f1dd34e3dd13a041b28f49e67ed:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiM2YxNTFjNGJhMjMxYmViMmYxOGE4ODg2YTViMmNhZDFjNjY3OGYxZGQzNGUzZGQxM2EwNDFiMjhmNDllNjdlZCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiM2YxNTFjNGJhMjMxYmViMmYxOGE4ODg2YTViMmNhZDFjNjY3OGYxZGQzNGUzZGQxM2EwNDFiMjhmNDllNjdlZCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNGFkNjhkZjI3OWU2ZTk4OGMyYTJmYTliYzE2MzhjYzhjZTFjZDA1OGZjYTVkNjI3MThiMTZiNGVhZjIxYWZiMiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZmI4MTI1YTdhYWIwMjljNmM4YTRiMGVmZjU4MTEyMjdkMWJkNDg0YWY4OWI4ODM2ZDMyYjBjYzU2ZGQ2N2JlNCJ9"
+        },
+        {
+          "resource": "repo://lib/db/schema.ts#L466-L470",
+          "version": "repo-lines-v1:sha256:1fc22cfc543ebe7bf8503ef157c38b9d4598996634ec7fbb7c494a9d7b926c44:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYTc3ZmY0YWY1MTc1MWM5MjIzMjA1YTIxY2VkNjg3MjM2NGIxNzljY2RjYjdkODViNzI3NGNjYzljMmY4NjkzZiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNTc4NzM3ZmFjYzFmYWFiYmUyMzEyMDU4MjI5ZmI2ODg2MzAxMmM3MTk4MDdjMjE5NTY5Y2E2YzM4NjJiOWRkMyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZmEyZTExNTdjMGUwNjI0MmQxNzJmYTEwODQ3YmJkMWZmOTYwZDc1ZDdlMGRiNWRhNDAzYWZlOTBhMTg4OGViYyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNzhkMGI1N2Q1ZjgzMTI2ZmIyMDMwYmYzZGEwMTY2MzFkMWVkZDU4MzZkMDg0ZTY1OGE0MjViMzk4MWMwZDg0YyJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_cb69b96550cf43719cf147c581f1f023",
+      "statement": "Roster data is limited to directory information: the roster schema has no contact, medical or eligibility columns, roster names must be first name and last initial, jersey numbers are 1 to 3 digits and grades 9 to 12, and new entries stay off public pages until published.",
+      "evidence": [
+        {
+          "resource": "repo://lib/db/schema.ts#L457-L471",
+          "version": "repo-lines-v1:sha256:c0a1e2425ddb3bd5043d9ff3293c2c5365605c79de3ee4b8d165adeb1b92d227:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ5OTY3ZWMxZWQzODM2ZjhlYjE3YWZmMTcyYjViZmVmN2RlNjA0ODVhNDM5YzZjYTExYzU5MWUxNzU1NzM5YWUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImYzODk2YTFlYjdjMDRiNjFkZTFkOTJlZjU0NWNiNjhmNjc5MWFkZWJlZjk3NWI2YTU2MWY5Yjc1ZjdhYjE4ODEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijc1ZjNmOTVmNjEwZjM5ZGIxYjBmNDE2ODc4NDk4OTA2YmM1ZDQxOWQxMmRhMjkxMzA0MTM0YTcxMDc1MjZmNzYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjkyYTYwZjhkZTQxY2RmMzg3NDliYzBlMjM4MjY5ZGJlN2RlNWVmZjVhZDgzNmRmMjRiNDBjYjkxNjBlZmZkMzMifQ"
+        },
+        {
+          "resource": "repo://lib/studio/team-content.ts#L36-L53",
+          "version": "repo-lines-v1:sha256:71d4fc5189daccd18e791e2b9293622498930b824cfbff95dbdb6d5acd77d5e3:eyJzZWxlY3RlZExpbmVDb3VudCI6MTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZkYzMwNjQyMGMxNDQ3ODYyMWM3NjhmMzU5M2Y3Yjc1MDA4MTE1NzU5NDAyYWNmZTg1YTM4MDE4NjViMGRlMTAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMzMTBiYzNhYjFlZTg0MDY2YmMzNWVlZTkxMmMwMDgzNzU3NDQ5MmE5NTU5ZjIwNGQ2YTQ2ZDFiZmVjNThhYjEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjI5NmMzNDdmM2YwOTJhNzJkZjhjNWZjMjY4MjNmMjdmM2M1YzMxMTU4OTk3ZjQxNGZiYjc1OTgwZDQ5NGZmZDAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQxZGFmOTRiODg2MTJhMDRjZWZhNjY3Mzc5NDM0Nzk3NzMzYTUwMmVkODZjNDUzYWVlYjk0NTVmMWM4NTVjNWEifQ"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.9.0",
+    "at": "2026-12-14T08:19:45.764Z"
+  }
+}

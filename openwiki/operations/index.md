@@ -1,3 +1,5 @@
 # Files
 
-- [CI, repository standards and PR workflow](ci-and-workflow.md) - How changes land in psd-athletics (thin org reusable workflows, Tier A review, CODEOWNERS, OpenWiki refresh), the exact commands, PR evidence bar and anti-patterns that fail review.
+- [CI, workflows and PR gates](ci-and-workflow.md) - How GitHub Actions gates psd-athletics pull requests through thin callers of PSD401/.github reusable workflows (psd-ci, security-scan, claude-review, openwiki, Dependabot auto-merge), the PR evidence bar, and why CI logic must never be added locally.
+- [Infrastructure, jobs and runtime operations](infrastructure-and-jobs.md) - How the AWS Terraform layout (infra/bootstrap, modules/athletics, envs/prod) runs the PSD Athletics app on ECS Fargate, including the load balancer health check, the EventBridge Scheduler job that drains the alert outbox, WAF, KMS, secrets, SES email, End User Messaging texts, monitoring, and the rule that Terraform is not applied without the owner's go-ahead.
+- [Local development and database setup](local-development.md) - How to run the psd-athletics app locally with bun, choose between the in-memory PGlite database and a DATABASE_URL Postgres, apply migrations and seed data, load secrets from the macOS Keychain wrapper, and run background jobs.
