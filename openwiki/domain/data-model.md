@@ -1,16 +1,16 @@
 ---
 type: Data Model
-title: Planned data model
-description: The planned entity model from SPEC §5 for PSD Athletics (schools, teams, people and roles, games and schedule changes, stories, photos, roster, followers and alerts, agent connections, audit log, rules). Nothing is implemented; the repo has no ORM, schema or migrations yet.
-tags: [data-model, schema, database, planning]
+title: Data model and migrations
+description: The implemented Drizzle schema for PSD Athletics, grouped by domain (schools and teams, people and auth, roles, schedule, content, followers and alerts, agents and audit), with enum values, key constraints, the three committed migrations, the seed mapping, and the rules for changing the schema safely.
+tags: [data-model, schema, database, drizzle, migrations, postgres, privacy]
 openwiki:
   roles: [domain, architecture]
   change_kinds: [schema, persistence]
-  source_paths: [docs/SPEC.md, docs/KICKOFF.md, docs/DECISIONS.md, AGENTS.md]
-  invariants: [Game rows carry an arbiter_id; Arbiter is the source of truth and is never written to, and Phases 1-2 seed from fixtures instead of Arbiter., Photo.alt_text is required before publishing., RosterEntry stores directory-information name fields and photo_release_opt_out only, with no contact or medical fields.]
+  source_paths: [lib/db/schema.ts, lib/db/seed.ts, lib/db/client.ts, drizzle.config.ts, drizzle/0000_initial_schema.sql, drizzle/0001_roster_publish.sql, drizzle/0002_mcp_oauth.sql, drizzle/meta/_journal.json, lib/data/queries.ts, lib/db/schema.test.ts, lib/db/seed.test.ts]
+  invariants: [Committed migrations are never edited; a schema change goes into lib/db/schema.ts and then bun run db:generate writes a new migration., Game rows carry an arbiter_id; Arbiter is the source of truth and is never written to., Photo.alt_text must be non-blank before a photo is published (database check)., RosterEntry holds directory-information fields and photo_release_opt_out only, with no contact, medical or eligibility columns., The seed runs only when the school table is empty.]
 verified:
   - by: openwiki/0.9.0
-    at: 2026-11-30T08:18:57.389Z
+    at: 2026-12-21T08:16:32.840Z
 sources:
   - id: openwiki-source-e119253b3c3737247dc63f2a
     resource: repo://.openwikiignore
@@ -22,98 +22,233 @@ sources:
     resource: repo://docs/QUESTIONS.md
   - id: openwiki-source-4c7514ba555127e0fb04fe74
     resource: repo://docs/SPEC.md
-  - id: openwiki-source-5b54a58d1b51cd490b0e7162
-    resource: repo://package.json
-generated: { by: "openwiki/0.9.0", at: "2026-11-30T08:18:57.389Z" }
+  - id: openwiki-source-0ec504d4b2bc48a669486a67
+    resource: repo://drizzle.config.ts
+  - id: openwiki-source-8aa1a7b3a159d53ea0b8e43b
+    resource: repo://drizzle/0000_initial_schema.sql
+  - id: openwiki-source-90ebfa8f0780ad60c9b8e7b4
+    resource: repo://drizzle/0001_roster_publish.sql
+  - id: openwiki-source-bd8fabac2edbf3f03779daf7
+    resource: repo://drizzle/0002_mcp_oauth.sql
+  - id: openwiki-source-3a0a7bce5d28ded4e01431f0
+    resource: repo://drizzle/meta/_journal.json
+  - id: openwiki-source-5da1c810fc8e5e61dc507458
+    resource: repo://lib/audit/index.ts
+  - id: openwiki-source-859bdb44208ce88fbb63e426
+    resource: repo://lib/data/queries.ts
+  - id: openwiki-source-56bfd247a389cd772a22dc99
+    resource: repo://lib/db/client.ts
+  - id: openwiki-source-63c211953c469363822ce34c
+    resource: repo://lib/db/schema.test.ts
+  - id: openwiki-source-526feb2334febba699169a23
+    resource: repo://lib/db/schema.ts
+  - id: openwiki-source-9658c9ea36c8ead2548abd02
+    resource: repo://lib/db/seed.test.ts
+  - id: openwiki-source-ff09854afea75be996e259f2
+    resource: repo://lib/db/seed.ts
+  - id: openwiki-source-eba5cebb576e20e03fda59de
+    resource: repo://lib/photos/albums.ts
+  - id: openwiki-source-b901c1c031f33939af127002
+    resource: repo://lib/studio/stories.ts
+generated: { by: "openwiki/0.9.0", at: "2026-12-21T08:16:32.840Z" }
 ---
 
-# Planned data model
+# Data model and migrations
 
-**Consult this page** when writing migrations, the seed script or any query. It is the starting shape from `docs/SPEC.md` §5 ("starting point"), not an implemented schema.
+**Consult this page** before writing a migration, changing the seed, or writing a query that touches more than one table. The schema is implemented in `lib/db/schema.ts` (Drizzle ORM over Postgres) and the committed migrations in `drizzle/` create it. Where this page and the code disagree, the code wins; update this page in the same change.
 
-**Status: planned, not built.** The repository has no database layer yet:
+<!-- openwiki: broken internal link [../architecture/runtime-and-data-access.md] file "../architecture/runtime-and-data-access.md" does not exist. Fix the href or restore the target, then delete this comment. -->
+The database is reached through one `Db` type. With `DATABASE_URL` (or the RDS settings) the app uses `node-postgres`. Without them it creates an in-memory PGlite database, migrates it from `drizzle/`, and seeds it on first use. See [runtime and data access](../architecture/runtime-and-data-access.md) for the wiring.
 
-- `package.json` has no ORM or database dependency, and there are no schema or migration files.
-- `docs/PLAN.md` does not exist. It will record the database and ORM choice: AGENTS.md lists "Postgres with a typed ORM (migrations committed)" as something still to choose and record there.
-- Migrations must be committed once the ORM is chosen.
-- The Phase 1 deliverable is a typed-ORM schema with committed migrations and a seed script that loads `fixtures/fall-2026-snapshot.json` ([SPEC §11](../../docs/SPEC.md), [roadmap](../planning/roadmap-and-decisions.md)).
+## Migration history
 
-`fixtures/fall-2026-snapshot.json` is seed data. `.openwikiignore` excludes it from the wiki, so this page does not describe its contents.
+`drizzle/meta/_journal.json` lists the three migrations in order (dialect `postgresql`, idx 0 to 2): `0000_initial_schema`, `0001_roster_publish`, `0002_mcp_oauth`. The contents below were checked against the SQL files.
+
+| Migration | What it adds |
+|---|---|
+| `0000_initial_schema.sql` | Creates 15 enum types (`CREATE TYPE`), 30 tables, the foreign keys between them, the indexes and unique indexes, and the check constraints on `game`, `photo` and `role_assignment`. It covers the schools and teams, people and Better Auth session tables, roles, schedule, content, followers and alerts, agents and audit tables. |
+| `0001_roster_publish.sql` | One statement: adds a nullable `published_at` timestamptz column to `roster_entry`. Nothing else changes. |
+| `0002_mcp_oauth.sql` | Creates eight OAuth and JWT tables for the MCP authorization server (`jwks`, `oauth_client`, `oauth_resource`, `oauth_client_resource`, `oauth_refresh_token`, `oauth_access_token`, `oauth_consent`, `oauth_client_assertion`) with their foreign keys. It also adds two columns to `agent_connection`: `oauth_client_id` and `last_used_at`. |
+
+The schema test expects exactly these 38 tables, so a migration that drops or renames one fails the test suite (see [tests](#tests-that-guard-the-schema)).
+
+## Migration policy
+
+- **Never edit a committed migration.** `lib/db/schema.ts` says so in its header, and `AGENTS.md` repeats it. A committed file in `drizzle/` is history; a fix is a new migration.
+- **Change the schema in `lib/db/schema.ts`, then run `bun run db:generate`.** That runs `drizzle-kit generate`, which writes a new SQL file and a journal entry. `drizzle.config.ts` points at `./lib/db/schema.ts` and writes to `./drizzle`, and it needs no database connection.
+- **Check `drizzle/meta/_journal.json`** after generating. The new tag must appear as the last entry, and the SQL file must match it.
+- **Apply with `bun run db:migrate`** (`scripts/db-migrate.ts`) against `DATABASE_URL`. The in-memory dev database and the test database migrate themselves from the same folder on creation.
+- **Review the generated SQL**, not just the TypeScript. Check constraints, enum additions and column defaults are written by hand into `schema.ts` and must come through unchanged.
+
+## Schools and teams
+
+| Table | Purpose and notable columns |
+|---|---|
+| `school` | Text primary key (fixture id), unique `slug` used as the URL segment, names, mascot, address, `logo_path`, `social` jsonb, `arbiter_entity_id`. |
+| `school_contact` | Athletics office contacts per school: name, role, `email`, `phone`, sort. Email and phone are stored so the message relay can use them. Public pages never render them; `listSchools` returns only name and role. |
+| `honor` | Titles and figures shown on school pages: sport, figure, title, detail, `featured_on_hub`, sort. |
+| `season` | `school_year` plus `term` (`fall`, `winter`, `spring`), unique together. |
+| `sport` | Name and unique slug. |
+| `team` | School, sport, season, `level` (`varsity`, `jv`, `c_team`, `freshman`), slug, and a `record` jsonb cache of published results. Unique on school, sport, season and level. |
+
+## People and auth
+
+- `person` is Better Auth's user table, renamed. The schema comment says it holds psd401.net accounts only. Google sign-in is restricted to that domain in `lib/auth`.
+- `session`, `account` and `verification` are the other Better Auth tables from `0000`. `session` and `account` cascade on person delete.
+- The `0002` OAuth tables are described in [migration history](#migration-history). They let this app act as the authorization server for coaches' AI assistants. Client, token and consent rows cascade when their person or client is removed.
+
+## Roles
+
+`role_assignment` links a person to one of six roles: `district_ad`, `school_ad`, `secretary`, `head_coach`, `assistant_coach`, `photographer`. It has optional `school_id` and `team_id`, `starts_on`, nullable `ends_on`, and a `source` text column that records where the assignment came from. Access depends on the dates, so an ended assignment stops granting access (see [roles, permissions and privacy](roles-permissions-privacy.md)).
+
+Two check constraints enforce the scope rules:
+
+- `role_assignment_scope`: `school_ad` and `secretary` need a school and no team; `head_coach`, `assistant_coach` and `photographer` need a team. `district_ad` is allowed without either, and the check does not forbid a school or team on it.
+- `role_assignment_dates`: `ends_on` is null or on or after `starts_on`.
+
+## Schedule
+
+| Table | Purpose and notable columns |
+|---|---|
+| `venue` | Name, address, maps URL. |
+| `game` | Team, opponent, `home_away`, `start_date` (Pacific calendar date), `start_time` (nullable), venue, `status`, `score_us` and `score_them`, `is_league` (nullable), `label`, `stream_url`, `ticket_url`, `source` (`fixture` or `arbiter`), `last_synced_at`, `updated_fields` text array. `arbiter_id` is unique and nullable. |
+| `schedule_change` | Game, field, old and new values, `source`, `matched_league_site`, `status` (`pending`, `applied`, `held`), optional `rule_id`, `decided_by` and `decided_at`, `detected_at`. |
+| `rule` | `kind` (`publish`, `media`, `sync`), optional school or team, `settings` jsonb, `updated_by`. |
+
+<!-- openwiki: broken internal link [schedule-and-game-states.md] file "schedule-and-game-states.md" does not exist. Fix the href or restore the target, then delete this comment. -->
+The sync and hold behaviour that uses `schedule_change` is in [schedule sync and alerts](../integrations/schedule-sync-and-alerts.md). The game states the UI shows are in [schedule and game states](schedule-and-game-states.md).
+
+## Content
+
+| Table | Purpose and notable columns |
+|---|---|
+| `story` | School (required), optional team and game, title, unique `slug` per school, summary, body, `status` (`draft`, `published`), author, `drafted_by_agent`, optional `cover_photo_id` (a real foreign key), `published_at`. |
+| `album` | Team (required), optional game, title, `status` (`draft`, `published`, `hidden`), `created_by`, `published_at`. `cover_photo_id` has no foreign key on purpose: photos reference albums, so the link would be circular. |
+| `photo` | Album, `storage_key` (key of the stripped derivative set; the private original is stored separately), `sizes` jsonb, width, height, `taken_at`, `alt_text`, `credit`, `held_reason`, `hidden_reason` (both free text), `uploaded_by`, `published_at`. |
+| `photo_report` | Photo, `reporter_contact`, reason, `status` (`open`, `kept`, `removed`), `decided_by`, `decided_at`. |
+| `feed_post` | Team, `kind` (`photo`, `score`, `note`), body, optional game, author, `published_at`. |
+| `feed_post_photo` | Join table from feed post to photo with a `position`. Primary key on `(post_id, photo_id)`; deleting a post cascades to it. |
+| `roster_entry` | Team, `display_name`, `jersey_number`, `position`, `grade`, `photo_release_opt_out` (default false), `published_at`. |
+| `document` | School, optional team, title, kind, `url` or `storage_key`, `published_at`. |
+| `sponsor` | School, optional team, name, url, `logo_key`, sort, `active`. |
+| `coach_note` | Team, author, body, `published_at`. |
+
+<!-- openwiki: broken internal link [team-content-and-feed.md] file "team-content-and-feed.md" does not exist. Fix the href or restore the target, then delete this comment. -->
+`roster_entry` is deliberately narrow. It has no contact, medical or eligibility columns, and the schema test checks its column list. The schema's own comment cites the district's directory-information rules and the student-privacy rule in `AGENTS.md`. Public team pages read only published roster entries and their directory fields (see [team content and feed](team-content-and-feed.md)).
+
+Roster jersey numbers, position and grade are present as columns, but [open question 4](../../docs/QUESTIONS.md) still asks whether rosters carry jersey numbers and where photo-release opt-outs live. Treat those columns as provisional until the answer is recorded.
+
+## Followers and alerts
+
+- `follower` holds a contact (`contact_kind` is `sms` or `email`, plus `contact_value`), `verified_at`, `wants_changes` (default true), `wants_finals` (default false), and `stopped_at`. Contact kind and value are unique together.
+- `follower_team` is the join table for the teams a follower chose. Its primary key is `(follower_id, team_id)`, and deleting a follower cascades to it. The SPEC's `teams[]` array is modelled as this table, not as an array column.
+- `alert_message` records each outgoing message: follower, `channel` (`sms` or `email`), `kind` (`change`, `final`, `album`), optional game, body, `status` (`queued`, `sent`, `failed`), `sent_at`, `provider_id`. It is indexed on status, which is how the outbox finds queued rows.
+
+## Agents and audit
+
+- `agent_connection` records the person, the client name, the optional `oauth_client_id` for MCP connections, `scopes`, `expires_at`, `revoked_at` and `last_used_at`. Connections cascade when their person is deleted.
+- `audit_log` records `actor_person_id`, an optional `agent_connection_id`, `verb`, `object_type`, `object_id`, optional school and team, `before` and `after` jsonb snapshots, `undo_until`, `undone_by` and `undone_at`. The object is referenced by type and id, not by a foreign key, so it can point at any of the undoable tables.
+
+The schema comment calls the table append-only, and only the undo columns are ever updated. That is a convention; the database does not enforce it.
 
 ## Entity relationships
 
 ```mermaid
 erDiagram
   School ||--o{ Team : has
-  Season ||--o{ Team : in
-  Sport ||--o{ Team : of
-  Person ||--o{ RoleAssignment : holds
   Team ||--o{ Game : plays
-  Game ||--o{ ScheduleChange : "diffs from sync"
-  Team ||--o{ Story : has
+  School |o--o{ RoleAssignment : "school roles"
+  Team |o--o{ RoleAssignment : "team roles"
+  School ||--o{ Story : publishes
+  Team |o--o{ Story : "team story"
   Game |o--o{ Story : "optionally covers"
   Team ||--o{ Album : has
   Game |o--o{ Album : "optionally covers"
   Album ||--o{ Photo : contains
-  Photo ||--o{ PhotoReport : "reported via"
   Team ||--o{ FeedPost : has
-  Team ||--o{ RosterEntry : lists
+  Photo }o--o{ FeedPost : "shown in"
+  Team }o--o{ Follower : "followed through follower_team"
   Follower ||--o{ AlertMessage : receives
-  Person ||--o{ AgentConnection : authorises
-  Person ||--o{ AuditLog : acts
+  Game |o--o{ AlertMessage : "optionally about"
+  Team |o--o{ AuditLog : scopes
 ```
 
-Planned from SPEC §5: relationships are inferred from the field references in that section, and none of them exists in code yet. `Follower.teams[]` and `FeedPost.photos[]` are array fields in the spec, not join tables.
+The diagram shows the core entities only; the join tables and the `person` and `agent_connection` tables are left out. Many-to-many links are drawn as `}o--o{`. The relationship from `Photo` to `FeedPost` is the `feed_post_photo` join table.
 
-## Entities and notable fields
+## Enum values
 
-| Entity | Notable fields / meaning |
+| Enum | Values |
 |---|---|
-| `School` | name, mascot, path (`ghh`/`phs`), colors, logo, address, contacts |
-| `Season` | fall, winter or spring, plus school year |
-| `Sport`, `Team` | Team has school, sport, level, season, slug and a record cache |
-| `Person`, `RoleAssignment` | Person is a Google account. RoleAssignment holds role, optional school and team, and `starts`/`ends`. Access ends when the assignment ends ([roles](roles-permissions-privacy.md)). |
-| `Game` | `arbiter_id`, team, opponent, home/away, `start_at`, venue, status, scores, `is_league`, `stream_url` (NFHS), `ticket_url` (GoFan), `last_synced_at`, `updated_fields[]`, `updated_at` |
-| `ScheduleChange` | game, field, old, new, source, `matched_league_site`, status, rule, decided_by, decided_at ([sync rules](../integrations/schedule-sync-and-alerts.md)) |
-| `Story` | team, optional game, title, body, status, author, `drafted_by_agent`, `published_at` |
-| `Album` | team, optional game, title, cover photo, status |
-| `Photo` | album, `storage_key`, sizes, width, height, `taken_at`, `alt_text`, credit, `held_reason`, `hidden_reason`, uploaded_by ([photos](photos.md)) |
-| `PhotoReport` | photo, reporter contact, reason, status, decided_by |
-| `FeedPost` | team, kind (photo, score or note), body, `photos[]`, optional game, author |
-| `Follower` | contact, verified, `teams[]`, `wants_changes`, `wants_finals` |
-| `AlertMessage` | follower, channel, kind, body, `sent_at`, `provider_id` ([alerts](../integrations/schedule-sync-and-alerts.md#alerts)) |
-| `RosterEntry` | team link, directory-information display name, `photo_release_opt_out`. SPEC §5 lists more roster columns, but whether rosters carry jersey numbers is still open ([questions #4](../../docs/QUESTIONS.md)), so confirm before modelling any column beyond these. |
-| `AgentConnection` | person, client, scopes, created, expires ([MCP](../integrations/mcp-server-and-agents.md)) |
-| `AuditLog` | actor (a person, or an agent acting as a person), verb, object, scope, before/after, `undo_until`, `undone_by` |
-| `Rule` | kind, scope, settings, for publishing and media rules |
-| `Document`, `Sponsor`, `CoachNote` | Listed in SPEC §5 without fields |
+| `term` | `fall`, `winter`, `spring` |
+| `team_level` | `varsity`, `jv`, `c_team`, `freshman` |
+| `role` | `district_ad`, `school_ad`, `secretary`, `head_coach`, `assistant_coach`, `photographer` |
+| `home_away` | `home`, `away`, `neutral` |
+| `game_status` | `scheduled`, `live`, `final`, `postponed`, `cancelled` |
+| `data_source` | `fixture`, `arbiter` |
+| `schedule_change_status` | `pending`, `applied`, `held` |
+| `story_status` | `draft`, `published` |
+| `album_status` | `draft`, `published`, `hidden` |
+| `photo_report_status` | `open`, `kept`, `removed` |
+| `feed_post_kind` | `photo`, `score`, `note` |
+| `alert_channel` | `sms`, `email` |
+| `alert_kind` | `change`, `final`, `album` |
+| `alert_status` | `queued`, `sent`, `failed` |
+| `rule_kind` | `publish`, `media`, `sync` |
 
-## Status and lifecycle fields
+Enum values are database-level. Adding a value is a schema change and needs its own migration. The `game_status` enum rejects unknown values; the schema test checks that.
 
-Only the values named in SPEC §5 and §6 are listed. Other status fields are not enumerated yet.
+## Key constraints
 
-| Entity.field | Values or meaning | Source |
-|---|---|---|
-| `ScheduleChange.status` | `pending`, `applied`, `held` | SPEC §5 |
-| `Story.status` | `draft`, `published`; agents create drafts and people publish | SPEC §5, §8 |
-| `FeedPost.kind` | `photo`, `score`, `note` | SPEC §5 |
-| `Photo.held_reason` | Set when a photo is held, for example on a jersey-number match to an opted-out roster entry (SPEC §7 names no value list) | SPEC §7 |
-| `Photo.hidden_reason` | Set when a family report hides a photo immediately | SPEC §7 |
-| `Game.status`, `Album.status`, `PhotoReport.status` | Named in SPEC §5 without values. The UI shows Live, Tonight, Final and Updated states for games (SPEC §4). | SPEC §4, §5 |
-| `Game.updated_fields[]`, `Game.last_synced_at` | Sync metadata behind the "Updated" tag | SPEC §3, §5 |
+- **Game scores come in pairs.** `game_scores_pair` requires both scores or neither. `game_scores_nonnegative` rejects negative scores. `game_final_has_score` requires a score on any game marked `final`.
+- **Published photos need a description.** `photo_published_has_alt` allows a photo to have a `published_at` only when `alt_text` is non-blank after trimming. A draft photo can have no description.
+- **Role scope and dates** are checked as described under [roles](#roles).
+- **Uniqueness.** `team` is unique on school, sport, season and level. `season` is unique on school year and term. `story` slug is unique per school. `game.arbiter_id`, `follower` contact, `person.email`, and `oauth_client.client_id` are unique.
+- **Cascades.** Deleting a person removes their sessions, accounts, role assignments, agent connections and OAuth rows. Deleting a follower removes its team links. Deleting a feed post removes its photo links. Other foreign keys are `no action`, so deleting a referenced team, game or photo fails while rows still point at it.
 
-## Invariants the schema must support
+## Nullable by design
 
-- **Arbiter is the source of truth.** `Game.arbiter_id` links rows to Arbiter. The platform never writes to Arbiter, and unknown values are shown as unknown ([AGENTS.md](../../AGENTS.md)). Phases 1–2 seed from fixtures so the public sites work before Arbiter access is confirmed.
-- **Sync holds are recorded as `ScheduleChange` rows.** A change within 2 hours of game time is held for a person. JV and C-team changes can publish automatically. A change the league site confirms publishes automatically, and any other change is held. Held changes stay `held` until a person decides ([sync rules](../integrations/schedule-sync-and-alerts.md)).
-- **Every mutation is audited.** Each change, and each MCP tool call, writes an `AuditLog` row. Changes get an undo window, 30 minutes by default. Agents propose and people publish ([roles](roles-permissions-privacy.md)).
-- **Agents never exceed the person who connected them.** `AgentConnection` records the scopes and expiry that bound each agent.
-- **Photos.** `Photo.alt_text` is required before publishing. EXIF and location data is stripped before anything is stored publicly, and originals stay private. Photos showing jersey numbers that match an opted-out `RosterEntry` are held. Face recognition is never used ([photos](photos.md)).
-- **Student data.** `RosterEntry` holds directory-information name fields and `photo_release_opt_out` only. The schema must never store or return student contact, medical or eligibility data, including through MCP. No student records belong in migrations, seeds, tests or logs ([AGENTS.md](../../AGENTS.md)).
+Some fields are null on purpose because the source does not say. The UI shows them as unknown; it does not guess.
+
+- `game.start_time` is null when the source does not list a time. The schema comment says "Pacific wall-clock time; null when the source doesn't list one."
+- `game.is_league` is null when the source does not say whether a game is a league game.
+- `game.stream_url`, `game.ticket_url`, and `venue` for away games stay null until a source provides them. The seed does not write them.
+
+`listGames` passes these values through unchanged, and the seed tests assert that a game with an unknown start time or league flag stays null.
+
+## Seed
+
+`lib/db/seed.ts` loads the two fixture files into the database. Their contents are excluded from the wiki by `.openwikiignore`, and this page describes only the mapping rules.
+
+- **Runs only on an empty database.** `seedFromFixtures` returns `{ seeded: false }` without writing if any school row exists. It runs inside one transaction. The in-memory dev database calls it on first use; `bun run db:seed` (`scripts/seed.ts`) calls it against `DATABASE_URL` after migrations.
+- **Schools.** The school id comes from the fixture id, and the slug is the fixture path without its leading slash. The logo path is rewritten under `/logos/`. The Arbiter entity id comes from the content file.
+- **Seasons.** One season row per term is created for the school year of the snapshot's as-of date. The school year starts in July.
+- **Teams.** A varsity team is created for each school, sport and season in the fixture's sport lists. Each game attaches to a team by school, sport slug and level. One fixture sport name is aliased to the sport name the school uses.
+- **Games.** All fixture games belong to the fall term. A game with a score is `final`, a game whose note says it is in progress is `live`, and every other game is `scheduled`. A score written as us-then-them is split into `score_us` and `score_them`. Source is `fixture`.
+- **Venues.** Home games get the school's home venue. Away games get no venue.
+- **Honors.** Honors come from the content file, in order.
+
+The seed writes no ticket links, stream links or away venues, because the fixtures do not contain them. [Decision 15](../../docs/DECISIONS.md) says missing data shows as missing.
+
+## Tests that guard the schema
+
+- `lib/db/schema.test.ts` runs against a fresh PGlite database. It asserts the exact table list, the role scope and date checks, the team uniqueness, the game checks, the photo description check, and the roster column list.
+- `lib/db/seed.test.ts` checks that the seed loads every game, splits scores, keeps unknown values null, creates each season's teams, and does nothing on a second run.
+
+Run them with `bun run test` (the package script), not bare `bun test`.
 
 ## Change guidance
 
-- Choose the ORM and record it in `docs/PLAN.md` first, then commit migrations with the schema. Update [planned architecture](../architecture/planned-architecture.md) when that happens.
-- Seed only public schedule, record and school facts. Do not carry student data into seeds or test data.
-- Test persistence of permission rules and of `ScheduleChange` states before wiring any UI. Permissions, sync rules and photo holds are test-first work ([roles](roles-permissions-privacy.md)).
-- Open questions that affect this model: Arbiter access and which entity ID is which school ([question #1](../../docs/QUESTIONS.md)), the source of coaching assignments that feed `RoleAssignment` (question #5), and where photo-release opt-outs live and whether rosters carry jersey numbers (question #4).
+- **Add a column or table:** edit `lib/db/schema.ts`, run `bun run db:generate`, review the new SQL, check the journal entry, and add or update the schema test. Do not touch a committed migration.
+- **Change a constraint or enum:** the same path. Enum changes and check changes go in a new migration with the data change they need.
+- **Roster columns:** do not add contact, medical or eligibility columns. Any new roster column needs the open questions answered first.
+- **Public data:** school contacts' email and phone stay out of public queries. Any new public query must select only the columns it renders.
+- **Seed changes:** keep the seed idempotent and public. Do not carry student data into seeds, fixtures used by tests, or migrations.
+- **Test first** for permissions, schedule-change states and photo holds, per [roles](roles-permissions-privacy.md).
+<!-- openwiki: broken internal link [../architecture/planned-architecture.md] file "../architecture/planned-architecture.md" does not exist. Fix the href or restore the target, then delete this comment. -->
+- **Choose the ORM and database before the first migration** (already done here: Drizzle over Postgres). Update [planned architecture](../architecture/planned-architecture.md) if the stack changes.
+
+## Open questions
+
+- Whether rosters carry jersey numbers and where photo-release opt-outs live ([question 4](../../docs/QUESTIONS.md)).
+- Arbiter access and which entity id belongs to which school ([question 1](../../docs/QUESTIONS.md)).
+- The source of coaching assignments that feed `role_assignment` ([question 5](../../docs/QUESTIONS.md)).

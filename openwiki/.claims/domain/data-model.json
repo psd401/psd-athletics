@@ -1,32 +1,40 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:2a4f0e799598c73eae7ac1238d898fa4b0c91e4de8953e4b58c81cdd2ec4f682",
+  "pageVersion": "sha256:8bd8a610d1f1dfca7e1c038d37678a53780023a3fb5887e52049d141c8fbe328",
   "claims": [
     {
       "id": "claim_bad7fe2911ee42ffa73a194e9d843f81",
-      "statement": "The repository has no database layer yet: package.json lists no ORM or database dependency, there are no schema or migration files, and docs/PLAN.md does not exist, so the data model is planned rather than implemented.",
+      "statement": "The Drizzle schema in lib/db/schema.ts is implemented: it defines 38 Postgres tables and 15 enum types, and the three committed migrations in drizzle/ create them.",
       "evidence": [
         {
-          "resource": "repo://docs/KICKOFF.md#L12-L12",
-          "version": "repo-lines-v1:sha256:fd2199ab80c6ac61040769843b2ce377040cd330d8543bbd215c34ed4e6e63fb:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZmQyMTk5YWI4MGM2YWM2MTA0MDc2OTg0M2IyY2UzNzcwNDBjZDMzMGQ4NTQzYmJkMjE1YzM0ZWQ0ZTZlNjNmYiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZmQyMTk5YWI4MGM2YWM2MTA0MDc2OTg0M2IyY2UzNzcwNDBjZDMzMGQ4NTQzYmJkMjE1YzM0ZWQ0ZTZlNjNmYiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNWFhMmQ0MzYwMjA1YjczNDg3ZDNjOTJkZTgzMTg5ZjJjZWQ4NTVmZjdkMTQwOWRhZDY5NmU4YzYyZTZmM2RiMCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiN2E1MzAzYWZiOTZjYjYyMDFjMWRlZWIwZDI1NmQ0MzE4ZDkxYjA3ODM4ZmJlN2NiMmI0M2I1YzZkYTJmZTZjYSJ9"
+          "resource": "repo://drizzle/meta/_journal.json",
+          "version": "repo-file-v1:sha256:7bd08bf329290424f2f1d9844fae39ffd3e6f3dbbf13cf070c5cf9b734ce9f19"
         },
         {
-          "resource": "repo://package.json",
-          "version": "repo-file-v1:sha256:12cbb51a4521e7e8c9aa2e00050ace987f4849098c2406c3a94047fc30316d59"
+          "resource": "repo://lib/db/schema.test.ts",
+          "version": "repo-file-v1:sha256:d7ab48c7573c3fe6a927092d6453340f825d6107cd4756ef1635d08264cf42ab"
+        },
+        {
+          "resource": "repo://lib/db/schema.ts",
+          "version": "repo-file-v1:sha256:68c47740c76af232ded33c499c515eb7bfd2fc79995a1747bd8b3f9c0c841e6e"
         }
       ]
     },
     {
       "id": "claim_b902ddece1f24a7b93bb71c6ce1dbbc3",
-      "statement": "The database and typed-ORM choice (Postgres with committed migrations) is still pending and is to be recorded in docs/PLAN.md; migrations must be committed once the ORM is chosen.",
+      "statement": "The database is Postgres accessed through Drizzle ORM, with SQL migrations committed in drizzle/; when DATABASE_URL is unset the app uses an in-memory PGlite database that it migrates itself on creation.",
       "evidence": [
         {
           "resource": "repo://AGENTS.md#L23-L23",
-          "version": "repo-lines-v1:sha256:5ba64d7a4f5384e6b067eba39564c59ee7ac4f15b82e4b59f4ad235314d42e86:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNWJhNjRkN2E0ZjUzODRlNmIwNjdlYmEzOTU2NGM1OWVlN2FjNGYxNWI4MmU0YjU5ZjRhZDIzNTMxNGQ0MmU4NiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNWJhNjRkN2E0ZjUzODRlNmIwNjdlYmEzOTU2NGM1OWVlN2FjNGYxNWI4MmU0YjU5ZjRhZDIzNTMxNGQ0MmU4NiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOTQ1OWNhYzA2OWYzMzdkZWMxMmE1ZmFmZWU0ZTlkNGE0ZjM3MTVmOTA0ZTQ3NTkxYzFjMGM4YTZlYjM4MjgxYiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOWE2ZTg4Yzg4MTQ2Mjk1NzIxNDhmY2U5NTQ4OTU1OGYwZDY5M2I5YzFlNTlhZjYwZTczNTFhYzAxN2JjZDg3MiJ9"
+          "version": "repo-lines-v1:sha256:fa3533f995d710e3a3002876cd9dab21e4527d1e92c84ccdacbe359b42b8ff49:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZmEzNTMzZjk5NWQ3MTBlM2EzMDAyODc2Y2Q5ZGFiMjFlNDUyN2QxZTkyYzg0Y2NkYWNiZTM1OWI0MmI4ZmY0OSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZmEzNTMzZjk5NWQ3MTBlM2EzMDAyODc2Y2Q5ZGFiMjFlNDUyN2QxZTkyYzg0Y2NkYWNiZTM1OWI0MmI4ZmY0OSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNzI4MzNiZjU3ZTkwMTVhZmFiNmJkZTRhYjE0NWE1ZjAwY2ZkNzE4NmMyZjEyYWY5M2U5MzM5YjhkMTg1NjY4MCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYTA2MDBhZjgxMzQ4MWMyNTJiNGRhYzlmNjBmOTFjYjZmZTUyMjU3NjQxZmUxZGUwNWE4M2Q0YjE1ZGEzNTdkZiJ9"
         },
         {
-          "resource": "repo://docs/KICKOFF.md#L12-L12",
-          "version": "repo-lines-v1:sha256:fd2199ab80c6ac61040769843b2ce377040cd330d8543bbd215c34ed4e6e63fb:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZmQyMTk5YWI4MGM2YWM2MTA0MDc2OTg0M2IyY2UzNzcwNDBjZDMzMGQ4NTQzYmJkMjE1YzM0ZWQ0ZTZlNjNmYiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZmQyMTk5YWI4MGM2YWM2MTA0MDc2OTg0M2IyY2UzNzcwNDBjZDMzMGQ4NTQzYmJkMjE1YzM0ZWQ0ZTZlNjNmYiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNWFhMmQ0MzYwMjA1YjczNDg3ZDNjOTJkZTgzMTg5ZjJjZWQ4NTVmZjdkMTQwOWRhZDY5NmU4YzYyZTZmM2RiMCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiN2E1MzAzYWZiOTZjYjYyMDFjMWRlZWIwZDI1NmQ0MzE4ZDkxYjA3ODM4ZmJlN2NiMmI0M2I1YzZkYTJmZTZjYSJ9"
+          "resource": "repo://drizzle.config.ts",
+          "version": "repo-file-v1:sha256:f7f55ab1c57760c08bb3d2165a5a024731d9eb83d0c8371cf63126b15629ffb8"
+        },
+        {
+          "resource": "repo://lib/db/client.ts",
+          "version": "repo-file-v1:sha256:972eac6f4476395de0bec8e268eed02d5a0588f5bfe4407564e033c8eef25fd7"
         }
       ]
     },
@@ -45,16 +53,6 @@
       ]
     },
     {
-      "id": "claim_2e6e105041c442d4833ae9668df0f0b6",
-      "statement": "The entity list is the starting point in SPEC section 5; the ER relationships are inferred from its field references, and Follower.teams[] and FeedPost.photos[] are array fields rather than join tables.",
-      "evidence": [
-        {
-          "resource": "repo://docs/SPEC.md#L92-L111",
-          "version": "repo-lines-v1:sha256:91b4cfe59571295f2fa4b47b582406f8e41ef4147458279ec5d4dc6259695995:eyJzZWxlY3RlZExpbmVDb3VudCI6MjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE0ZTUwM2U4ODc5MDU5ZWU1NWJlOGQ5YjY4NjkzMTA1ZmFkNDAzNTk1OTg5NDlhMWU2ZTVkNmVhMzViMDcyMjciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFiNDQ3Y2FkZjJhZTlmMjhlZThiYzc4YTk3MTI4ZDQyYWU0YTdjZDRmZjAwYmExNWM4ZTQ5NjZhOTA2ZjkyY2IiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjNlNTQyMjgyNzdiN2EzMjA5OWM0ZjMwZTE0YjE1OThmNGM0YTRlNmZlOGY1MDhlM2EzMjE4ODkwNDhjMmMxNGEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjE3NjhlYWU3NmU0NjBmZWM5YWE3OTg1NDM5ZjI5MjgzZjNhNjY3YjEyYWEzY2UwNzUyODZkNzRmY2U1ZmVhZjMifQ"
-        }
-      ]
-    },
-    {
       "id": "claim_715a996f1a93428b8ad954e019a1232f",
       "statement": "fixtures/ is excluded from the generated wiki by .openwikiignore, so the data model page does not describe the seed snapshot's contents.",
       "evidence": [
@@ -69,11 +67,11 @@
       "statement": "Game rows carry an arbiter_id; Arbiter is the source of truth and the platform never writes to it, while Phases 1-2 run on seed fixtures instead of Arbiter data.",
       "evidence": [
         {
-          "resource": "repo://AGENTS.md#L54-L54",
+          "resource": "repo://AGENTS.md#L63-L63",
           "version": "repo-lines-v1:sha256:e6e653b40e7626aac97554f53430b72d0433d4b3ed0c2104aa12d201cfcb1e7c:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZTZlNjUzYjQwZTc2MjZhYWM5NzU1NGY1MzQzMGI3MmQwNDMzZDRiM2VkMGMyMTA0YWExMmQyMDFjZmNiMWU3YyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZTZlNjUzYjQwZTc2MjZhYWM5NzU1NGY1MzQzMGI3MmQwNDMzZDRiM2VkMGMyMTA0YWExMmQyMDFjZmNiMWU3YyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMzBjNDIzMmJjMWY2ZTc0YzRkNTgxZjk2YTU0YjdmYTA2ZDc5YTQ2N2I3YzAwNDczYTIxNzJhOTAxNjMzMDljMyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYzY0ZDZkYWRiNTM2YjQyYzMzYWFjYzFkMmVlMTE3ZDg0NzIyYTIwOWEwNDk3MmYwNTI2YmEyODllOGFmZTY0ZCJ9"
         },
         {
-          "resource": "repo://AGENTS.md#L74-L74",
+          "resource": "repo://AGENTS.md#L83-L83",
           "version": "repo-lines-v1:sha256:922a2f3eb3f4dea79c7b8853b5a99f5cb64c1d5dd653a543b2e5a983cb52fd85:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOTIyYTJmM2ViM2Y0ZGVhNzljN2I4ODUzYjVhOTlmNWNiNjRjMWQ1ZGQ2NTNhNTQzYjJlNWE5ODNjYjUyZmQ4NSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOTIyYTJmM2ViM2Y0ZGVhNzljN2I4ODUzYjVhOTlmNWNiNjRjMWQ1ZGQ2NTNhNTQzYjJlNWE5ODNjYjUyZmQ4NSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNDI5YmM4ZGQzNGRjYzJlMDc4Y2Y2OGZiNmMxODFiOTk1ZmY4ZDQ5ZGY1YTFmNjVlODEwN2MyZGZlYTAxMDMzNiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZWZmN2FjNGFlNzQyNWI2MzNiZjA1ZGVjNTRlZTU3ZDY3MmZmMjIyMmUyYWFkNGRmZDRmN2NkNzM4OWE5MWJiNCJ9"
         },
         {
@@ -115,7 +113,7 @@
       "statement": "A Photo must have alt_text before it can be published; EXIF and location data are stripped before anything is stored publicly, and original files stay private.",
       "evidence": [
         {
-          "resource": "repo://AGENTS.md#L55-L55",
+          "resource": "repo://AGENTS.md#L64-L64",
           "version": "repo-lines-v1:sha256:7c98f507dc51dcdd294d5f0bd89b4c418997d54649a0e0a7e0e30a7ea1657d60:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiN2M5OGY1MDdkYzUxZGNkZDI5NGQ1ZjBiZDg5YjRjNDE4OTk3ZDU0NjQ5YTBlMGE3ZTBlMzBhN2VhMTY1N2Q2MCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiN2M5OGY1MDdkYzUxZGNkZDI5NGQ1ZjBiZDg5YjRjNDE4OTk3ZDU0NjQ5YTBlMGE3ZTBlMzBhN2VhMTY1N2Q2MCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiODIzMzgwMzBlMDM1NTQwNWJmZGVmNjU1NmE2Yjc3YTU2NjViNjgxZDg4OTJkZThhNDdiNTczZDY0M2Y4ZTYwZCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMDA0NTM2YjgxYjYyNGI0MmVkZDExNmJkZDliZDBlMGQ2MzcwMTVjOGNlMzk3MjBjYTJlN2UyNDg5MGJkMDg4OSJ9"
         },
         {
@@ -147,7 +145,7 @@
       "statement": "RosterEntry stores only directory-information name fields and photo_release_opt_out; the schema must not store student contact, medical or eligibility data, and no student records belong in migrations, seeds, tests or logs.",
       "evidence": [
         {
-          "resource": "repo://AGENTS.md#L55-L55",
+          "resource": "repo://AGENTS.md#L64-L64",
           "version": "repo-lines-v1:sha256:7c98f507dc51dcdd294d5f0bd89b4c418997d54649a0e0a7e0e30a7ea1657d60:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiN2M5OGY1MDdkYzUxZGNkZDI5NGQ1ZjBiZDg5YjRjNDE4OTk3ZDU0NjQ5YTBlMGE3ZTBlMzBhN2VhMTY1N2Q2MCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiN2M5OGY1MDdkYzUxZGNkZDI5NGQ1ZjBiZDg5YjRjNDE4OTk3ZDU0NjQ5YTBlMGE3ZTBlMzBhN2VhMTY1N2Q2MCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiODIzMzgwMzBlMDM1NTQwNWJmZGVmNjU1NmE2Yjc3YTU2NjViNjgxZDg4OTJkZThhNDdiNTczZDY0M2Y4ZTYwZCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMDA0NTM2YjgxYjYyNGI0MmVkZDExNmJkZDliZDBlMGQ2MzcwMTVjOGNlMzk3MjBjYTJlN2UyNDg5MGJkMDg4OSJ9"
         },
         {
@@ -158,15 +156,19 @@
     },
     {
       "id": "claim_6196b1c3b8e64e979a03f68e703a0813",
-      "statement": "Whether rosters carry jersey numbers and where photo-release opt-outs live are open questions (QUESTIONS #4), and SPEC section 5 lists more roster columns than this model commits to.",
+      "statement": "roster_entry includes jersey_number, position and grade columns, which SPEC section 5 lists, but docs/QUESTIONS.md item 4 still lists whether rosters carry jersey numbers and where photo-release opt-outs live as open, so those columns are provisional.",
       "evidence": [
         {
           "resource": "repo://docs/QUESTIONS.md#L12-L12",
-          "version": "repo-lines-v1:sha256:772c1d6c594c3aa5e81138437c4546313150f26fd38007bc21d01dac7502fab5:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNzcyYzFkNmM1OTRjM2FhNWU4MTEzODQzN2M0NTQ2MzEzMTUwZjI2ZmQzODAwN2JjMjFkMDFkYWM3NTAyZmFiNSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNzcyYzFkNmM1OTRjM2FhNWU4MTEzODQzN2M0NTQ2MzEzMTUwZjI2ZmQzODAwN2JjMjFkMDFkYWM3NTAyZmFiNSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZDRhMDEzNjQzNDc5ZTdiYzBhYmIwNGJmNTk2NDM5N2EwMDI1MzdiMzk5MGYwOTE2YTQwNTQ1YTJhNWI0NDYxOCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOGNhY2RhM2E1ZTAzOTcxZTQwMzRlYWEwYmQ5YmQ2ZGQ0ZTdmOGNiYTU1ZjZiMmVhNGI4MmFiYzE5MzRmOTU4OCJ9"
+          "version": "repo-lines-v1:sha256:28f64bef2efe737c911ae9cbdad4b10c1e0b67686472c4efbc257f79328bc5da:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMjhmNjRiZWYyZWZlNzM3YzkxMWFlOWNiZGFkNGIxMGMxZTBiNjc2ODY0NzJjNGVmYmMyNTdmNzkzMjhiYzVkYSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMjhmNjRiZWYyZWZlNzM3YzkxMWFlOWNiZGFkNGIxMGMxZTBiNjc2ODY0NzJjNGVmYmMyNTdmNzkzMjhiYzVkYSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNTcwMDAwZjg3YzllYWQ1ZjgwNjYwZmU1ZWUzNjk3NTRkOWE0ZmUxOWNkMGFjNjhkMTAzNTE5Yzc1NjA1ZDE2ZCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOGNhY2RhM2E1ZTAzOTcxZTQwMzRlYWEwYmQ5YmQ2ZGQ0ZTdmOGNiYTU1ZjZiMmVhNGI4MmFiYzE5MzRmOTU4OCJ9"
         },
         {
-          "resource": "repo://docs/SPEC.md#L92-L111",
-          "version": "repo-lines-v1:sha256:91b4cfe59571295f2fa4b47b582406f8e41ef4147458279ec5d4dc6259695995:eyJzZWxlY3RlZExpbmVDb3VudCI6MjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE0ZTUwM2U4ODc5MDU5ZWU1NWJlOGQ5YjY4NjkzMTA1ZmFkNDAzNTk1OTg5NDlhMWU2ZTVkNmVhMzViMDcyMjciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFiNDQ3Y2FkZjJhZTlmMjhlZThiYzc4YTk3MTI4ZDQyYWU0YTdjZDRmZjAwYmExNWM4ZTQ5NjZhOTA2ZjkyY2IiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjNlNTQyMjgyNzdiN2EzMjA5OWM0ZjMwZTE0YjE1OThmNGM0YTRlNmZlOGY1MDhlM2EzMjE4ODkwNDhjMmMxNGEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjE3NjhlYWU3NmU0NjBmZWM5YWE3OTg1NDM5ZjI5MjgzZjNhNjY3YjEyYWEzY2UwNzUyODZkNzRmY2U1ZmVhZjMifQ"
+          "resource": "repo://docs/SPEC.md#L107-L107",
+          "version": "repo-lines-v1:sha256:e66f5c2f0a5d7e16724609113df094b0ba5a13149f2659ddf9db48cc851e1931:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZTY2ZjVjMmYwYTVkN2UxNjcyNDYwOTExM2RmMDk0YjBiYTVhMTMxNDlmMjY1OWRkZjlkYjQ4Y2M4NTFlMTkzMSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZTY2ZjVjMmYwYTVkN2UxNjcyNDYwOTExM2RmMDk0YjBiYTVhMTMxNDlmMjY1OWRkZjlkYjQ4Y2M4NTFlMTkzMSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNzNmNTY4OGRhNDEwNDYwNDM4MjA4MzcyNjAwMTg3Y2IyZWI3NjM3Zjc1NjUxNWY2NTU3MTNiMTJlOTM1MzBhYyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiY2JjNjU4Nzc3NTA4MWE4NjZjZDkwNDRhYmFmOTRiMTM0ZDQ4MWQ0YzUyZDJkZWMyOTM4NzEzYzIwMGJjNTRkYyJ9"
+        },
+        {
+          "resource": "repo://lib/db/schema.ts",
+          "version": "repo-file-v1:sha256:68c47740c76af232ded33c499c515eb7bfd2fc79995a1747bd8b3f9c0c841e6e"
         }
       ]
     },
@@ -186,19 +188,19 @@
     },
     {
       "id": "claim_3406f2a092f44aeaad5bf41db89c60c5",
-      "statement": "Every tool call writes an AuditLog row, and changes get an undo window of 30 minutes by default; AuditLog records actor, verb, object, scope, before/after, undo_until and undone_by.",
+      "statement": "Content and people writes (stories, albums, photos, roster entries, role assignments, feed posts, documents, sponsors and coach notes) record an AuditLog row through recordChange with an undo_until set 30 minutes ahead by default (UNDO_MINUTES), and undoChange limits undo to the original actor or a person with content.takedown permission.",
       "evidence": [
         {
-          "resource": "repo://AGENTS.md#L53-L53",
-          "version": "repo-lines-v1:sha256:4a456291064cd742f2f713bf2fb057d43654a3e4533660b5e6fd7980fcea989f:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNGE0NTYyOTEwNjRjZDc0MmYyZjcxM2JmMmZiMDU3ZDQzNjU0YTNlNDUzMzY2MGI1ZTZmZDc5ODBmY2VhOTg5ZiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNGE0NTYyOTEwNjRjZDc0MmYyZjcxM2JmMmZiMDU3ZDQzNjU0YTNlNDUzMzY2MGI1ZTZmZDc5ODBmY2VhOTg5ZiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiODNmMTJiZWVhNjI0Mzg2YjZkMzcwNjFhOWFkNjU5YTM3ZmFjMGE3MWE4MmZlNWYwNmFiNmRiNGZmMzRjYzY1NiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMDdjMzk5MTJiNzJiOWY3N2M2NDRhYjU4NGQ5NDdiMDlhMTllNjQyYjJjNGE3OTE0ODljNTk4ZjI1OWYzNjEzYiJ9"
+          "resource": "repo://lib/audit/index.ts",
+          "version": "repo-file-v1:sha256:6a6e0be6fc7cf3a47561229cb80a0ece23bd90c035e386769827e2ae5f7088d7"
         },
         {
-          "resource": "repo://docs/SPEC.md#L172-L172",
-          "version": "repo-lines-v1:sha256:38936c0f58b2c85b254e3abd3b05eaa396134ae82104be69da95b0bc4caa33ae:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMzg5MzZjMGY1OGIyYzg1YjI1NGUzYWJkM2IwNWVhYTM5NjEzNGFlODIxMDRiZTY5ZGE5NWIwYmM0Y2FhMzNhZSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMzg5MzZjMGY1OGIyYzg1YjI1NGUzYWJkM2IwNWVhYTM5NjEzNGFlODIxMDRiZTY5ZGE5NWIwYmM0Y2FhMzNhZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMDRmZDc5MDIzYmE3NWU4ODdkNWJkMGEzYWRlMzBkNDNhYjcwNDNkMDFlODMwNmU0NDBmOTQyMWYzNTIwMmM2MCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMWQyZDQyZTg1MjdkMDkzYjQ2MTM0YjgxMTVkN2NiOTEwOTMyZTI3OGRjZTQxZmQ5YzYxOGNmZmUwYTAyMWZiNyJ9"
+          "resource": "repo://lib/photos/albums.ts#L65-L65",
+          "version": "repo-lines-v1:sha256:467935a4418fb3900f3ac31d1079b638b3cd72c09b93db392329dbf2ad412413:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNDY3OTM1YTQ0MThmYjM5MDBmM2FjMzFkMTA3OWI2MzhiM2NkNzJjMDliOTNkYjM5MjMyOWRiZjJhZDQxMjQxMyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDY3OTM1YTQ0MThmYjM5MDBmM2FjMzFkMTA3OWI2MzhiM2NkNzJjMDliOTNkYjM5MjMyOWRiZjJhZDQxMjQxMyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNDU0ODgwZTJlYzRlZmVhYmYxN2Q5ZThmYjQzYWFmNmE1YzVhOWE0ZTU1OWQzMGZlNmY0YWZkNzI0ZDVjNzkzMCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNzlkZjkzNWQ2ZTcxMDE0MmU2NmM3MjMzMDVhZDQ0MGZmNTFkM2U2MTBlOTIwM2UxODlkNGE1NGQwM2IyYmQ2YyJ9"
         },
         {
-          "resource": "repo://docs/SPEC.md#L92-L111",
-          "version": "repo-lines-v1:sha256:91b4cfe59571295f2fa4b47b582406f8e41ef4147458279ec5d4dc6259695995:eyJzZWxlY3RlZExpbmVDb3VudCI6MjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE0ZTUwM2U4ODc5MDU5ZWU1NWJlOGQ5YjY4NjkzMTA1ZmFkNDAzNTk1OTg5NDlhMWU2ZTVkNmVhMzViMDcyMjciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFiNDQ3Y2FkZjJhZTlmMjhlZThiYzc4YTk3MTI4ZDQyYWU0YTdjZDRmZjAwYmExNWM4ZTQ5NjZhOTA2ZjkyY2IiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjNlNTQyMjgyNzdiN2EzMjA5OWM0ZjMwZTE0YjE1OThmNGM0YTRlNmZlOGY1MDhlM2EzMjE4ODkwNDhjMmMxNGEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjE3NjhlYWU3NmU0NjBmZWM5YWE3OTg1NDM5ZjI5MjgzZjNhNjY3YjEyYWEzY2UwNzUyODZkNzRmY2U1ZmVhZjMifQ"
+          "resource": "repo://lib/studio/stories.ts#L97-L97",
+          "version": "repo-lines-v1:sha256:26c8f653b91d9c91338b5d8aad1ac361749cdaac09b6af5385628a7565280b6a:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMjZjOGY2NTNiOTFkOWM5MTMzOGI1ZDhhYWQxYWMzNjE3NDljZGFhYzA5YjZhZjUzODU2MjhhNzU2NTI4MGI2YSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMjZjOGY2NTNiOTFkOWM5MTMzOGI1ZDhhYWQxYWMzNjE3NDljZGFhYzA5YjZhZjUzODU2MjhhNzU2NTI4MGI2YSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYWRmM2JmOWQ4MTY5Y2UwNTc5ZTAwMjUxOTJlODYwMzgzZjdkYzAxMDYwMzFmYzM4MDdlMDI1NWRhYzA0NjY5NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNzlkZjkzNWQ2ZTcxMDE0MmU2NmM3MjMzMDVhZDQ0MGZmNTFkM2U2MTBlOTIwM2UxODlkNGE1NGQwM2IyYmQ2YyJ9"
         }
       ]
     },
@@ -218,21 +220,241 @@
     },
     {
       "id": "claim_1c433edf11ea4330913b63f76c3ad977",
-      "statement": "Story has draft or published status and a drafted_by_agent flag; agents propose drafts and people publish.",
+      "statement": "Story has draft or published status (story_status enum) and a drafted_by_agent flag; agents propose drafts and people publish.",
       "evidence": [
         {
           "resource": "repo://AGENTS.md#L53-L53",
-          "version": "repo-lines-v1:sha256:4a456291064cd742f2f713bf2fb057d43654a3e4533660b5e6fd7980fcea989f:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNGE0NTYyOTEwNjRjZDc0MmYyZjcxM2JmMmZiMDU3ZDQzNjU0YTNlNDUzMzY2MGI1ZTZmZDc5ODBmY2VhOTg5ZiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNGE0NTYyOTEwNjRjZDc0MmYyZjcxM2JmMmZiMDU3ZDQzNjU0YTNlNDUzMzY2MGI1ZTZmZDc5ODBmY2VhOTg5ZiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiODNmMTJiZWVhNjI0Mzg2YjZkMzcwNjFhOWFkNjU5YTM3ZmFjMGE3MWE4MmZlNWYwNmFiNmRiNGZmMzRjYzY1NiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMDdjMzk5MTJiNzJiOWY3N2M2NDRhYjU4NGQ5NDdiMDlhMTllNjQyYjJjNGE3OTE0ODljNTk4ZjI1OWYzNjEzYiJ9"
+          "version": "repo-lines-v1:sha256:836c8d613c4ad0b6eee0c669dc834161475f98887df90745550694e00101c482:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiODM2YzhkNjEzYzRhZDBiNmVlZTBjNjY5ZGM4MzQxNjE0NzVmOTg4ODdkZjkwNzQ1NTUwNjk0ZTAwMTAxYzQ4MiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiODM2YzhkNjEzYzRhZDBiNmVlZTBjNjY5ZGM4MzQxNjE0NzVmOTg4ODdkZjkwNzQ1NTUwNjk0ZTAwMTAxYzQ4MiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMGI2MGRiMzI3ODAxMmMxNGI0YjMyNTQ0NjViMDlhNGE2ZGQ1ZDIwNDA5ZThiZTc4MjI2Yzc5ZDAzMGE2ZDIzMSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYjFlY2E1ZTVhNDkxMWZjZmM5ODNmMTNhYzBkM2U5MjY2OTUxOTllZWIxZDFmY2ViNDU2Y2E2YjliMTgwZjBkMyJ9"
         },
         {
-          "resource": "repo://docs/SPEC.md#L92-L111",
-          "version": "repo-lines-v1:sha256:91b4cfe59571295f2fa4b47b582406f8e41ef4147458279ec5d4dc6259695995:eyJzZWxlY3RlZExpbmVDb3VudCI6MjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE0ZTUwM2U4ODc5MDU5ZWU1NWJlOGQ5YjY4NjkzMTA1ZmFkNDAzNTk1OTg5NDlhMWU2ZTVkNmVhMzViMDcyMjciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFiNDQ3Y2FkZjJhZTlmMjhlZThiYzc4YTk3MTI4ZDQyYWU0YTdjZDRmZjAwYmExNWM4ZTQ5NjZhOTA2ZjkyY2IiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjNlNTQyMjgyNzdiN2EzMjA5OWM0ZjMwZTE0YjE1OThmNGM0YTRlNmZlOGY1MDhlM2EzMjE4ODkwNDhjMmMxNGEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjE3NjhlYWU3NmU0NjBmZWM5YWE3OTg1NDM5ZjI5MjgzZjNhNjY3YjEyYWEzY2UwNzUyODZkNzRmY2U1ZmVhZjMifQ"
+          "resource": "repo://lib/db/schema.ts",
+          "version": "repo-file-v1:sha256:68c47740c76af232ded33c499c515eb7bfd2fc79995a1747bd8b3f9c0c841e6e"
+        }
+      ]
+    },
+    {
+      "id": "claim_048ac1f6c0a54ee1be0b70d7e4c30323",
+      "statement": "Committed migrations are never edited: lib/db/schema.ts is the source, bun run db:generate writes a new SQL migration and journal entry, and the new tag must appear as the last entry in drizzle/meta/_journal.json.",
+      "evidence": [
+        {
+          "resource": "repo://AGENTS.md#L36-L36",
+          "version": "repo-lines-v1:sha256:8dabe90fe5698481b5e08a7b1f5222abf8be58bb8d1f1a68e32bd6e44846e4c5:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOGRhYmU5MGZlNTY5ODQ4MWI1ZTA4YTdiMWY1MjIyYWJmOGJlNThiYjhkMWYxYTY4ZTMyYmQ2ZTQ0ODQ2ZTRjNSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOGRhYmU5MGZlNTY5ODQ4MWI1ZTA4YTdiMWY1MjIyYWJmOGJlNThiYjhkMWYxYTY4ZTMyYmQ2ZTQ0ODQ2ZTRjNSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYWQ5Y2RkNGY3OTI3MjY1MjA1MjRiZDA3Y2UzMmUzNmYwZTQ3MTkzZDYxOTE4Nzg0NzgxY2FjOWIzNzliZTBlZiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiN2U5MWU3YWJlMjZiYjVjNjUzNDE3ZmI2MGFkYzJlM2MwOTZhYzdiOTk4M2UzNjYzZGViNDc0N2Y3NTljNWU2OCJ9"
+        },
+        {
+          "resource": "repo://drizzle.config.ts",
+          "version": "repo-file-v1:sha256:f7f55ab1c57760c08bb3d2165a5a024731d9eb83d0c8371cf63126b15629ffb8"
+        },
+        {
+          "resource": "repo://drizzle/meta/_journal.json",
+          "version": "repo-file-v1:sha256:7bd08bf329290424f2f1d9844fae39ffd3e6f3dbbf13cf070c5cf9b734ce9f19"
+        },
+        {
+          "resource": "repo://lib/db/schema.ts",
+          "version": "repo-file-v1:sha256:68c47740c76af232ded33c499c515eb7bfd2fc79995a1747bd8b3f9c0c841e6e"
+        }
+      ]
+    },
+    {
+      "id": "claim_aaa8a0c7a15c435ca1f3ede4b7e5fe3b",
+      "statement": "Migration 0000_initial_schema creates 15 enum types, 30 tables with their foreign keys, indexes and unique indexes, and check constraints on game, photo and role_assignment.",
+      "evidence": [
+        {
+          "resource": "repo://drizzle/0000_initial_schema.sql",
+          "version": "repo-file-v1:sha256:1c3b351aa6ff391e0ae63260ef994468d8ba76629150521857f47255ec6d8783"
+        }
+      ]
+    },
+    {
+      "id": "claim_411a761c9d4f474fb111ac23123bc9a1",
+      "statement": "Migration 0001_roster_publish adds only a nullable published_at timestamptz column to roster_entry.",
+      "evidence": [
+        {
+          "resource": "repo://drizzle/0001_roster_publish.sql",
+          "version": "repo-file-v1:sha256:d025ec1023c2a5c88a2f31e2fc8bec2cefa87f8a42bb3e145516dcecfb4b96b3"
+        }
+      ]
+    },
+    {
+      "id": "claim_7ec3b0e9315947c782380df5b94145fd",
+      "statement": "Migration 0002_mcp_oauth creates eight OAuth and JWT tables (jwks and the oauth_* tables) with their foreign keys, and adds oauth_client_id and last_used_at columns to agent_connection.",
+      "evidence": [
+        {
+          "resource": "repo://drizzle/0002_mcp_oauth.sql",
+          "version": "repo-file-v1:sha256:e9dfdddf4ece2e4a1d6ae0d4deb8ba8b0f236765f6d386fcac40a43e56d76db9"
+        }
+      ]
+    },
+    {
+      "id": "claim_1e4fa0c72d2d480b9d7013addcca9f48",
+      "statement": "The seed (seedFromFixtures) writes nothing when any school row already exists and otherwise loads everything in one transaction, so a second run is a no-op; the in-memory dev database calls it on first use and bun run db:seed calls it against DATABASE_URL.",
+      "evidence": [
+        {
+          "resource": "repo://AGENTS.md#L38-L38",
+          "version": "repo-lines-v1:sha256:8cfa376ebdb09ba7f4f7a67ecdbe410b804580704c81d804a9551de1272d9d7b:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOGNmYTM3NmViZGIwOWJhN2Y0ZjdhNjdlY2RiZTQxMGI4MDQ1ODA3MDRjODFkODA0YTk1NTFkZTEyNzJkOWQ3YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOGNmYTM3NmViZGIwOWJhN2Y0ZjdhNjdlY2RiZTQxMGI4MDQ1ODA3MDRjODFkODA0YTk1NTFkZTEyNzJkOWQ3YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYzUzODlhZDlhNTE5MWIwMTVlMDkwOWJjYzNkOWVhMjdhZWY3YjhkYTljNjg0NGI5M2Y4NGQ1OTc1OTU5NjQ5MiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNWY1Y2Q3YzcxNzgxZGFmNGM0YmUyZjM1MTViMGM5YTE2NTFjODgwYmUzMzkwZDBjMWE4ZjgwMGEzZWJmMmMxNCJ9"
+        },
+        {
+          "resource": "repo://lib/db/client.ts",
+          "version": "repo-file-v1:sha256:972eac6f4476395de0bec8e268eed02d5a0588f5bfe4407564e033c8eef25fd7"
+        },
+        {
+          "resource": "repo://lib/db/seed.test.ts",
+          "version": "repo-file-v1:sha256:68586e14f6079538785d82ced0078c4bf7a8744069271bb14694fc980bc67fdc"
+        },
+        {
+          "resource": "repo://lib/db/seed.ts",
+          "version": "repo-file-v1:sha256:840ddf89c4b99a6f031b86eb29198d43e4f6dfe5a92b3cc43d201cb6812f9280"
+        }
+      ]
+    },
+    {
+      "id": "claim_c281c9d507f74be78d361dd7f50c6b3f",
+      "statement": "The seed maps fixture games to rows with source fixture, splits each us-then-them score into score_us and score_them, marks a game with a score final and a game noted as in progress live, and leaves ticket URLs, stream URLs and away venues null because the fixtures do not supply them.",
+      "evidence": [
+        {
+          "resource": "repo://lib/db/seed.ts",
+          "version": "repo-file-v1:sha256:840ddf89c4b99a6f031b86eb29198d43e4f6dfe5a92b3cc43d201cb6812f9280"
+        }
+      ]
+    },
+    {
+      "id": "claim_3fff65a554a9448795e83d135b4756dd",
+      "statement": "game.start_time and game.is_league are nullable by design: null means the source did not list a time or say whether a game is a league game, and listGames passes these nulls through so the UI shows them as unknown.",
+      "evidence": [
+        {
+          "resource": "repo://lib/data/queries.ts#L13-L60",
+          "version": "repo-lines-v1:sha256:9de488555ae04ae5becbcb080171e5a1f243f2d873866acbb6dcf384473921ce:eyJzZWxlY3RlZExpbmVDb3VudCI6NDgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjIzMDg0YjY0YTNkOGQ2NmZmZDE2ODg3M2EyN2FjMWEwN2VmNzRiNjAyN2YyYjUzYTk4ZmRjOThhNzEyYTY2MGUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE0MmNhYzQ2NWUwMTdjY2FmMDE5MGEwMDQ5NTAwZTc0YmUxZmEyNTI2NWI5NDA1NjRiYjc2ZWFlNTkzMmIxNTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjI2NzcwOTEzZWJhZDFlYzk2N2QyYTJjOTI5MmRiZjYyNDc2ODYyODE1YTIyYjMxN2Q2ZmVmZTdlYmY0MTNmNjkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImE2ODM5YjE2ZDUxM2I0OThkNzRkYzI3YjFkYThjYjIyN2U1NGNlMWY4ZjA0OGUxYzM2N2JhZjZjZWYxZGNjYjIifQ"
+        },
+        {
+          "resource": "repo://lib/db/schema.ts",
+          "version": "repo-file-v1:sha256:68c47740c76af232ded33c499c515eb7bfd2fc79995a1747bd8b3f9c0c841e6e"
+        },
+        {
+          "resource": "repo://lib/db/seed.test.ts",
+          "version": "repo-file-v1:sha256:68586e14f6079538785d82ced0078c4bf7a8744069271bb14694fc980bc67fdc"
+        }
+      ]
+    },
+    {
+      "id": "claim_bc0a08c6e757478695da2cd7d9149b4a",
+      "statement": "School contact email and phone are stored for the message relay, and listSchools returns only each contact's name and role, so public pages never render contact details.",
+      "evidence": [
+        {
+          "resource": "repo://lib/data/queries.ts#L47-L77",
+          "version": "repo-lines-v1:sha256:a75c1ae2ee1f4b1854920c4c521d22f0d2d4703e412e80d92da8edf0c9ef230e:eyJzZWxlY3RlZExpbmVDb3VudCI6MzEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM1YmIzZjBjNjFkNTNjNThiZTliOTZmMDBiNjA4YWFiZjdhN2VkZTcyZWFhZTQyNjhhNTViNWM2YjRiMzBkZjkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijk0MzI2ZTBlMjM5MDMyOWQ3YmM1ZTY5ZTA3MzlkMmVhOWI4ZDY3OTg3YmE5YTM0MmNmYmUzODRhM2Q1NWI3NTQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjJmNDViMzhhYzI0ZTg5ZmRlMzI3ZThmYWNjOWI4YjRhNzU3ZmRlMzc3MDM5YmYwZWRjMjhlODliM2YzZWI2YmYifQ"
+        },
+        {
+          "resource": "repo://lib/db/schema.ts",
+          "version": "repo-file-v1:sha256:68c47740c76af232ded33c499c515eb7bfd2fc79995a1747bd8b3f9c0c841e6e"
+        }
+      ]
+    },
+    {
+      "id": "claim_a456e8ae8de14de8bcea15e5c1024894",
+      "statement": "Public team content (getTeamContent) selects only published roster entries and only their directory fields (display name, jersey number, position, grade), never contact, medical or eligibility data.",
+      "evidence": [
+        {
+          "resource": "repo://lib/data/queries.ts#L152-L213",
+          "version": "repo-lines-v1:sha256:b52cdcb5f3138386a7fc4520d2271a24bd7857f50a468afb6cb1940d3301f3d7:eyJzZWxlY3RlZExpbmVDb3VudCI6NjIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU3OTMzYjZkZDRlZmQ1YTM5ZDk4YmVmNGQ2OThkYzNkYzQ5YzhlYWIwOGJkMDc4ZGUwMTE3ZDMxNGNkZTQ4OWMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg2MDFlZDdlYjQyZmFhZGRlM2Y1M2YxZWQ5MWNiMDhkMjAxNWM2NDZhMjA2MDU0ZWVlNTQ5MjM3MjcyNjAyNzMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjRjOTU5ZWRhZjdlOTYwMGEyNmRiNmRiZmJjZDFiMzFkNGRkY2ZhNWQ1Zjg0YjRiNjY1MDkxNmNmZDU3NGE5YTIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjJiNjBhMTBjNzc3N2NmNjkzNzI2NmZkYmRkZDA1NzI5ODdiNGFlNTdiM2ZhOTUyYTYwMTJiMzNjODllZjBlNzgifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_d93279b23d8942e089469ba717281f90",
+      "statement": "role_assignment enforces scope by check constraint: school_ad and secretary require a school and no team, head_coach, assistant_coach and photographer require a team, and ends_on must be null or on or after starts_on.",
+      "evidence": [
+        {
+          "resource": "repo://lib/db/schema.test.ts",
+          "version": "repo-file-v1:sha256:d7ab48c7573c3fe6a927092d6453340f825d6107cd4756ef1635d08264cf42ab"
+        },
+        {
+          "resource": "repo://lib/db/schema.ts",
+          "version": "repo-file-v1:sha256:68c47740c76af232ded33c499c515eb7bfd2fc79995a1747bd8b3f9c0c841e6e"
+        }
+      ]
+    },
+    {
+      "id": "claim_1e87cce9fa40453faa0ec3e0d1749ab9",
+      "statement": "Game check constraints require both scores or neither, forbid negative scores, and require a score on any game with status final.",
+      "evidence": [
+        {
+          "resource": "repo://lib/db/schema.test.ts",
+          "version": "repo-file-v1:sha256:d7ab48c7573c3fe6a927092d6453340f825d6107cd4756ef1635d08264cf42ab"
+        },
+        {
+          "resource": "repo://lib/db/schema.ts",
+          "version": "repo-file-v1:sha256:68c47740c76af232ded33c499c515eb7bfd2fc79995a1747bd8b3f9c0c841e6e"
+        }
+      ]
+    },
+    {
+      "id": "claim_6b0589002a3e437b869a943d8ecfdb7a",
+      "statement": "Photo has a database check, photo_published_has_alt, that rejects a published_at value unless alt_text is non-blank after trimming, so an unpublished photo can have no description while a published one cannot.",
+      "evidence": [
+        {
+          "resource": "repo://lib/db/schema.test.ts",
+          "version": "repo-file-v1:sha256:d7ab48c7573c3fe6a927092d6453340f825d6107cd4756ef1635d08264cf42ab"
+        },
+        {
+          "resource": "repo://lib/db/schema.ts",
+          "version": "repo-file-v1:sha256:68c47740c76af232ded33c499c515eb7bfd2fc79995a1747bd8b3f9c0c841e6e"
+        }
+      ]
+    },
+    {
+      "id": "claim_432ba0558fe843688ccce4195c030e84",
+      "statement": "Uniqueness is enforced at the database for team (school, sport, season and level), season (school year and term), story slug per school, game arbiter_id, follower contact kind and value, person email and oauth_client client_id.",
+      "evidence": [
+        {
+          "resource": "repo://lib/db/schema.test.ts",
+          "version": "repo-file-v1:sha256:d7ab48c7573c3fe6a927092d6453340f825d6107cd4756ef1635d08264cf42ab"
+        },
+        {
+          "resource": "repo://lib/db/schema.ts",
+          "version": "repo-file-v1:sha256:68c47740c76af232ded33c499c515eb7bfd2fc79995a1747bd8b3f9c0c841e6e"
+        }
+      ]
+    },
+    {
+      "id": "claim_7cc9add383444003aa47fe8c957f1dd8",
+      "statement": "audit_log is append-only by convention: its object reference is by type and id without a foreign key, and only the undo columns (undone_by, undone_at) are updated after insert, a rule the schema documents but the database does not enforce.",
+      "evidence": [
+        {
+          "resource": "repo://lib/audit/index.ts",
+          "version": "repo-file-v1:sha256:6a6e0be6fc7cf3a47561229cb80a0ece23bd90c035e386769827e2ae5f7088d7"
+        },
+        {
+          "resource": "repo://lib/db/schema.ts",
+          "version": "repo-file-v1:sha256:68c47740c76af232ded33c499c515eb7bfd2fc79995a1747bd8b3f9c0c841e6e"
+        }
+      ]
+    },
+    {
+      "id": "claim_62e808b657aa424796942b0b96462695",
+      "statement": "The person, session, account and verification tables are Better Auth's user and session tables, with the user table renamed to person; deleting a person cascades to sessions, accounts, role assignments, agent connections and OAuth rows.",
+      "evidence": [
+        {
+          "resource": "repo://drizzle/0002_mcp_oauth.sql",
+          "version": "repo-file-v1:sha256:e9dfdddf4ece2e4a1d6ae0d4deb8ba8b0f236765f6d386fcac40a43e56d76db9"
+        },
+        {
+          "resource": "repo://lib/db/schema.ts",
+          "version": "repo-file-v1:sha256:68c47740c76af232ded33c499c515eb7bfd2fc79995a1747bd8b3f9c0c841e6e"
+        }
+      ]
+    },
+    {
+      "id": "claim_ad451e22ae76429191fca0d979cb9e33",
+      "statement": "The schema test asserts the exact list of 38 tables after migration and the exact column set of roster_entry, so a migration that adds a table or a contact, medical or eligibility column fails the test suite.",
+      "evidence": [
+        {
+          "resource": "repo://lib/db/schema.test.ts",
+          "version": "repo-file-v1:sha256:d7ab48c7573c3fe6a927092d6453340f825d6107cd4756ef1635d08264cf42ab"
         }
       ]
     }
   ],
   "verification": {
     "by": "openwiki/0.9.0",
-    "at": "2026-11-30T08:18:57.389Z"
+    "at": "2026-12-21T08:16:32.840Z"
   }
 }
