@@ -15,7 +15,7 @@ resource "aws_acm_certificate_validation" "site" {
 }
 
 resource "aws_lb" "main" {
-  #checkov:skip=CKV2_AWS_76:AWSManagedRulesKnownBadInputsRuleSet (Log4JRCE included) is on the attached web ACL (waf.tf); the check doesn't follow the association.
+  #checkov:skip=CKV2_AWS_76:AWSManagedRulesKnownBadInputsRuleSet (Log4JRCE included) is on the attached web ACL (waf.tf); the check doesn't follow the association (exceptions.yml#alb-log4j-rule)
   name                       = local.prefix
   load_balancer_type         = "application"
   security_groups            = [aws_security_group.alb.id]

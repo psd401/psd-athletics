@@ -3,8 +3,6 @@
 # media route, never straight from S3 (DECISIONS 87).
 
 resource "aws_s3_bucket" "photos" {
-  #checkov:skip=CKV_AWS_144:Data stays in us-west-2 (standards/08 region pin); versioning covers mistakes.
-  #checkov:skip=CKV2_AWS_62:Nothing reacts to photo uploads outside the app.
   bucket_prefix = "${local.prefix}-photos-"
   lifecycle {
     prevent_destroy = true
@@ -12,10 +10,8 @@ resource "aws_s3_bucket" "photos" {
 }
 
 resource "aws_s3_bucket" "logs" {
-  #checkov:skip=CKV_AWS_144:Logs stay in us-west-2 (standards/08 region pin).
-  #checkov:skip=CKV2_AWS_62:Nothing reacts to new log files.
-  #checkov:skip=CKV_AWS_18:This is the access-log bucket; logging it to itself would loop.
-  #checkov:skip=CKV_AWS_145:Load balancer access logs only support SSE-S3.
+  #checkov:skip=CKV_AWS_18:This is the access-log bucket; logging it to itself would loop (exceptions.yml#access-log-bucket)
+  #checkov:skip=CKV_AWS_145:Load balancer access logs only support SSE-S3 (exceptions.yml#access-log-bucket)
   bucket_prefix = "${local.prefix}-logs-"
 }
 

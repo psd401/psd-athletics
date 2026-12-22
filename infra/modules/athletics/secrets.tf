@@ -11,7 +11,7 @@ locals {
 }
 
 resource "aws_secretsmanager_secret" "app" {
-  #checkov:skip=CKV2_AWS_57:OAuth client credentials and signing keys are rotated by hand when needed; automatic rotation would sign everyone out.
+  #checkov:skip=CKV2_AWS_57:OAuth client credentials and signing keys are rotated by hand when needed; automatic rotation would sign everyone out (exceptions.yml#app-secret-rotation)
   for_each                = local.app_secrets
   kms_key_id              = aws_kms_key.app.arn
   name                    = "${var.name}/${var.environment}/${each.key}"

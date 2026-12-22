@@ -48,9 +48,7 @@ provider "aws" {
 }
 
 resource "aws_s3_bucket" "state" {
-  #checkov:skip=CKV_AWS_144:State stays in us-west-2 (standards/08 region pin); versioning covers mistakes.
-  #checkov:skip=CKV2_AWS_62:Nothing reacts to state writes.
-  #checkov:skip=CKV_AWS_18:Access is through the CI role only; CloudTrail records it.
+  #checkov:skip=CKV_AWS_18:Access is through the CI role only; CloudTrail records it (exceptions.yml#state-bucket-access-logs)
   bucket = "psd-athletics-tofu-state-${var.aws_account_id}"
 
   lifecycle {
@@ -92,9 +90,9 @@ data "aws_caller_identity" "current" {}
 # The default key policy, written out: the account administers the key and
 # IAM decides who uses it (the CI role).
 data "aws_iam_policy_document" "state_key" {
-  #checkov:skip=CKV_AWS_111:A key policy's "*" resource is this key only.
-  #checkov:skip=CKV_AWS_356:A key policy's "*" resource is this key only.
-  #checkov:skip=CKV_AWS_109:Account-root administration is the AWS default key policy; IAM decides who.
+  #checkov:skip=CKV_AWS_111:A key policy's "*" resource is this key only (exceptions.yml#state-key-policy)
+  #checkov:skip=CKV_AWS_356:A key policy's "*" resource is this key only (exceptions.yml#state-key-policy)
+  #checkov:skip=CKV_AWS_109:Account-root administration is the AWS default key policy; IAM decides who (exceptions.yml#state-key-policy)
   statement {
     sid       = "AccountAdministers"
     actions   = ["kms:*"]

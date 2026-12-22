@@ -122,7 +122,7 @@ resource "aws_vpc_security_group_ingress_rule" "alb_https" {
 }
 
 resource "aws_vpc_security_group_ingress_rule" "alb_http" {
-  #checkov:skip=CKV_AWS_260:Port 80 only answers with a 301 to HTTPS (load_balancer.tf).
+  #checkov:skip=CKV_AWS_260:Port 80 only answers with a 301 to HTTPS (load_balancer.tf) (exceptions.yml#http-redirect)
   security_group_id = aws_security_group.alb.id
   description       = "HTTP from anywhere, redirected to HTTPS"
   cidr_ipv4         = "0.0.0.0/0"

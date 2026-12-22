@@ -14,9 +14,9 @@ resource "aws_kms_alias" "app" {
 }
 
 data "aws_iam_policy_document" "kms" {
-  #checkov:skip=CKV_AWS_111:A key policy's "*" resource is this key only.
-  #checkov:skip=CKV_AWS_356:A key policy's "*" resource is this key only.
-  #checkov:skip=CKV_AWS_109:Account-root administration is the AWS default key policy; IAM decides who.
+  #checkov:skip=CKV_AWS_111:A key policy's "*" resource is this key only (exceptions.yml#app-key-policy)
+  #checkov:skip=CKV_AWS_356:A key policy's "*" resource is this key only (exceptions.yml#app-key-policy)
+  #checkov:skip=CKV_AWS_109:Account-root administration is the AWS default key policy; IAM decides who (exceptions.yml#app-key-policy)
   # Key administration stays with the account (IAM decides who).
   statement {
     sid       = "AccountAdministers"
