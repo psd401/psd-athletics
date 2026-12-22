@@ -1,0 +1,111 @@
+---
+# Recorded exceptions to psd-dev-standards standards/08-iac.md ("Exceptions file").
+# Schema: PSD401/.github schemas/iac/exceptions.schema.json. Each inline
+# checkov:skip in infra/ cites its entry here. An entry lasts at most a year;
+# renewing it is a reviewed pull request that moves the date.
+exceptions:
+  - id: state-bucket-access-logs
+    standard: "08-iac.md#platform-aws-terraform"
+    rule: "Checkov CKV_AWS_18: the S3 bucket has access logging enabled"
+    reason: >-
+      The Terraform state bucket has no server access log. Access is through the CI role
+      only, and the bucket holds only Terraform state.
+    scope: "infra/bootstrap/main.tf#aws_s3_bucket.state"
+    approved_by: "CIO"
+    status: active
+    expires: "2027-12-17"
+
+  - id: state-key-policy
+    standard: "08-iac.md#platform-aws-terraform"
+    rule: "Checkov CKV_AWS_109, CKV_AWS_111 and CKV_AWS_356: no IAM policy document allows unconstrained permissions management, writes or a \"*\" resource"
+    reason: >-
+      A key policy's resource "*" means the key it is attached to, not every key. The
+      statement is the AWS default key policy written out: the account administers the
+      key and IAM decides who uses it.
+    scope: "infra/bootstrap/main.tf#data.aws_iam_policy_document.state_key"
+    approved_by: "CIO"
+    status: active
+    expires: "2027-12-17"
+
+  - id: app-key-policy
+    standard: "08-iac.md#platform-aws-terraform"
+    rule: "Checkov CKV_AWS_109, CKV_AWS_111 and CKV_AWS_356: no IAM policy document allows unconstrained permissions management, writes or a \"*\" resource"
+    reason: >-
+      A key policy's resource "*" means the key it is attached to, not every key. The
+      statement is the AWS default key policy written out: the account administers the
+      key and IAM decides who uses it.
+    scope: "infra/modules/athletics/kms.tf"
+    approved_by: "CIO"
+    status: active
+    expires: "2027-12-17"
+
+  - id: task-public-ips
+    standard: "08-iac.md#platform-aws-terraform"
+    rule: "Checkov CKV_AWS_333: ECS services have no public IP assigned automatically"
+    reason: >-
+      Tasks take public IPs for outbound calls (Google sign-in, SES, AWS APIs) instead
+      of a NAT gateway. Their security group admits only the load balancer
+      (docs/DECISIONS.md 107).
+    scope: "infra/modules/athletics/app.tf#aws_ecs_service.app"
+    approved_by: "CIO"
+    status: active
+    expires: "2027-12-17"
+
+  - id: single-az-database
+    standard: "08-iac.md#platform-aws-terraform"
+    rule: "Checkov CKV_AWS_157: RDS instances have Multi-AZ enabled"
+    reason: >-
+      Production runs in one availability zone to save about $25 a month, with 14-day
+      backups and point-in-time restore (docs/DECISIONS.md 114, 2026-10-09). db_multi_az
+      turns it on.
+    scope: "infra/modules/athletics/database.tf#aws_db_instance.main"
+    approved_by: "CIO"
+    status: active
+    expires: "2027-12-17"
+
+  - id: alb-log4j-rule
+    standard: "08-iac.md#platform-aws-terraform"
+    rule: "Checkov CKV2_AWS_76: the load balancer has the AWS managed rule for Log4j"
+    reason: >-
+      The web ACL attached to the load balancer in waf.tf carries
+      AWSManagedRulesKnownBadInputsRuleSet, which includes the Log4j rule. The check
+      does not follow the association.
+    scope: "infra/modules/athletics/load_balancer.tf#aws_lb.main"
+    approved_by: "CIO"
+    status: active
+    expires: "2027-12-17"
+
+  - id: http-redirect
+    standard: "08-iac.md#inbound-from-the-internet"
+    rule: "Checkov CKV_AWS_260: no security group allows ingress from 0.0.0.0/0 to port 80"
+    reason: >-
+      Port 80 on the public load balancer only answers with a 301 to HTTPS, which
+      standard 08 allows on a public web front end.
+    scope: "infra/modules/athletics/network.tf#aws_vpc_security_group_ingress_rule.alb_http"
+    approved_by: "CIO"
+    status: active
+    expires: "2027-12-17"
+
+  - id: app-secret-rotation
+    standard: "08-iac.md#platform-aws-terraform"
+    rule: "Checkov CKV2_AWS_57: Secrets Manager secrets rotate automatically"
+    reason: >-
+      The secrets are OAuth client credentials and signing keys with no rotation API
+      here. Rotating the sign-in key signs everyone out, so an administrator rotates
+      them by hand (infra/README.md).
+    scope: "infra/modules/athletics/secrets.tf#aws_secretsmanager_secret.app"
+    approved_by: "CIO"
+    status: active
+    expires: "2027-12-17"
+
+  - id: access-log-bucket
+    standard: "08-iac.md#platform-aws-terraform"
+    rule: "Checkov CKV_AWS_18 (access logging) and CKV_AWS_145 (KMS encryption) on the access-log bucket"
+    reason: >-
+      This bucket receives the access logs, so logging it to itself would loop. Load
+      balancer access logs can only be delivered to a bucket encrypted with SSE-S3, not
+      KMS.
+    scope: "infra/modules/athletics/storage.tf#aws_s3_bucket.logs"
+    approved_by: "CIO"
+    status: active
+    expires: "2027-12-17"

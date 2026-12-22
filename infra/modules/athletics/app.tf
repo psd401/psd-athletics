@@ -207,7 +207,7 @@ resource "aws_ecs_task_definition" "app" {
 }
 
 resource "aws_ecs_service" "app" {
-  #checkov:skip=CKV_AWS_333:Tasks take public IPs for outbound calls instead of a NAT gateway; the security group only admits the load balancer (DECISIONS 107).
+  #checkov:skip=CKV_AWS_333:Tasks take public IPs for outbound calls instead of a NAT gateway; the security group only admits the load balancer (DECISIONS 107) (exceptions.yml#task-public-ips)
   name                               = "app"
   cluster                            = aws_ecs_cluster.main.id
   task_definition                    = aws_ecs_task_definition.app.arn

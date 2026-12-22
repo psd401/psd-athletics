@@ -31,7 +31,7 @@ infra/
 
 - `terraform fmt -check -recursive` and `terraform validate` (Terraform 1.15.9, AWS provider 6.68.0): clean.
 - `tflint` 0.64.0 with `tflint-ruleset-aws` 0.49.0: no issues.
-- Checkov: 339 passed, 0 failed, 16 skipped. Every skip is a `#checkov:skip` comment with its reason, for human review (standards/08).
+- Checkov: 339 passed, 0 failed, 16 skipped. Every inline skip is a `#checkov:skip` comment that cites its entry in `exceptions.yml` (standards/08). The org baseline skips `CKV_AWS_144` and `CKV2_AWS_62` everywhere, so they have no inline skip; pass them to a local run with `--skip-check CKV_AWS_144,CKV2_AWS_62`. That run on 2026-12-21: 380 passed, 0 failed, 17 skipped.
 
 The org's reusable IaC workflow (phase 6 plan, `reusable-iac-checks.yml`) doesn't exist yet, so CI doesn't run these. This repo can't add CI logic (CLAUDE.md).
 
