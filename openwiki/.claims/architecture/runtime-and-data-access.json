@@ -1,0 +1,274 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:239341bdf7ee322488b97541eb505048508a9a32944668522648a2a97f728a20",
+  "claims": [
+    {
+      "id": "claim_dd6aecea2489478cab2b4bbdb6449876",
+      "statement": "appDb in lib/data/db.ts is the single database entry for pages and route handlers. It calls getDb with a prepare step that seeds fixtures and, when devSignInEnabled is true, seeds the local development people.",
+      "evidence": [
+        {
+          "resource": "repo://lib/data/db.ts",
+          "version": "repo-file-v1:sha256:926573aec868a626b5d3d5a36def71e8a3b144ac92c2d7fbd6402d154a830568"
+        }
+      ]
+    },
+    {
+      "id": "claim_be8a0d95ed47452f9c91524dc3f07e6f",
+      "statement": "getDb selects the driver once per process and caches its promise on globalThis. With DATABASE_URL or the full RDS settings (postgresTarget returns a target) it creates a node-postgres pool and runs no migration or fixture seed in the app process. Otherwise it creates a per-process in-memory PGlite, migrates it from the drizzle folder, and runs the prepare step.",
+      "evidence": [
+        {
+          "resource": "repo://lib/db/client.ts",
+          "version": "repo-file-v1:sha256:972eac6f4476395de0bec8e268eed02d5a0588f5bfe4407564e033c8eef25fd7"
+        },
+        {
+          "resource": "repo://lib/db/postgres.ts",
+          "version": "repo-file-v1:sha256:92091c14ec14bab7e6dc4874117c7dc0f45d3d0745a0b49aeb78ac42ef538bd1"
+        }
+      ]
+    },
+    {
+      "id": "claim_0358a4a90f11443eab3fd4497b3b2dca",
+      "statement": "postgresTarget returns a target only for DATABASE_URL or for the complete RDS set (DATABASE_HOST, DATABASE_NAME and DATABASE_SECRET_ARN). Partial RDS settings return null, so the app silently falls back to the in-memory database instead of failing.",
+      "evidence": [
+        {
+          "resource": "repo://lib/db/postgres.test.ts",
+          "version": "repo-file-v1:sha256:2ac71a9bcf26b058480d10628a33001f2942b570b28e360e2e06065e48e7ffba"
+        },
+        {
+          "resource": "repo://lib/db/postgres.ts",
+          "version": "repo-file-v1:sha256:92091c14ec14bab7e6dc4874117c7dc0f45d3d0745a0b49aeb78ac42ef538bd1"
+        }
+      ]
+    },
+    {
+      "id": "claim_a97944b40b184b2d9295f95c0bfc3c87",
+      "statement": "The in-memory database is not shared between processes. Each process, including each bun run job invocation, creates its own PGlite and seeds it from fixtures.",
+      "evidence": [
+        {
+          "resource": "repo://lib/db/client.ts",
+          "version": "repo-file-v1:sha256:972eac6f4476395de0bec8e268eed02d5a0588f5bfe4407564e033c8eef25fd7"
+        },
+        {
+          "resource": "repo://scripts/job.ts",
+          "version": "repo-file-v1:sha256:3ab0416cc5e726939e2ca70d76a9948c732d6be1d087663063235d9dbfaa8ff8"
+        }
+      ]
+    },
+    {
+      "id": "claim_88ccb158529c4b26a75b3fe2d3d2df31",
+      "statement": "getDb caches the promise it creates, including a rejected one, for the life of the process, so a failed connection or migration persists until the process restarts.",
+      "evidence": [
+        {
+          "resource": "repo://lib/db/client.ts",
+          "version": "repo-file-v1:sha256:972eac6f4476395de0bec8e268eed02d5a0588f5bfe4407564e033c8eef25fd7"
+        }
+      ]
+    },
+    {
+      "id": "claim_3d305ff83f38419dbc2fa843eb6520b9",
+      "statement": "On RDS the database password is read from Secrets Manager when a connection opens, through a cache with a 60-second TTL, and the pool connects with verified TLS using the RDS CA bundle (rejectUnauthorized true).",
+      "evidence": [
+        {
+          "resource": "repo://lib/db/postgres.test.ts",
+          "version": "repo-file-v1:sha256:2ac71a9bcf26b058480d10628a33001f2942b570b28e360e2e06065e48e7ffba"
+        },
+        {
+          "resource": "repo://lib/db/postgres.ts",
+          "version": "repo-file-v1:sha256:92091c14ec14bab7e6dc4874117c7dc0f45d3d0745a0b49aeb78ac42ef538bd1"
+        }
+      ]
+    },
+    {
+      "id": "claim_2a090c19d2af4826a64227083472ea64",
+      "statement": "Migrations and fixture seeding are separate from the app's Postgres path. bun run db:migrate applies the drizzle folder to the configured database and refuses to run without a target, and bun run db:seed loads fixtures and is a no-op when the schools table already has rows.",
+      "evidence": [
+        {
+          "resource": "repo://lib/db/seed.ts",
+          "version": "repo-file-v1:sha256:840ddf89c4b99a6f031b86eb29198d43e4f6dfe5a92b3cc43d201cb6812f9280"
+        },
+        {
+          "resource": "repo://scripts/db-migrate.ts",
+          "version": "repo-file-v1:sha256:23d516d80ce5794110d000222c203fcb8cf3271d7a5725fef904cccb85afd8d3"
+        },
+        {
+          "resource": "repo://scripts/seed.ts",
+          "version": "repo-file-v1:sha256:f1727810f0be8ad2c20194208959106a2bff0d628970a8ed9df94b4bb3a1a6a3"
+        }
+      ]
+    },
+    {
+      "id": "claim_a95656330f5d43eb96a502fbc549d4d6",
+      "statement": "seedFromFixtures does nothing when the school table already has rows. Otherwise, in one transaction, it inserts schools with contacts and home venues, the three seasons of the fixture school year, varsity teams for each listed sport, the snapshot games with source fixture, and the honors. It does not write ticket links, stream links or away venues.",
+      "evidence": [
+        {
+          "resource": "repo://lib/db/seed.test.ts",
+          "version": "repo-file-v1:sha256:68586e14f6079538785d82ced0078c4bf7a8744069271bb14694fc980bc67fdc"
+        },
+        {
+          "resource": "repo://lib/db/seed.ts",
+          "version": "repo-file-v1:sha256:840ddf89c4b99a6f031b86eb29198d43e4f6dfe5a92b3cc43d201cb6812f9280"
+        }
+      ]
+    },
+    {
+      "id": "claim_63315195486748c3b8ab3ad4998b671d",
+      "statement": "Local development sign-in is allowed only when ATHLETICS_DEV_SIGN_IN is 1, neither DATABASE_URL nor DATABASE_HOST is set, and the BETTER_AUTH_URL host is localhost or 127.0.0.1. The alert senders also switch to logging in that mode.",
+      "evidence": [
+        {
+          "resource": "repo://lib/alerts/sender.ts",
+          "version": "repo-file-v1:sha256:a04e40b9ad6a4ce8036d675df2c7c44f8d0874cb7c695b6fc09c61d94182e749"
+        },
+        {
+          "resource": "repo://lib/auth/dev.ts",
+          "version": "repo-file-v1:sha256:75efe0bfa3cf87e216bd46f8ebe1b5a812515b3e2a272af6003a9e1e154fc7f9"
+        }
+      ]
+    },
+    {
+      "id": "claim_90340bb545e0488bbcddda10cf202112",
+      "statement": "The school home page is statically generated only for the two configured school slugs with dynamicParams false, returns notFound for an unknown slug, and calls connection() before reading the request time so the route is dynamic.",
+      "evidence": [
+        {
+          "resource": "repo://app/%5Bschool%5D/page.tsx",
+          "version": "repo-file-v1:sha256:cb2ace1928bee491a2c2982fd8b3680d9716ff87c4786c535975a879b692717b"
+        }
+      ]
+    },
+    {
+      "id": "claim_05befa5a6a034d12a54074151ea09a83",
+      "statement": "The school home page reads the schools, games, honors, teams and published stories through appDb and the query layer in lib/data/queries.ts, then passes the rows to pure schedule helpers for game state and week grouping.",
+      "evidence": [
+        {
+          "resource": "repo://app/%5Bschool%5D/page.tsx",
+          "version": "repo-file-v1:sha256:cb2ace1928bee491a2c2982fd8b3680d9716ff87c4786c535975a879b692717b"
+        },
+        {
+          "resource": "repo://lib/data/queries.ts",
+          "version": "repo-file-v1:sha256:1c106cec070bc60475d2b2fab368af63528f2dbfaad6493e5d67002bc62f8a2c"
+        }
+      ]
+    },
+    {
+      "id": "claim_aa72e21fdf9d48b7ab02dbe44ddd67c5",
+      "statement": "The query layer is server-only and returns plain objects. listSchools exposes only office names and roles and not email or phone, getGame rejects ids that are not UUID-shaped before querying, and getTeamContent returns only published stories, albums, coach notes and sponsors, with roster entries limited to published directory fields.",
+      "evidence": [
+        {
+          "resource": "repo://lib/data/queries.ts",
+          "version": "repo-file-v1:sha256:1c106cec070bc60475d2b2fab368af63528f2dbfaad6493e5d67002bc62f8a2c"
+        }
+      ]
+    },
+    {
+      "id": "claim_f1ecbf1cd0ef4131a4446cca06ec039a",
+      "statement": "requireStudio resolves the session through getAuth, redirects signed-out visitors to /sign-in with a next parameter, and otherwise builds a StudioContext: the actor loaded for the Pacific day, the schools and teams, and the teams the person can draft stories for or upload photos to. The Studio layout calls it for every Studio page.",
+      "evidence": [
+        {
+          "resource": "repo://app/studio/layout.tsx",
+          "version": "repo-file-v1:sha256:91bc9b536ba7e3e9b3f84b4c7aeb4393179ea74c9ad1d821bf597b19158bc7df"
+        },
+        {
+          "resource": "repo://lib/studio/context.ts",
+          "version": "repo-file-v1:sha256:533a80dabc05e008c0cf19a324520afc77664c6caa080ca85309b8badda34f35"
+        }
+      ]
+    },
+    {
+      "id": "claim_6291b6d5db564a8280d8160965a34915",
+      "statement": "loadActor builds the permission actor from role assignments that have started on or before the given day and have not ended, takes each team grant's school from the team row, and records which assistant-coach teams allow assistants to publish.",
+      "evidence": [
+        {
+          "resource": "repo://lib/permissions/index.ts",
+          "version": "repo-file-v1:sha256:1afdf153681e6700373073f18e07e5fa4d2a0ca574816900c3812771346bf926"
+        }
+      ]
+    },
+    {
+      "id": "claim_d580b4cbf178434f81118c86033fd011",
+      "statement": "A Studio server action such as publishPostAction calls requireStudio, then a domain function such as publishPost that checks the feed.post permission on the team scope before writing. Validation and permission errors redirect back to the page with a message, and other errors are rethrown.",
+      "evidence": [
+        {
+          "resource": "repo://app/studio/post/actions.ts",
+          "version": "repo-file-v1:sha256:2540e9b864602865a5920ea82b0912084ebbc7b6e25a29ec6b209c24f958dba3"
+        },
+        {
+          "resource": "repo://lib/feed/posts.ts",
+          "version": "repo-file-v1:sha256:c34a0468ac06f74ba54ea935f0b4149da5dd0b78ef81ee815b20dfea7252cd5d"
+        }
+      ]
+    },
+    {
+      "id": "claim_cad10b747fb74a5b8a1591f586c899bf",
+      "statement": "The MCP route accepts only POST. GET and DELETE return 405 with Allow POST. POST verifies the bearer token with requireMcpAuth against the MCP resource, then serveMcp loads the assistant connection's actor on the Pacific day with the database handle and the app clock.",
+      "evidence": [
+        {
+          "resource": "repo://app/mcp/route.ts",
+          "version": "repo-file-v1:sha256:b7174b4863fedc785d9e1567692610cd452d19dc03b08f51ec581bf90466e93b"
+        },
+        {
+          "resource": "repo://lib/mcp/server.ts",
+          "version": "repo-file-v1:sha256:35e4bb18917203ac1cfad5581dbb94a2d9b5cfc2039ed38089ad3413d95a1d95"
+        }
+      ]
+    },
+    {
+      "id": "claim_3b7bca81d55b4c6ba04b129aaca027d2",
+      "statement": "currentTime returns the app clock. When ATHLETICS_NOW is set it starts from that instant and then advances with real time, and pacificDate and pacificInstant convert between instants and Pacific wall-clock dates and times, which is the basis for every today check.",
+      "evidence": [
+        {
+          "resource": "repo://lib/schedule/time.ts",
+          "version": "repo-file-v1:sha256:807fffe96559f28d781cd5054f974151dd6d9b1f23a9914e90fc275829d768a8"
+        },
+        {
+          "resource": "repo://playwright.config.ts",
+          "version": "repo-file-v1:sha256:3c48bebd65a3f558ff7498b49b6478e91b00a5ce50cc5458994a570a3d2beba3"
+        }
+      ]
+    },
+    {
+      "id": "claim_c0f0e33f176f4a7f864f1aa53d412d7c",
+      "statement": "bun run job <name> runs scripts/job.ts, which accepts only lowercase names, dynamically imports jobs/<name>.ts, calls its default export, and prints the result as JSON. The only handler in jobs/ is deliver-alerts.",
+      "evidence": [
+        {
+          "resource": "repo://jobs/deliver-alerts.ts",
+          "version": "repo-file-v1:sha256:b57ddd3bd6da52a6db756b22100c87a80a9cee5f1536184ebd99314ca47f7bb9"
+        },
+        {
+          "resource": "repo://scripts/job.ts",
+          "version": "repo-file-v1:sha256:3ab0416cc5e726939e2ca70d76a9948c732d6be1d087663063235d9dbfaa8ff8"
+        }
+      ]
+    },
+    {
+      "id": "claim_653c5d4edad4439a80bb1e1c57aa316f",
+      "statement": "The deliver-alerts handler calls appDb, appSenders, currentTime and deliverOutbox. deliverOutbox sends up to 200 queued messages, marks messages for stopped followers failed, holds messages from 9 pm to 7 am Pacific unless they concern that day's game, holds messages whose channel has no sender, and records sent or failed with a provider id. An OptedOutError also sets the follower's stoppedAt.",
+      "evidence": [
+        {
+          "resource": "repo://jobs/deliver-alerts.ts",
+          "version": "repo-file-v1:sha256:b57ddd3bd6da52a6db756b22100c87a80a9cee5f1536184ebd99314ca47f7bb9"
+        },
+        {
+          "resource": "repo://lib/alerts/outbox.ts",
+          "version": "repo-file-v1:sha256:275ff8b3886ef0d85bd3603670111bc340b65d06201ebd66f361c11ad5b4288e"
+        }
+      ]
+    },
+    {
+      "id": "claim_923d4b2ebe1c4c0c8490468e8a51a0e0",
+      "statement": "In AWS the alert drain is an EventBridge Scheduler schedule (var.alerts_schedule) that runs the app task on Fargate with the command override bun run job deliver-alerts and zero retries. The infrastructure README documents the cadence as every 5 minutes.",
+      "evidence": [
+        {
+          "resource": "repo://infra/README.md",
+          "version": "repo-file-v1:sha256:bd323c70087c28e77af529a5ef11703508cc1af1640a9d18aa6dfc493a260c1a"
+        },
+        {
+          "resource": "repo://infra/modules/athletics/jobs.tf",
+          "version": "repo-file-v1:sha256:cee0e5edde49baecfe2025eb9ad5609c9a36f37dcd385a0809bb6a2bd37618c7"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.9.0",
+    "at": "2026-12-28T08:16:14.982Z"
+  }
+}

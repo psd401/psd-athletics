@@ -1,0 +1,404 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:532bb0a452bda423055b54c37f395a2fa8f2f73b26d0f0b0584e47b0cdec520c",
+  "claims": [
+    {
+      "id": "claim_0d1e1c7b87cd43d985ee994268651f06",
+      "statement": "The package scripts are dev (next dev), build, start, lint (eslint .), typecheck (tsc --noEmit), test (vitest run), test:watch, db:generate (drizzle-kit generate), db:migrate (bun scripts/db-migrate.ts), db:seed (bun scripts/seed.ts), test:e2e (next build then playwright test) and job (bun scripts/job.ts).",
+      "evidence": [
+        {
+          "resource": "repo://package.json",
+          "version": "repo-file-v1:sha256:3e410e1acbfd08ec026244bbb61c5e46c20ef0475eb8607a9d77d8c670b9bec9"
+        }
+      ]
+    },
+    {
+      "id": "claim_f9eff3d6e27240d2b5496642fef38d15",
+      "statement": "bun is the package manager and the test gate is bun run test (Vitest); bare bun test must not be used because it invokes Bun's own runner rather than the repository's Vitest configuration.",
+      "evidence": [
+        {
+          "resource": "repo://AGENTS.md",
+          "version": "repo-file-v1:sha256:10757cd34dc10eed57db98edc4f3dd6d0383370ac85b484db9eef7c15cfb421f"
+        },
+        {
+          "resource": "repo://vitest.config.ts",
+          "version": "repo-file-v1:sha256:efb405c55d58a388c33841c7ea42896c12c431d8ac659755d74a4abb72eca0a8"
+        }
+      ]
+    },
+    {
+      "id": "claim_c4f661868a7e4283abc5e591faa739ba",
+      "statement": "The app's database is chosen on first use by getDb: if postgresTarget returns a target it connects a Postgres pool without migrating or seeding it; otherwise it creates an in-memory PGlite, applies every migration in drizzle/, and runs the supplied prepare step (the fixture seed), caching the result on globalThis for the life of the process.",
+      "evidence": [
+        {
+          "resource": "repo://lib/db/client.ts",
+          "version": "repo-file-v1:sha256:972eac6f4476395de0bec8e268eed02d5a0588f5bfe4407564e033c8eef25fd7"
+        },
+        {
+          "resource": "repo://lib/db/postgres.ts",
+          "version": "repo-file-v1:sha256:92091c14ec14bab7e6dc4874117c7dc0f45d3d0745a0b49aeb78ac42ef538bd1"
+        }
+      ]
+    },
+    {
+      "id": "claim_9f8945774673421fb8ccf74b6a229c6d",
+      "statement": "postgresTarget prefers DATABASE_URL; otherwise it uses the RDS settings only when DATABASE_HOST, DATABASE_NAME and DATABASE_SECRET_ARN are all present (port defaults to 5432, CA file to /etc/ssl/rds/global-bundle.pem); partial RDS settings yield no target and fall back to in-memory.",
+      "evidence": [
+        {
+          "resource": "repo://lib/db/postgres.test.ts",
+          "version": "repo-file-v1:sha256:2ac71a9bcf26b058480d10628a33001f2942b570b28e360e2e06065e48e7ffba"
+        },
+        {
+          "resource": "repo://lib/db/postgres.ts",
+          "version": "repo-file-v1:sha256:92091c14ec14bab7e6dc4874117c7dc0f45d3d0745a0b49aeb78ac42ef538bd1"
+        }
+      ]
+    },
+    {
+      "id": "claim_e5e9debbf568456cbf0528a2d3e04f19",
+      "statement": "On RDS the password is not stored in configuration: poolConfig reads the RDS-managed secret from AWS Secrets Manager when a connection opens, caches username and password for 60 seconds so rotated credentials are picked up, and connects with TLS verified against the configured CA bundle (rejectUnauthorized true).",
+      "evidence": [
+        {
+          "resource": "repo://Dockerfile",
+          "version": "repo-file-v1:sha256:00069017fa44d98b1906d9d23a7f9e2c132f09cdea671558f2d0331a28c5249e"
+        },
+        {
+          "resource": "repo://lib/db/postgres.test.ts",
+          "version": "repo-file-v1:sha256:2ac71a9bcf26b058480d10628a33001f2942b570b28e360e2e06065e48e7ffba"
+        },
+        {
+          "resource": "repo://lib/db/postgres.ts",
+          "version": "repo-file-v1:sha256:92091c14ec14bab7e6dc4874117c7dc0f45d3d0745a0b49aeb78ac42ef538bd1"
+        }
+      ]
+    },
+    {
+      "id": "claim_5da7dc47819048d590e5df3815b22eec",
+      "statement": "Running bun run db:migrate applies committed migrations in drizzle/ to DATABASE_URL or the RDS settings and exits with an error when neither is configured; bun run db:seed loads the fixtures into a configured database and does nothing when the database already has a school.",
+      "evidence": [
+        {
+          "resource": "repo://lib/db/seed.ts",
+          "version": "repo-file-v1:sha256:840ddf89c4b99a6f031b86eb29198d43e4f6dfe5a92b3cc43d201cb6812f9280"
+        },
+        {
+          "resource": "repo://scripts/db-migrate.ts",
+          "version": "repo-file-v1:sha256:23d516d80ce5794110d000222c203fcb8cf3271d7a5725fef904cccb85afd8d3"
+        },
+        {
+          "resource": "repo://scripts/seed.ts",
+          "version": "repo-file-v1:sha256:f1727810f0be8ad2c20194208959106a2bff0d628970a8ed9df94b4bb3a1a6a3"
+        }
+      ]
+    },
+    {
+      "id": "claim_0fe7cb1e1c804590b3b48c96d9b9b387",
+      "statement": "seedFromFixtures loads fixtures/fall-2026-snapshot.json and fixtures/school-content.json into an empty database in one transaction, creating both schools, their seasons, teams, venues and every snapshot game, while ticket links, stream links and away venues are not written.",
+      "evidence": [
+        {
+          "resource": "repo://lib/db/seed.test.ts",
+          "version": "repo-file-v1:sha256:68586e14f6079538785d82ced0078c4bf7a8744069271bb14694fc980bc67fdc"
+        },
+        {
+          "resource": "repo://lib/db/seed.ts",
+          "version": "repo-file-v1:sha256:840ddf89c4b99a6f031b86eb29198d43e4f6dfe5a92b3cc43d201cb6812f9280"
+        }
+      ]
+    },
+    {
+      "id": "claim_5af12265eca84cf8aed7831622c73552",
+      "statement": "drizzle.config.ts is used only by drizzle-kit generate: it points at lib/db/schema.ts, writes to drizzle/, and needs no database connection; committed migrations are never edited and schema changes are made by generating a new migration.",
+      "evidence": [
+        {
+          "resource": "repo://AGENTS.md",
+          "version": "repo-file-v1:sha256:10757cd34dc10eed57db98edc4f3dd6d0383370ac85b484db9eef7c15cfb421f"
+        },
+        {
+          "resource": "repo://drizzle.config.ts",
+          "version": "repo-file-v1:sha256:f7f55ab1c57760c08bb3d2165a5a024731d9eb83d0c8371cf63126b15629ffb8"
+        },
+        {
+          "resource": "repo://lib/db/schema.ts",
+          "version": "repo-file-v1:sha256:68c47740c76af232ded33c499c515eb7bfd2fc79995a1747bd8b3f9c0c841e6e"
+        }
+      ]
+    },
+    {
+      "id": "claim_60cb441582a64a0b8243a490bf3ae5c3",
+      "statement": "Local dev sign-in is enabled only when ATHLETICS_DEV_SIGN_IN is 1, neither DATABASE_URL nor DATABASE_HOST is set, and the host of BETTER_AUTH_URL (default localhost) is localhost or 127.0.0.1.",
+      "evidence": [
+        {
+          "resource": "repo://lib/auth/dev.test.ts",
+          "version": "repo-file-v1:sha256:4fe68bd28b5b21fd7944a447dbe2203f9a57671d124c062a6252bbc70fd56b25"
+        },
+        {
+          "resource": "repo://lib/auth/dev.ts",
+          "version": "repo-file-v1:sha256:75efe0bfa3cf87e216bd46f8ebe1b5a812515b3e2a272af6003a9e1e154fc7f9"
+        }
+      ]
+    },
+    {
+      "id": "claim_cd1264a2aa12427aaf462f4fa6fff01a",
+      "statement": "When dev sign-in is on, password sign-in is enabled with sign-up disabled, the sign-in page is available, and appDb adds a fixed set of made-up [Dev] people with district-domain emails and role assignments to the in-memory database; when it is off the sign-in page throws and password sign-in is disabled.",
+      "evidence": [
+        {
+          "resource": "repo://app/sign-in/page.tsx",
+          "version": "repo-file-v1:sha256:ed6bab0a864624ae5000d70df504f251f8eaedc630cdafdc915f275810a7543a"
+        },
+        {
+          "resource": "repo://lib/auth/dev.ts",
+          "version": "repo-file-v1:sha256:75efe0bfa3cf87e216bd46f8ebe1b5a812515b3e2a272af6003a9e1e154fc7f9"
+        },
+        {
+          "resource": "repo://lib/auth/server.ts",
+          "version": "repo-file-v1:sha256:a8b3dc9a2bd3f771c5d1776aa7048bb4210baee790af14f1733d2995bcced18d"
+        },
+        {
+          "resource": "repo://lib/data/db.ts",
+          "version": "repo-file-v1:sha256:926573aec868a626b5d3d5a36def71e8a3b144ac92c2d7fbd6402d154a830568"
+        }
+      ]
+    },
+    {
+      "id": "claim_e1c96c05d3a5473dba5ea22609334e9f",
+      "statement": "The made-up dev people are added only to the in-memory database by appDb; the fixture seed and bun run db:seed against a configured database do not create them.",
+      "evidence": [
+        {
+          "resource": "repo://lib/data/db.ts",
+          "version": "repo-file-v1:sha256:926573aec868a626b5d3d5a36def71e8a3b144ac92c2d7fbd6402d154a830568"
+        },
+        {
+          "resource": "repo://scripts/seed.ts",
+          "version": "repo-file-v1:sha256:f1727810f0be8ad2c20194208959106a2bff0d628970a8ed9df94b4bb3a1a6a3"
+        }
+      ]
+    },
+    {
+      "id": "claim_4ab81f5f7826490897933999c0bd3c4f",
+      "statement": "Alert senders are chosen in priority order: with dev sign-in on, both email and text senders only log the message with the contact masked and remember the last message per contact; otherwise email uses SES only when ALERTS_EMAIL is ses and ALERTS_EMAIL_FROM is set, texts use End User Messaging only when ALERTS_SMS is eum and SMS_POOL_ARN is set, and any unavailable channel is null.",
+      "evidence": [
+        {
+          "resource": "repo://lib/alerts/contact.ts",
+          "version": "repo-file-v1:sha256:594a9cd5bdcd93c59485309686ccf15e696d22e04590fd66a924d2611737fb40"
+        },
+        {
+          "resource": "repo://lib/alerts/sender.ts",
+          "version": "repo-file-v1:sha256:a04e40b9ad6a4ce8036d675df2c7c44f8d0874cb7c695b6fc09c61d94182e749"
+        }
+      ]
+    },
+    {
+      "id": "claim_3c5012aafce34df5be414296ff6cc7c2",
+      "statement": "devLastMessage returns the last logged alert for a contact only when dev sign-in is enabled, and the alert confirmation page uses it so a developer can read the confirmation code locally.",
+      "evidence": [
+        {
+          "resource": "repo://app/alerts/confirm/page.tsx",
+          "version": "repo-file-v1:sha256:86220dc5667bfd5de12547376b4c70e61b8f172ef0c73431f495942e83d46dea"
+        },
+        {
+          "resource": "repo://lib/alerts/sender.ts",
+          "version": "repo-file-v1:sha256:a04e40b9ad6a4ce8036d675df2c7c44f8d0874cb7c695b6fc09c61d94182e749"
+        }
+      ]
+    },
+    {
+      "id": "claim_cd2c881730324004a252d90e17418ad9",
+      "statement": "The deliver-alerts job drains the alert outbox idempotently: only queued messages are sent, each is marked sent or failed, quiet hours from 9 pm to 7 am Pacific hold all messages except those about today's games, and messages whose channel has no sender stay queued.",
+      "evidence": [
+        {
+          "resource": "repo://jobs/deliver-alerts.ts",
+          "version": "repo-file-v1:sha256:b57ddd3bd6da52a6db756b22100c87a80a9cee5f1536184ebd99314ca47f7bb9"
+        },
+        {
+          "resource": "repo://lib/alerts/outbox.ts",
+          "version": "repo-file-v1:sha256:275ff8b3886ef0d85bd3603670111bc340b65d06201ebd66f361c11ad5b4288e"
+        }
+      ]
+    },
+    {
+      "id": "claim_ce00217735bf41b0b6751439f78aa317",
+      "statement": "bun run job <name> validates the name against lowercase letters, digits and hyphens, imports jobs/<name>.ts and prints the handler result as JSON.",
+      "evidence": [
+        {
+          "resource": "repo://scripts/job.ts",
+          "version": "repo-file-v1:sha256:3ab0416cc5e726939e2ca70d76a9948c732d6be1d087663063235d9dbfaa8ff8"
+        }
+      ]
+    },
+    {
+      "id": "claim_b053e5bc6ce24ef2b22f3e576f0bc159",
+      "statement": "Because the in-memory database is cached per process, a job run in a separate process starts with its own in-memory database and cannot see alerts queued by a running dev server; draining a real outbox locally requires a shared migrated Postgres via DATABASE_URL.",
+      "evidence": [
+        {
+          "resource": "repo://jobs/deliver-alerts.ts",
+          "version": "repo-file-v1:sha256:b57ddd3bd6da52a6db756b22100c87a80a9cee5f1536184ebd99314ca47f7bb9"
+        },
+        {
+          "resource": "repo://lib/data/db.ts",
+          "version": "repo-file-v1:sha256:926573aec868a626b5d3d5a36def71e8a3b144ac92c2d7fbd6402d154a830568"
+        },
+        {
+          "resource": "repo://lib/db/client.ts",
+          "version": "repo-file-v1:sha256:972eac6f4476395de0bec8e268eed02d5a0588f5bfe4407564e033c8eef25fd7"
+        }
+      ]
+    },
+    {
+      "id": "claim_af3ed7ef4691418eb6285e3194f6fc28",
+      "statement": "scripts/with-keychain.sh loads BETTER_AUTH_SECRET, BETTER_AUTH_URL, GOOGLE_CLIENT_ID, GOOGLE_CLIENT_SECRET and DATABASE_URL from the macOS login Keychain only when they are not already set in the environment, then executes the given command; secrets are not kept in .env files, which .gitignore excludes.",
+      "evidence": [
+        {
+          "resource": "repo://.gitignore",
+          "version": "repo-file-v1:sha256:e0f08581bc67883446ab7eea8757538c43650cf763b3527744724f7c8936613a"
+        },
+        {
+          "resource": "repo://scripts/with-keychain.sh",
+          "version": "repo-file-v1:sha256:161304040d5e5d282922ac249a8efd644316f658f55456e7aded22f401debc31"
+        }
+      ]
+    },
+    {
+      "id": "claim_24f3da725dc043fca5124a6ccacb51cc",
+      "statement": "Storing DATABASE_URL in the Keychain is unsafe for everyday local development because setting it switches the app from the in-memory database to Postgres and turns off local dev sign-in.",
+      "evidence": [
+        {
+          "resource": "repo://lib/auth/dev.ts",
+          "version": "repo-file-v1:sha256:75efe0bfa3cf87e216bd46f8ebe1b5a812515b3e2a272af6003a9e1e154fc7f9"
+        },
+        {
+          "resource": "repo://lib/db/client.ts",
+          "version": "repo-file-v1:sha256:972eac6f4476395de0bec8e268eed02d5a0588f5bfe4407564e033c8eef25fd7"
+        },
+        {
+          "resource": "repo://scripts/with-keychain.sh",
+          "version": "repo-file-v1:sha256:161304040d5e5d282922ac249a8efd644316f658f55456e7aded22f401debc31"
+        }
+      ]
+    },
+    {
+      "id": "claim_7bcf5f20e3444c6db862a5f70d0ce94a",
+      "statement": "In AWS, Terraform creates the app secrets BETTER_AUTH_SECRET, GOOGLE_CLIENT_ID, GOOGLE_CLIENT_SECRET and ALERTS_SECRET empty so their values are set by hand and never enter Terraform state, and the ECS task receives them as container secrets.",
+      "evidence": [
+        {
+          "resource": "repo://infra/README.md",
+          "version": "repo-file-v1:sha256:bd323c70087c28e77af529a5ef11703508cc1af1640a9d18aa6dfc493a260c1a"
+        },
+        {
+          "resource": "repo://infra/modules/athletics/app.tf",
+          "version": "repo-file-v1:sha256:40a73544f2ddeb46fedcc4b074be0c44512afb161e1c61353b59dcfbce1d8ebe"
+        },
+        {
+          "resource": "repo://infra/modules/athletics/secrets.tf",
+          "version": "repo-file-v1:sha256:1afe73b13f8a0c61cdebf0701725d0713d93aa052e117cb71c8754bc014057d1"
+        }
+      ]
+    },
+    {
+      "id": "claim_0a1b9dd231364365b292453f97a1a1e0",
+      "statement": "The AWS task sets the environment that selects the production backends: RDS host, port, name and secret ARN for the database, PHOTO_STORAGE=s3 with a bucket, ALERTS_EMAIL=ses with an sender address, and SMS settings only when SMS is enabled.",
+      "evidence": [
+        {
+          "resource": "repo://infra/README.md",
+          "version": "repo-file-v1:sha256:bd323c70087c28e77af529a5ef11703508cc1af1640a9d18aa6dfc493a260c1a"
+        },
+        {
+          "resource": "repo://infra/modules/athletics/app.tf",
+          "version": "repo-file-v1:sha256:40a73544f2ddeb46fedcc4b074be0c44512afb161e1c61353b59dcfbce1d8ebe"
+        }
+      ]
+    },
+    {
+      "id": "claim_66be7dc82c2b4536aad76a50a40e165b",
+      "statement": "Alert stop links are signed with ALERTS_SECRET, falling back to BETTER_AUTH_SECRET, and when neither is set the app throws in production while using a development-only value elsewhere.",
+      "evidence": [
+        {
+          "resource": "repo://lib/alerts/follow.ts",
+          "version": "repo-file-v1:sha256:76e16042383b155e2168c11946ceb5c7bab3eb0cfa4ab00a5bff6b293c8b450f"
+        }
+      ]
+    },
+    {
+      "id": "claim_bf1c8a1fa71c4dd8857dd0315e809f0b",
+      "statement": "Photo storage uses S3 only when PHOTO_STORAGE is s3, which requires PHOTO_BUCKET and throws otherwise; by default photos are stored under PHOTO_STORAGE_DIR or .data/photos, which is git-ignored.",
+      "evidence": [
+        {
+          "resource": "repo://.gitignore",
+          "version": "repo-file-v1:sha256:e0f08581bc67883446ab7eea8757538c43650cf763b3527744724f7c8936613a"
+        },
+        {
+          "resource": "repo://lib/photos/storage.ts",
+          "version": "repo-file-v1:sha256:2f24910b9bac8aee05ceee9ef7d891b46e7a3c91d2c9de118995cf93448f78e0"
+        }
+      ]
+    },
+    {
+      "id": "claim_664fb55893b044fcab89a666f843343d",
+      "statement": "SITE_URL sets the public base for alert links and defaults to the production hostname, while BETTER_AUTH_URL defaults to http://localhost:3000 and the MCP endpoint is derived from it.",
+      "evidence": [
+        {
+          "resource": "repo://lib/auth/server.ts",
+          "version": "repo-file-v1:sha256:a8b3dc9a2bd3f771c5d1776aa7048bb4210baee790af14f1733d2995bcced18d"
+        },
+        {
+          "resource": "repo://lib/config/site.ts",
+          "version": "repo-file-v1:sha256:96741fabe9041a169df0747c942a9f2dffa17bdccd8d821621cd9fcfccb4c889"
+        }
+      ]
+    },
+    {
+      "id": "claim_2ca8fa4d9dbb4ffc91cf8d8d58106e8f",
+      "statement": "ATHLETICS_NOW pins the app clock to a timestamp for tests and demos and lets time move forward from there; an unreadable value is ignored, and Playwright sets it for the E2E suite.",
+      "evidence": [
+        {
+          "resource": "repo://lib/schedule/time.ts",
+          "version": "repo-file-v1:sha256:807fffe96559f28d781cd5054f974151dd6d9b1f23a9914e90fc275829d768a8"
+        },
+        {
+          "resource": "repo://playwright.config.ts",
+          "version": "repo-file-v1:sha256:3c48bebd65a3f558ff7498b49b6478e91b00a5ce50cc5458994a570a3d2beba3"
+        }
+      ]
+    },
+    {
+      "id": "claim_a31fc83e101d4b1582173cdb43f8241b",
+      "statement": "The E2E suite runs bun run start on port 3210 against a production build with ATHLETICS_NOW pinned, ATHLETICS_DEV_SIGN_IN set to 1 and a non-production Better Auth secret, using the in-memory database, and it runs desktop and 390px projects.",
+      "evidence": [
+        {
+          "resource": "repo://playwright.config.ts",
+          "version": "repo-file-v1:sha256:3c48bebd65a3f558ff7498b49b6478e91b00a5ce50cc5458994a570a3d2beba3"
+        }
+      ]
+    },
+    {
+      "id": "claim_caeef5ad2d9a49c5be713b2f264c7d99",
+      "statement": "The container image runs bun run start under Node, includes the RDS CA bundle, copies lib, jobs, scripts, drizzle and fixtures, and uses bun to run migrations and jobs.",
+      "evidence": [
+        {
+          "resource": "repo://Dockerfile",
+          "version": "repo-file-v1:sha256:00069017fa44d98b1906d9d23a7f9e2c132f09cdea671558f2d0331a28c5249e"
+        }
+      ]
+    },
+    {
+      "id": "claim_4a23220e2706417a8037f15f1696aed9",
+      "statement": "The focused tests for this operational surface are lib/auth/dev.test.ts (dev sign-in gate and made-up roles), lib/db/postgres.test.ts (target precedence, credential cache, RDS TLS) and lib/db/seed.test.ts (fixture load and derived scores).",
+      "evidence": [
+        {
+          "resource": "repo://lib/auth/dev.test.ts",
+          "version": "repo-file-v1:sha256:4fe68bd28b5b21fd7944a447dbe2203f9a57671d124c062a6252bbc70fd56b25"
+        },
+        {
+          "resource": "repo://lib/db/postgres.test.ts",
+          "version": "repo-file-v1:sha256:2ac71a9bcf26b058480d10628a33001f2942b570b28e360e2e06065e48e7ffba"
+        },
+        {
+          "resource": "repo://lib/db/seed.test.ts",
+          "version": "repo-file-v1:sha256:68586e14f6079538785d82ced0078c4bf7a8744069271bb14694fc980bc67fdc"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.9.0",
+    "at": "2026-12-28T08:16:14.982Z"
+  }
+}

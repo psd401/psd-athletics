@@ -1,58 +1,68 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:71d993148d1e17f4d37001d775dfe99a420910665697231fcc226cd300e44a44",
+  "pageVersion": "sha256:7eaece09277f2e1c7a24e48da220065f3cf14a0f16130ebfb405eebc5956593d",
   "claims": [
     {
       "id": "claim_d5dcebbfe57f47d9adb4c91959c4a82f",
-      "statement": "The app router contains only app/layout.tsx and app/page.tsx: RootLayout renders html lang=\"en\" and body with metadata title \"PSD Athletics\", and the Home component is the only route at /; there are no other routes, route handlers or middleware in the repo.",
+      "statement": "RootLayout (app/layout.tsx) renders html lang=\"en\" with metadata title \"Peninsula Athletics\", imports the Nexus token CSS, the school theme CSS and three next/font families, and wraps every page; the route tree nests the district hub at /, the shared school template at /ghh and /phs, and the Athletics Studio under app/studio with its own layout.",
       "evidence": [
         {
-          "resource": "repo://app/layout.tsx#L1-L15",
-          "version": "repo-lines-v1:sha256:c7696e33185976da441cbad366d17632112922b8501b5a6b3eb996341da11a9b:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZlZDAzOWNiMWM0MzA0OTlkYzkyNDZiZTdhNDIyMWYwMDM4NTU4ODhjMjk5YzMzMTk2MmQ1MDAxMWNjZjczM2UiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+          "resource": "repo://app/%5Bschool%5D/page.tsx",
+          "version": "repo-file-v1:sha256:cb2ace1928bee491a2c2982fd8b3680d9716ff87c4786c535975a879b692717b"
         },
         {
-          "resource": "repo://app/page.tsx#L1-L11",
-          "version": "repo-lines-v1:sha256:1d0ba8c0c49bf41c3a6aca3f20f1bc888ea8e0f652a9c77dfbcbca65bd57b620:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjgxZmI4MTA2Nzg5ODFmODQyN2U1YTZmNDgxODkyNjRhMjBjNTI2NDY4NTZjZDI3YWY2YWY4ODhkYzEzNzMxNTIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+          "resource": "repo://app/layout.tsx#L1-L19",
+          "version": "repo-lines-v1:sha256:b4ca28b1ecadba85fb5b43b94bcf95247a1c0171e1601d1a134436cf63aed3b6:eyJzZWxlY3RlZExpbmVDb3VudCI6MTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZlZDAzOWNiMWM0MzA0OTlkYzkyNDZiZTdhNDIyMWYwMDM4NTU4ODhjMjk5YzMzMTk2MmQ1MDAxMWNjZjczM2UiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://app/page.tsx#L1-L85",
+          "version": "repo-lines-v1:sha256:3047cb28efe9e8f7e6f408bfacad9a673b89eac0a79d74edbbe635d66ae19675:eyJzZWxlY3RlZExpbmVDb3VudCI6ODUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZhNDAyNTQ1NGMzNzEwMTNjYWUyMjY0OGVlZjFmZWZjNzYwOGY5NjhjMTc2NDc3MWUwODMzYTQ1MWYyNzY0MjIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://app/studio/layout.tsx#L1-L68",
+          "version": "repo-lines-v1:sha256:91bc9b536ba7e3e9b3f84b4c7aeb4393179ea74c9ad1d821bf597b19158bc7df:eyJzZWxlY3RlZExpbmVDb3VudCI6NjgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZlZDAzOWNiMWM0MzA0OTlkYzkyNDZiZTdhNDIyMWYwMDM4NTU4ODhjMjk5YzMzMTk2MmQ1MDAxMWNjZjczM2UiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
         }
       ]
     },
     {
       "id": "claim_cd6d511cb1db425e903332b0628be832",
-      "statement": "The home page is a static placeholder that renders an h1, a notice that the site is being built with a pointer to docs/SPEC.md, and an example Counter labelled \"Example counter\".",
+      "statement": "The home route / (app/page.tsx) is a server-rendered district hub, not a placeholder: it calls connection() so live state is computed per request, loads games, schools, honors and teams through appDb() and lib/data/queries, derives the week, ticker and Fish Bowl band with lib/schedule helpers, and renders the hub components.",
       "evidence": [
         {
-          "resource": "repo://app/page.tsx#L1-L11",
-          "version": "repo-lines-v1:sha256:1d0ba8c0c49bf41c3a6aca3f20f1bc888ea8e0f652a9c77dfbcbca65bd57b620:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjgxZmI4MTA2Nzg5ODFmODQyN2U1YTZmNDgxODkyNjRhMjBjNTI2NDY4NTZjZDI3YWY2YWY4ODhkYzEzNzMxNTIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+          "resource": "repo://app/page.tsx#L1-L85",
+          "version": "repo-lines-v1:sha256:3047cb28efe9e8f7e6f408bfacad9a673b89eac0a79d74edbbe635d66ae19675:eyJzZWxlY3RlZExpbmVDb3VudCI6ODUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZhNDAyNTQ1NGMzNzEwMTNjYWUyMjY0OGVlZjFmZWZjNzYwOGY5NjhjMTc2NDc3MWUwODMzYTQ1MWYyNzY0MjIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
         }
       ]
     },
     {
       "id": "claim_9ef6e9238b4a4bf2a3abaadc3f6b6f54",
-      "statement": "Counter is a \"use client\" component that keeps an in-memory useState count starting at 0, shows it in an output element inside a section labelled by its label prop, and increments it on each click of an Increment button; it has no persistence.",
+      "statement": "The template Counter component and its test are no longer in the repo; no current route or component imports or renders Counter, so the production pages carry no starter scaffolding.",
       "evidence": [
         {
-          "resource": "repo://components/counter.tsx#L1-L27",
-          "version": "repo-lines-v1:sha256:0572ee28599fcf375dc58fd582368e3f7a2bd0e223df4c52db940b529805e6d8:eyJzZWxlY3RlZExpbmVDb3VudCI6MjcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ1ZmYzZTg1ZDY3MTVhN2E5ZDBmNmMxYjMyZjMwY2Q4Y2IxNDRjYzc5YzhhYmFlOTUzZWExMzc4ODlmYWUyZGUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
-        }
-      ]
-    },
-    {
-      "id": "claim_386bd91e49644e11b68f30b229e7f851",
-      "statement": "The Counter test contains two behavior tests: the labelled region is rendered and the status role starts at \"0\", and two clicks on the Increment button produce \"2\"; the tests query by role and interaction, not snapshots.",
-      "evidence": [
+          "resource": "repo://app/%5Bschool%5D/page.tsx",
+          "version": "repo-file-v1:sha256:cb2ace1928bee491a2c2982fd8b3680d9716ff87c4786c535975a879b692717b"
+        },
         {
-          "resource": "repo://components/counter.test.tsx#L1-L24",
-          "version": "repo-lines-v1:sha256:57f60916635843569cfd507dd8fde0e3b35ebe912e484699c97595f126fd3e1f:eyJzZWxlY3RlZExpbmVDb3VudCI6MjQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjJmNjY4OGI5MjBhY2RlNTRmNDI0MTMzYmMyZGRmZWFhNzE2YTBkZDMzN2QxMTc3ZjRkYWMwMWZjODllNzY5YjAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY2ZjViNDBiMTU4NDU3ZDE3ODY0ZjIxNzkwNzg2ZGQ1YTJlY2RiNjRiNjZhNjUxZjc4OGQ0ZTI1Y2QzMzAzZDIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+          "resource": "repo://app/layout.tsx#L1-L19",
+          "version": "repo-lines-v1:sha256:b4ca28b1ecadba85fb5b43b94bcf95247a1c0171e1601d1a134436cf63aed3b6:eyJzZWxlY3RlZExpbmVDb3VudCI6MTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZlZDAzOWNiMWM0MzA0OTlkYzkyNDZiZTdhNDIyMWYwMDM4NTU4ODhjMjk5YzMzMTk2MmQ1MDAxMWNjZjczM2UiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://app/page.tsx#L1-L10",
+          "version": "repo-lines-v1:sha256:ce16a8fbddea025fa4cc688993f4ceb162833444f2ff10d00b3ba63b9092a2c0:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZhNDAyNTQ1NGMzNzEwMTNjYWUyMjY0OGVlZjFmZWZjNzYwOGY5NjhjMTc2NDc3MWUwODMzYTQ1MWYyNzY0MjIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQ3MzI0ZjY3MTE2NDEyYzE3MzMwOWMyOTNjODhjNjY0ZmNjM2ZiMWI1Y2Q1M2Y1ZTEyMzgxODg0YWY4NDVlOWUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImJhNzk3ZTA0MDIyNDkwYjFhYTMyZjljYmUzMmI2MjEwMzhjOGNkY2IwM2UzMjBhODk4MmE0YTVhM2RjZjU0MDUifQ"
         }
       ]
     },
     {
       "id": "claim_bf2ca836c9cc4bb9b186fce330690c22",
-      "statement": "The template stack is Next.js ^16 (App Router), React and react-dom ^19, TypeScript ~5.9 in strict mode with noUncheckedIndexedAccess, Vitest ^4 with jsdom and @testing-library/react, and ESLint ^9 with flat config; Bun is the package manager with bun.lock committed.",
+      "statement": "The stack is Next.js ^16.5.2 (App Router), React and react-dom ^19.3.1, TypeScript ~5.9.3 in strict mode with noUncheckedIndexedAccess, Vitest ^4.1.12 with jsdom and @testing-library/react ^16.3.3, ESLint ^9.39.5 with flat config, Playwright 1.66.0 for end-to-end tests, and Drizzle ORM with Better Auth over Postgres or PGlite; Bun is the package manager with bun.lock committed.",
       "evidence": [
         {
-          "resource": "repo://package.json#L1-L33",
-          "version": "repo-lines-v1:sha256:12cbb51a4521e7e8c9aa2e00050ace987f4849098c2406c3a94047fc30316d59:eyJzZWxlY3RlZExpbmVDb3VudCI6MzMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE2ZmIwOGZkYTFhY2I5NTdiNjExNmJkMzc4MTFhMWZlNDFhMDE2MTFjMDYzMWVkYmY3ODZkNjg4OWEyN2E1NWMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+          "resource": "repo://bun.lock#L1-L3",
+          "version": "repo-lines-v1:sha256:711259038d07a2fde858bd1bdd4a7956c9c0964b209c1406b7c5befd90012e4a:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYTZmYjA4ZmRhMWFjYjk1N2I2MTE2YmQzNzgxMWExZmU0MWEwMTYxMWMwNjMxZWRiZjc4NmQ2ODg5YTI3YTU1YyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiN2RiMWU5MWQwMDExYzljOGM2ZWM1OGJhNDJhOTE1NmFhMTI4ZjNmNzU0YTgxZmVkMjc3OTcwNWE4YTk3NmQyMSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiODQwMWU2M2IxZThkN2QxNTUxOWEzNGI0YWNhZGJlMTQ0ZWY2ZTIyOTY2M2FkM2Y2ZjUxYmEzYzcyMzkxOTY1NyJ9"
+        },
+        {
+          "resource": "repo://package.json#L28-L53",
+          "version": "repo-lines-v1:sha256:7007411086de4eecdaee7e623fa02890de7dd2d5391b12d21904092d485db98a:eyJzZWxlY3RlZExpbmVDb3VudCI6MjYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMwODdiYTY2YmFmZWE3ZTExMjRjMjdlY2NjMzdmMzA3NjMyM2Q1MjdjYzIzOTIzNGJhOWRhNmJhYTMyOTYxOTAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU4OGNhNmNhMWQ2ZDYxMjE2ODIxNmMwNDI4NjY5MzE0ZGE3YWYxNTgwNGIwZjY3ZGJhYzgwNzY1YzZjNDlmZjUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijk0YjJhYTJjNzg3MGI4OWIwYjVhNmQ3ZWI5N2JkOWFkNWZmNzhiZjZlZDk2MjRjOWExZGM2YmNkNWUwNTY4MzAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoyLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImRmNzM5YTA2YzFjYmIxMjQ0ZTMzNjNkMzhiY2Y5ZmE1MGNlODRmZWQzOTljMjE5M2EzYzdmMDhkNTk5MThiMmEifQ"
         },
         {
           "resource": "repo://tsconfig.json#L1-L44",
@@ -62,15 +72,15 @@
     },
     {
       "id": "claim_c860e710aba646d8b9e40fec834cdbf8",
-      "statement": "The package.json scripts are dev (next dev), build (next build), start, lint (eslint .), typecheck (tsc --noEmit), test (vitest run) and test:watch (vitest); the AGENTS.md commands bun run dev, build, test, lint and typecheck map onto these scripts.",
+      "statement": "The package.json scripts are dev (next dev), build (next build), start, lint (eslint .), typecheck (tsc --noEmit), test (vitest run), test:watch (vitest), db:generate (drizzle-kit generate), db:migrate and db:seed (bun scripts/*.ts), test:e2e (next build and playwright test) and job (bun scripts/job.ts); the AGENTS.md commands bun run dev, build, test, lint and typecheck map onto these scripts.",
       "evidence": [
         {
-          "resource": "repo://AGENTS.md#L36-L44",
-          "version": "repo-lines-v1:sha256:ba9389d32399e86f52420d51329660a630b9b1eeea6bf4be363c76df84850f1d:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNjk4ZmRlOTZkMmVlZmQzY2NkYjdiNTdiY2FjYzAxZmVjYTg4MjI1NWE5NWE4ZmJiMzBhMzgzYmE1YmU3NjJjYyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZDkxYTZmMmI1OGEyMDQ1MzllYjVjN2FiMDA0OGMzYWIxMWJmMGUxMmZiZDAzZjY3MzU3MTk3ZjcxMzY0N2Y1YiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNDkzZWQ2ZmE2NTcyNmE1OGU5YmFjOWY4YmUxZDliODA5MTQxN2EwMzg3YmYwYjNhMjhlMWE2MDg5Y2IwOWU1NSJ9"
+          "resource": "repo://AGENTS.md#L25-L40",
+          "version": "repo-lines-v1:sha256:d9d3ca07d9cae7413cdde749585d6daeaedabd4a27a3cea1a4512c56e5510c3e:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjAxMTUxYzQ2MTljYmU4NjEyNmJlOGVjZDQ2Yzk0YmY1ZTFkNGQxYzY5MDhjMWYxYWNlOTIzZjdjMmY2MmNhNDkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImQzOWNjYTQ1ZWRiOTRlMWE1YWQyYzhiZWU2YWY0MjBkYzNjMjg3NTYwMDEyZDI2Y2JhMTg0NWUyMDk2YWIwYTgifQ"
         },
         {
-          "resource": "repo://package.json#L6-L14",
-          "version": "repo-lines-v1:sha256:88cf977a87014dd7d09a5986b3214063c8e6e08f925773da84c17bdf34c31a50:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNTMxY2Q4NjdiYzE0NDM1MTQ3NDhhOTJmNjQ4MmM2ZDg2NjFmZmE3ZjlkZWExYzFmNmUxODMxYmViMjAxNmY5NiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYmEzYjQ2OWQ5ZTA5NzU3MjI0NjY2NzM0YzllZjdiMjU0ZDg4NTM0ZjVkNWJiNzA5ODk2MDgwNWM1NTNkYzMwNyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNjQ3MWNmM2Q4MWNkMDM1YWVjMmZjZWJlYjliMGI2YzVjNWYxZWM1NDlhZGE5NDU1Njk5MDFiZjhjZmMyMGMyNiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOGQ0YWE1MTE1OGRmNTU3NjBmZmJmMjgyN2E2ZjY4NWVmODZiMjc3NmQwMWU2MDhiNTk3ZTFhNWZiZWVhMTM2NyJ9"
+          "resource": "repo://package.json#L6-L17",
+          "version": "repo-lines-v1:sha256:13b5e42dfdfaccb0e72f3d1e55bfe0b0547dabaab03307bc6c7df79f46b71df7:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjUzMWNkODY3YmMxNDQzNTE0NzQ4YTkyZjY0ODJjNmQ4NjYxZmZhN2Y5ZGVhMWMxZjZlMTgzMWJlYjIwMTZmOTYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjhmZDIxOGNlNmEwNTMxZjMzNTY0NzEwYjhlMjVkNmI0ZDQyZTY4MmEwMmJlNGI1NWMzNjdhYTRiNDQ0MmFjZjYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjY0NzFjZjNkODFjZDAzNWFlYzJmY2ViZWI5YjBiNmM1YzVmMWVjNTQ5YWRhOTQ1NTY5OTAxYmY4Y2ZjMjBjMjYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjM4OTdhYTFmM2EzNzM3NGNjOTFiYTdiYzI1NjM5YTQxYTRlNTk1OTdkNmQ1NjVjYmQ4ZGQwM2NjOTVmMjExMDMifQ"
         }
       ]
     },
@@ -90,35 +100,35 @@
     },
     {
       "id": "claim_b59503db80524b7d91dbf7da80c92736",
-      "statement": "The ESLint flat config extends eslint-config-next core-web-vitals and TypeScript rules, globally ignores build and dependency output plus design/ and vendor/, and sets vitest/expect-expect, vitest/no-focused-tests and vitest/no-disabled-tests to error for test files, so assertion-free tests and committed .only or .skip fail lint.",
+      "statement": "The ESLint flat config extends eslint-config-next core-web-vitals and TypeScript rules, globally ignores .next, out, node_modules, next-env.d.ts, coverage, design and vendor, and sets vitest/expect-expect, vitest/no-focused-tests and vitest/no-disabled-tests to error for **/*.test.{ts,tsx} files and e2e/**/*.spec.ts specs, so assertion-free tests and committed .only or .skip fail lint.",
       "evidence": [
         {
-          "resource": "repo://eslint.config.mjs#L1-L21",
-          "version": "repo-lines-v1:sha256:3e8beb578124424f1bd7200d762c013466976d903c73b49c31555755f0179e70:eyJzZWxlY3RlZExpbmVDb3VudCI6MjEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijc1OWVmZTY5OGU1ZjUyYzQ5NjM5NTljZGVkYzM4MTg1ODBlMzJiNjk0ZDliYjAyYWI0ODM1NWY3N2VhMTU0NDYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU1ZTI2Y2Q5MjM2NmY2MGQ4ZWQ5MmQwMjM5ZjA3ZmVmNzRjYWMxNGFhNjlhZGRmOWMyY2MwZDExZWIwMGE0NjMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+          "resource": "repo://eslint.config.mjs#L1-L22",
+          "version": "repo-lines-v1:sha256:b78fc05fec235b6853d6a4e51315fa7156e443df391f1cde8c46ce594d6f1ef5:eyJzZWxlY3RlZExpbmVDb3VudCI6MjIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijc1OWVmZTY5OGU1ZjUyYzQ5NjM5NTljZGVkYzM4MTg1ODBlMzJiNjk0ZDliYjAyYWI0ODM1NWY3N2VhMTU0NDYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU1ZTI2Y2Q5MjM2NmY2MGQ4ZWQ5MmQwMjM5ZjA3ZmVmNzRjYWMxNGFhNjlhZGRmOWMyY2MwZDExZWIwMGE0NjMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
         }
       ]
     },
     {
       "id": "claim_2cd5e73f15d04fb88f74e715cee4c86e",
-      "statement": "tsconfig.json defines the @/* path alias to the repo root and excludes node_modules, design and vendor from type checking; no current source file uses the alias.",
+      "statement": "tsconfig.json defines the @/* path alias to the repo root and excludes node_modules, design and vendor from type checking; no current source file imports through the alias, and modules import each other by relative path.",
       "evidence": [
         {
-          "resource": "repo://app/page.tsx#L1-L1",
-          "version": "repo-lines-v1:sha256:81fb810678981f8427e5a6f48189264a20c52646856cd27af6af888dc1373152:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiODFmYjgxMDY3ODk4MWY4NDI3ZTVhNmY0ODE4OTI2NGEyMGM1MjY0Njg1NmNkMjdhZjZhZjg4OGRjMTM3MzE1MiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiODFmYjgxMDY3ODk4MWY4NDI3ZTVhNmY0ODE4OTI2NGEyMGM1MjY0Njg1NmNkMjdhZjZhZjg4OGRjMTM3MzE1MiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZjc5NDQwYTA3OTRkNzI2M2IxOGIxNDFiMjI4NDZmZTZjYTc0MWY3MDBiMThhOGQ0YzRmNjA3OTkwZDNlZWIwZSJ9"
+          "resource": "repo://app/page.tsx#L1-L10",
+          "version": "repo-lines-v1:sha256:ce16a8fbddea025fa4cc688993f4ceb162833444f2ff10d00b3ba63b9092a2c0:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZhNDAyNTQ1NGMzNzEwMTNjYWUyMjY0OGVlZjFmZWZjNzYwOGY5NjhjMTc2NDc3MWUwODMzYTQ1MWYyNzY0MjIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQ3MzI0ZjY3MTE2NDEyYzE3MzMwOWMyOTNjODhjNjY0ZmNjM2ZiMWI1Y2Q1M2Y1ZTEyMzgxODg0YWY4NDVlOWUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImJhNzk3ZTA0MDIyNDkwYjFhYTMyZjljYmUzMmI2MjEwMzhjOGNkY2IwM2UzMjBhODk4MmE0YTVhM2RjZjU0MDUifQ"
         },
         {
-          "resource": "repo://tsconfig.json#L11-L44",
-          "version": "repo-lines-v1:sha256:42821e053f4c85f3a5a331549e6c797a842a1927ff89018134805c7db209fa89:eyJzZWxlY3RlZExpbmVDb3VudCI6MzQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjViNWIzYmNjMWFjMTQ2MDRjYjIyOTA5OGU5MTA1YmRiOTczNmEwMjE0Y2RhOWQxNDIwOWU3NWEzNmE1NmIxYzAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjM1YzhkMWYxNWI0ZDk3ZmMxNmQzYjZkMWVkNGE0OTNkMjljMWEzNDU2MjRjM2Y1YWI2MThkYmNhZmE5MDMxNzQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+          "resource": "repo://tsconfig.json#L1-L44",
+          "version": "repo-lines-v1:sha256:e34297447c10581be8122ec91d94ba65f4886f22ca0150e1ecf8d1aef881f739:eyJzZWxlY3RlZExpbmVDb3VudCI6NDQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE2ZmIwOGZkYTFhY2I5NTdiNjExNmJkMzc4MTFhMWZlNDFhMDE2MTFjMDYzMWVkYmY3ODZkNjg4OWEyN2E1NWMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
         }
       ]
     },
     {
       "id": "claim_5df97c91bed74f1fbd1359f7d7cefc7d",
-      "statement": "next.config.ts sets only reactStrictMode: true.",
+      "statement": "next.config.ts sets reactStrictMode: true, marks @electric-sql/pglite as a server-external package so its WebAssembly and data files load at runtime, and sets images to unoptimized.",
       "evidence": [
         {
-          "resource": "repo://next.config.ts#L1-L7",
-          "version": "repo-lines-v1:sha256:c5efcdb15ee66db5a3a749082d8a2d68abdd0555ce251baee0e3fd920b4c55b5:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYWY2NzkyNzBhYWJkODI3ZDg3OTQ1YzlmYmJjNDc4YjE4Mzk0ZDJlMWZkNTcxNmMzNjVlMmI1ZTJiMTFiZWRkNiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNWNiYzE3Y2E4ZjczNTk0NzY3ODMwYTM2ZWVlYWM0Y2U1ZmVhNWRkMzg3ODU1ZWE3NGY0NTE5MTkxOTVkNWMxMyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+          "resource": "repo://next.config.ts#L1-L12",
+          "version": "repo-lines-v1:sha256:0e372e404f233e0784376d898bda1f60c7797879d7028cb1fe93357e069ec7b9:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFmNjc5MjcwYWFiZDgyN2Q4Nzk0NWM5ZmJiYzQ3OGIxODM5NGQyZTFmZDU3MTZjMzY1ZTJiNWUyYjExYmVkZDYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjVjYmMxN2NhOGY3MzU5NDc2NzgzMGEzNmVlZWFjNGNlNWZlYTVkZDM4Nzg1NWVhNzRmNDUxOTE5MTk1ZDVjMTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
         }
       ]
     },
@@ -127,26 +137,34 @@
       "statement": "The repo policy in AGENTS.md requires running tests through bun run test, which maps to vitest run, and forbids bare bun test because it uses Bun's own runner; bun run build must pass before a PR.",
       "evidence": [
         {
-          "resource": "repo://AGENTS.md#L36-L56",
-          "version": "repo-lines-v1:sha256:2048258f5ca94c3c8fe8231dd4e9a14f6fc2efed2b91ca7fb9f1b0fcf71af5c2:eyJzZWxlY3RlZExpbmVDb3VudCI6MjEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjExYjk1NmRiMDNhNzk4ODc2MmRhNjUyMzUyYmEyMTJhYmNkYjBlMDE4YTBmMzE3YTE3OWI0MjhkNjU0MDllN2UiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImQ5MWE2ZjJiNThhMjA0NTM5ZWI1YzdhYjAwNDhjM2FiMTFiZjBlMTJmYmQwM2Y2NzM1NzE5N2Y3MTM2NDdmNWIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjIzMjQ5NjlmMDM0MWIzM2YyYzA2YzdhOTRiYTlmMWY3YjRjYmMzZTE3OTg5YWIwN2IzYTBjNjcwMGQ3YTZmNjIifQ"
+          "resource": "repo://AGENTS.md#L25-L40",
+          "version": "repo-lines-v1:sha256:d9d3ca07d9cae7413cdde749585d6daeaedabd4a27a3cea1a4512c56e5510c3e:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjAxMTUxYzQ2MTljYmU4NjEyNmJlOGVjZDQ2Yzk0YmY1ZTFkNGQxYzY5MDhjMWYxYWNlOTIzZjdjMmY2MmNhNDkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImQzOWNjYTQ1ZWRiOTRlMWE1YWQyYzhiZWU2YWY0MjBkYzNjMjg3NTYwMDEyZDI2Y2JhMTg0NWUyMDk2YWIwYTgifQ"
+        },
+        {
+          "resource": "repo://package.json#L11-L11",
+          "version": "repo-lines-v1:sha256:241fc249efa71b0e7a97f7f4eb8b89494a59cb3f87d71be6aad63aa3ba5e3d3c:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMjQxZmMyNDllZmE3MWIwZTdhOTdmN2Y0ZWI4Yjg5NDk0YTU5Y2IzZjg3ZDcxYmU2YWFkNjNhYTNiYTVlM2QzYyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMjQxZmMyNDllZmE3MWIwZTdhOTdmN2Y0ZWI4Yjg5NDk0YTU5Y2IzZjg3ZDcxYmU2YWFkNjNhYTNiYTVlM2QzYyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMjJkMDIyOGJiNTE3Njg3N2UyYzU2NDdkNTlkMTQxZjhhODVjYzk1YzFiN2RmNDBiMmRkOWIwYzkzZjFjOGRmYiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMzNiYjU5MzU3NjZmNWUxN2IzNmQ0NmJlYWJlMjJhY2NjODQyMWI4OGRjNDIxNzA3MDExYTYxMzc0NWVkMzUxMyJ9"
         }
       ]
     },
     {
       "id": "claim_f10b3c54e31f439baed072107d309506",
-      "statement": "The template keeps at least one behavior-asserting test because psd-ci fails repositories with zero tests, and the Counter test is the only test file in the repo.",
+      "statement": "AGENTS.md states that a zero-test repository fails psd-ci, so the repo must keep behavior-asserting tests; the repo now has many colocated *.test.ts(x) files and Playwright specs in e2e/, so the template's single Counter test is no longer the only test.",
       "evidence": [
         {
           "resource": "repo://.github/workflows/psd-ci.yml#L1-L11",
-          "version": "repo-lines-v1:sha256:2b2c88744892a5bcc00f3c3a9fc6c1e980d65b4ddc418f65642223fe8adea417:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA2ZTFiMzJmYTA5MDc5YWUyZjAwMDFmZmYwZWNhMjdiNDk4NTk1N2Q0ZWI0ODU3OTI5YjNjZjA1OGZhYWU1NDEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA2M2MwNTQ2MWZkMWM1MzI0YjJmNzkwN2M0ZWE5OTRkNTgwYjlkYjI5ZDcyMTdjODIzMDRiNWZhOGU4NmJmMzIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+          "version": "repo-lines-v1:sha256:d003ee14498b240c2d39216696a8f0f9236da28ba8690e1c7843ff8ca05ca34e:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA2ZTFiMzJmYTA5MDc5YWUyZjAwMDFmZmYwZWNhMjdiNDk4NTk1N2Q0ZWI0ODU3OTI5YjNjZjA1OGZhYWU1NDEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk4NjNmMmMwOGNkMDBhYmQ0YjJmZmU5OTEyNWViNTg3NWNhOGJiNDk2OTZkMjM5YTViNWRjYzgxNTNkODBlZjEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
         },
         {
-          "resource": "repo://components/counter.test.tsx#L1-L24",
-          "version": "repo-lines-v1:sha256:57f60916635843569cfd507dd8fde0e3b35ebe912e484699c97595f126fd3e1f:eyJzZWxlY3RlZExpbmVDb3VudCI6MjQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjJmNjY4OGI5MjBhY2RlNTRmNDI0MTMzYmMyZGRmZWFhNzE2YTBkZDMzN2QxMTc3ZjRkYWMwMWZjODllNzY5YjAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY2ZjViNDBiMTU4NDU3ZDE3ODY0ZjIxNzkwNzg2ZGQ1YTJlY2RiNjRiNjZhNjUxZjc4OGQ0ZTI1Y2QzMzAzZDIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+          "resource": "repo://AGENTS.md#L31-L31",
+          "version": "repo-lines-v1:sha256:da3d2ca8ef29b671b7d61d686d228c30a55e94013f505d7b3dc76511b1f5d010:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZGEzZDJjYThlZjI5YjY3MWI3ZDYxZDY4NmQyMjhjMzBhNTVlOTQwMTNmNTA1ZDdiM2RjNzY1MTFiMWY1ZDAxMCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZGEzZDJjYThlZjI5YjY3MWI3ZDYxZDY4NmQyMjhjMzBhNTVlOTQwMTNmNTA1ZDdiM2RjNzY1MTFiMWY1ZDAxMCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMzkyNzc3ODY2NGQyOWVkNGZhNTBlZTFlMDc5MjFhNTIxNDBhZmYxNjIyNDFkZTk1YTZkZmY1NDAxNzQ0NzYxYyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYjMyZDI3YmU4MDIyODQ1ZWVmMWI3NjA3ZDJhNDc0NGM2ZmE5ZTI0MDFmNzdlODE4ZTRlNzlkZjk0NWZjMGEwZiJ9"
         },
         {
-          "resource": "repo://components/counter.tsx#L8-L14",
-          "version": "repo-lines-v1:sha256:02955d0c99a02968815b0da89449db50818c475e0bf5098a27c5c5ce061f6016:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiODY3YWRhZTg1OGFmODQ5YjllNDQzZjBjMzQwZTc1N2VhMzcyNjZjODk3ZTE5ZWQ0NzhlNGNmZWEyN2Q2NzdjYSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNjU5NzEyMDYxNzQ3OWEyMWQ2OWQ1MTEyYjcxMTU2ZWY5MWY5M2Y5Zjg4NzVjY2M0Y2M3ZDBjYjFkN2E0ZmE3NCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYjc5MGM5ZTVjYjNjNmY2ZDZhZjM4MjRmN2YwODYwNjM5MTRjNDdhYjViNWJkYWVhMWVjNGYzN2YyYTJhODEwOSJ9"
+          "resource": "repo://app/api/health/route.test.ts#L1-L8",
+          "version": "repo-lines-v1:sha256:0b3f59daf4e09fb325c99e6978de8a342d558392b7e1c588ca2b423c0c3270ac:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNGNkMGQyYTcyMzFlMjY5NGM4OGNkZDU1Y2VlMTU4ZGYyNTE5ODRhNzlmNDRhNTI1ODBhMjdiZTA5ZDk2YjI3ZiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiM2M3NDE1OTE2OTExNDM4MjFkYWU1OTY2OTA2NGFiMGE4N2VlOTNjYzU1NDY1YWY1ODZiZWU1YTA4MWU3NzNjOCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNzNjYjZmOWY0ZjI3NGE2Y2IxNWRiMjUwZDkyNGZlNjQzMDRmNTVmZWYwNWQyN2QxZDE1ZTA0MDQ0MThkNTU2NCJ9"
+        },
+        {
+          "resource": "repo://e2e/hub.spec.ts",
+          "version": "repo-file-v1:sha256:6a5f091996dbdf36187a16ac2fb508d4a246cf6289049081131d286ff1ac6cd5"
         }
       ]
     },
@@ -163,6 +181,6 @@
   ],
   "verification": {
     "by": "openwiki/0.9.0",
-    "at": "2026-11-30T08:18:57.389Z"
+    "at": "2026-12-28T08:16:14.982Z"
   }
 }

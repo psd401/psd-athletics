@@ -1,0 +1,300 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:2d0903cf1b6be0d8a9f5098eaeb7164fb67b59e7a2c34f00d5aa8d2334636915",
+  "claims": [
+    {
+      "id": "claim_a4e6705fc1c04205a1a135461f030cc9",
+      "statement": "The MCP endpoint is POST /mcp; GET and DELETE return 405 with Allow: POST, and the server is stateless streamable HTTP that builds a new MCP server per request.",
+      "evidence": [
+        {
+          "resource": "repo://app/mcp/route.ts",
+          "version": "repo-file-v1:sha256:b7174b4863fedc785d9e1567692610cd452d19dc03b08f51ec581bf90466e93b"
+        },
+        {
+          "resource": "repo://lib/mcp/server.ts",
+          "version": "repo-file-v1:sha256:35e4bb18917203ac1cfad5581dbb94a2d9b5cfc2039ed38089ad3413d95a1d95"
+        }
+      ]
+    },
+    {
+      "id": "claim_fdf1c38eda064a7ebff4b5780ea988aa",
+      "statement": "Bearer tokens are verified by requireMcpAuth against signature, issuer, audience (the /mcp resource) and expiry before any tool runs; unauthenticated or invalid requests get the RFC 9728 challenge or 401, and the server does not pass tokens to other services.",
+      "evidence": [
+        {
+          "resource": "repo://app/mcp/route.ts",
+          "version": "repo-file-v1:sha256:b7174b4863fedc785d9e1567692610cd452d19dc03b08f51ec581bf90466e93b"
+        },
+        {
+          "resource": "repo://docs/MCP.md",
+          "version": "repo-file-v1:sha256:db1c314b0966673012eaa183be14bf1a9be66182023aeefe83462a99846a1342"
+        },
+        {
+          "resource": "repo://e2e/mcp.spec.ts",
+          "version": "repo-file-v1:sha256:7e093ae531b2b92b385cd9769646f298ab7c27306d2034e5609b4ddb8497fdac"
+        },
+        {
+          "resource": "repo://lib/auth/server.ts",
+          "version": "repo-file-v1:sha256:a8b3dc9a2bd3f771c5d1776aa7048bb4210baee790af14f1733d2995bcced18d"
+        }
+      ]
+    },
+    {
+      "id": "claim_a106b297f0744f6893126f3ea058219d",
+      "statement": "Access tokens are audience-bound to the resource ${BETTER_AUTH_URL}/mcp through the Better Auth mcp plugin, which also allows dynamic client registration and always asks the person for consent on the /connect page.",
+      "evidence": [
+        {
+          "resource": "repo://app/connect/page.tsx",
+          "version": "repo-file-v1:sha256:02ef5183dfeb7a96cce8280b361a1ac0058201f20fdf0f36672fd9c7da402725"
+        },
+        {
+          "resource": "repo://lib/auth/server.ts",
+          "version": "repo-file-v1:sha256:a8b3dc9a2bd3f771c5d1776aa7048bb4210baee790af14f1733d2995bcced18d"
+        }
+      ]
+    },
+    {
+      "id": "claim_be82674fb5a448eba9b3373689bf4cf3",
+      "statement": "resolveConnection maps verified token claims to one agent_connection per person and OAuth client: it reuses the newest unrevoked connection for that pair, updating lastUsedAt and expiresAt, and otherwise inserts a new connection named after the OAuth client.",
+      "evidence": [
+        {
+          "resource": "repo://lib/mcp/connection.test.ts",
+          "version": "repo-file-v1:sha256:56e77eb3476d01624dff41cf5027adfff9f9ab75e85d67bc980c1d0e34831f07"
+        },
+        {
+          "resource": "repo://lib/mcp/connection.ts",
+          "version": "repo-file-v1:sha256:80b40ca1c4a788e30ca7bb50002498b17a231e5a009980d9ddc08cd04f2b1b98"
+        }
+      ]
+    },
+    {
+      "id": "claim_71b2b0afa9a2451aa9a1bdca24871cb6",
+      "statement": "Revoking an assistant sets revokedAt on the person's own connection and, in one transaction, deletes that person's OAuth access tokens, refresh tokens and consent for the same OAuth client; the Studio Assistants page triggers this through turnOffAction.",
+      "evidence": [
+        {
+          "resource": "repo://app/studio/assistants/actions.ts",
+          "version": "repo-file-v1:sha256:96da5999de12d5458e1b46b890cc059c68e5dd831d6f9b3627808733aff0d31c"
+        },
+        {
+          "resource": "repo://app/studio/assistants/page.tsx",
+          "version": "repo-file-v1:sha256:d734a1a14e7d9baff96b7be447c544dfe7fcd3c3758c57336ec45a78bb2c6ea2"
+        },
+        {
+          "resource": "repo://lib/mcp/connection.ts",
+          "version": "repo-file-v1:sha256:80b40ca1c4a788e30ca7bb50002498b17a231e5a009980d9ddc08cd04f2b1b98"
+        }
+      ]
+    },
+    {
+      "id": "claim_3fd28cfedcf048c2b5fc59ddd853c56a",
+      "statement": "Tokens issued at or before a connection's latest revocation stay refused with a 403 saying the assistant was turned off, even after the person connects the assistant again; reconnecting creates a new unrevoked connection that accepts only later tokens.",
+      "evidence": [
+        {
+          "resource": "repo://lib/mcp/connection.test.ts",
+          "version": "repo-file-v1:sha256:56e77eb3476d01624dff41cf5027adfff9f9ab75e85d67bc980c1d0e34831f07"
+        },
+        {
+          "resource": "repo://lib/mcp/connection.ts",
+          "version": "repo-file-v1:sha256:80b40ca1c4a788e30ca7bb50002498b17a231e5a009980d9ddc08cd04f2b1b98"
+        },
+        {
+          "resource": "repo://lib/mcp/server.test.ts",
+          "version": "repo-file-v1:sha256:4365415074155bfa8084cb1dd358f3ffe9e9f05dfb2f64118e82f5be4f97dcfc"
+        }
+      ]
+    },
+    {
+      "id": "claim_c0e110dc0c6a46c2b1ef9339f9010449",
+      "statement": "Each request runs as the connection's person: serveMcp loads the actor with loadActor using the person's active role assignments and attaches the connection id for audit attribution, without changing the person's grants.",
+      "evidence": [
+        {
+          "resource": "repo://lib/mcp/server.ts",
+          "version": "repo-file-v1:sha256:35e4bb18917203ac1cfad5581dbb94a2d9b5cfc2039ed38089ad3413d95a1d95"
+        },
+        {
+          "resource": "repo://lib/permissions/index.ts",
+          "version": "repo-file-v1:sha256:1afdf153681e6700373073f18e07e5fa4d2a0ca574816900c3812771346bf926"
+        }
+      ]
+    },
+    {
+      "id": "claim_563f3c8cdc7e4910a4f933a61a172dd5",
+      "statement": "An AI assistant never exceeds its person's grants: change tools authorize through the shared can() permission function or the Studio function that calls it, and the MCP layer does not implement its own permission rules.",
+      "evidence": [
+        {
+          "resource": "repo://lib/feed/posts.ts",
+          "version": "repo-file-v1:sha256:c34a0468ac06f74ba54ea935f0b4149da5dd0b78ef81ee815b20dfea7252cd5d"
+        },
+        {
+          "resource": "repo://lib/mcp/tools.ts",
+          "version": "repo-file-v1:sha256:07b7b8ab774f34437f8c4da9018871e93d62a94fef628783bb8d1af1525c4256"
+        },
+        {
+          "resource": "repo://lib/permissions/index.ts",
+          "version": "repo-file-v1:sha256:1afdf153681e6700373073f18e07e5fa4d2a0ca574816900c3812771346bf926"
+        },
+        {
+          "resource": "repo://lib/studio/stories.ts",
+          "version": "repo-file-v1:sha256:7973a0630865b538c6442a3111be8ae22b9e3434155af53985450dbc1e0a7fd4"
+        },
+        {
+          "resource": "repo://lib/studio/team-content.ts",
+          "version": "repo-file-v1:sha256:5ee6ff1617d90d456df7445da7707998931dd2906ff29454bba0cdfdce98036c"
+        }
+      ]
+    },
+    {
+      "id": "claim_658180a698bd4d0f9de6c669373e317b",
+      "statement": "Exactly seven tools are registered on the MCP server, all named psd_athletics_*: teams_list, schedule_get, drafts_list, story_draft, roster_update, feed_post and content_publish; psd_athletics_media_upload and psd_athletics_social_share are not registered, and no update_schedule tool exists.",
+      "evidence": [
+        {
+          "resource": "repo://docs/MCP.md",
+          "version": "repo-file-v1:sha256:db1c314b0966673012eaa183be14bf1a9be66182023aeefe83462a99846a1342"
+        },
+        {
+          "resource": "repo://e2e/mcp.spec.ts",
+          "version": "repo-file-v1:sha256:7e093ae531b2b92b385cd9769646f298ab7c27306d2034e5609b4ddb8497fdac"
+        },
+        {
+          "resource": "repo://lib/mcp/server.test.ts",
+          "version": "repo-file-v1:sha256:4365415074155bfa8084cb1dd358f3ffe9e9f05dfb2f64118e82f5be4f97dcfc"
+        },
+        {
+          "resource": "repo://lib/mcp/server.ts",
+          "version": "repo-file-v1:sha256:35e4bb18917203ac1cfad5581dbb94a2d9b5cfc2039ed38089ad3413d95a1d95"
+        }
+      ]
+    },
+    {
+      "id": "claim_ef9745e9ca244bf182fc18dfc04e5890",
+      "statement": "Only psd_athletics_roster_update is marked destructive; the read tools are marked readOnly, write tools are not readOnly, and every tool sets openWorldHint to false.",
+      "evidence": [
+        {
+          "resource": "repo://lib/mcp/server.test.ts",
+          "version": "repo-file-v1:sha256:4365415074155bfa8084cb1dd358f3ffe9e9f05dfb2f64118e82f5be4f97dcfc"
+        },
+        {
+          "resource": "repo://lib/mcp/server.ts",
+          "version": "repo-file-v1:sha256:35e4bb18917203ac1cfad5581dbb94a2d9b5cfc2039ed38089ad3413d95a1d95"
+        }
+      ]
+    },
+    {
+      "id": "claim_d6860794e4a741469c8fcf1a92331170",
+      "statement": "Every change an assistant makes is recorded through recordChange with the before and after snapshots and the assistant's agentConnectionId, with a default 30-minute undo window; read tools write no audit rows.",
+      "evidence": [
+        {
+          "resource": "repo://lib/audit/index.ts",
+          "version": "repo-file-v1:sha256:6a6e0be6fc7cf3a47561229cb80a0ece23bd90c035e386769827e2ae5f7088d7"
+        },
+        {
+          "resource": "repo://lib/feed/posts.ts",
+          "version": "repo-file-v1:sha256:c34a0468ac06f74ba54ea935f0b4149da5dd0b78ef81ee815b20dfea7252cd5d"
+        },
+        {
+          "resource": "repo://lib/mcp/tools.test.ts",
+          "version": "repo-file-v1:sha256:81b76e03025b6df7ca05d92265fe0de74a5351a4acded1833c0083a9625c61ea"
+        },
+        {
+          "resource": "repo://lib/studio/stories.ts",
+          "version": "repo-file-v1:sha256:7973a0630865b538c6442a3111be8ae22b9e3434155af53985450dbc1e0a7fd4"
+        },
+        {
+          "resource": "repo://lib/studio/team-content.ts",
+          "version": "repo-file-v1:sha256:5ee6ff1617d90d456df7445da7707998931dd2906ff29454bba0cdfdce98036c"
+        }
+      ]
+    },
+    {
+      "id": "claim_fcb2da73603340b5b615ad145f7a8dcf",
+      "statement": "Undo is permitted to the person who made the change or to anyone with content.takedown for the scope, only inside the undo window; undoing restores the before snapshot and writes an undo row attributed to the person who undid it.",
+      "evidence": [
+        {
+          "resource": "repo://lib/audit/index.ts",
+          "version": "repo-file-v1:sha256:6a6e0be6fc7cf3a47561229cb80a0ece23bd90c035e386769827e2ae5f7088d7"
+        }
+      ]
+    },
+    {
+      "id": "claim_c1d3a6ca694247be888df468e92447e0",
+      "statement": "Tool failures from permission or validation errors are returned as tool errors with a plain-language message that says what to do next; other errors are rethrown, and each tool result is capped at 20,000 characters with a note to narrow the request.",
+      "evidence": [
+        {
+          "resource": "repo://lib/mcp/server.test.ts",
+          "version": "repo-file-v1:sha256:4365415074155bfa8084cb1dd358f3ffe9e9f05dfb2f64118e82f5be4f97dcfc"
+        },
+        {
+          "resource": "repo://lib/mcp/server.ts",
+          "version": "repo-file-v1:sha256:35e4bb18917203ac1cfad5581dbb94a2d9b5cfc2039ed38089ad3413d95a1d95"
+        }
+      ]
+    },
+    {
+      "id": "claim_54e91e6496154e849707d18731ceb467",
+      "statement": "MCP tool outputs are limited to team, game, story, roster directory and feed data; schedule and drafts lists are paged or capped at 50 items, and student contact, medical and eligibility data are never returned.",
+      "evidence": [
+        {
+          "resource": "repo://docs/MCP.md",
+          "version": "repo-file-v1:sha256:db1c314b0966673012eaa183be14bf1a9be66182023aeefe83462a99846a1342"
+        },
+        {
+          "resource": "repo://lib/mcp/tools.ts",
+          "version": "repo-file-v1:sha256:07b7b8ab774f34437f8c4da9018871e93d62a94fef628783bb8d1af1525c4256"
+        }
+      ]
+    },
+    {
+      "id": "claim_63f9687f69bb4edbb396639538afa821",
+      "statement": "Roster writes through MCP accept only directory information (display name, jersey, position, grade), new entries stay off the public site until the roster is published, and feed posts from MCP never carry photos.",
+      "evidence": [
+        {
+          "resource": "repo://lib/mcp/server.ts",
+          "version": "repo-file-v1:sha256:35e4bb18917203ac1cfad5581dbb94a2d9b5cfc2039ed38089ad3413d95a1d95"
+        },
+        {
+          "resource": "repo://lib/mcp/tools.test.ts",
+          "version": "repo-file-v1:sha256:81b76e03025b6df7ca05d92265fe0de74a5351a4acded1833c0083a9625c61ea"
+        },
+        {
+          "resource": "repo://lib/mcp/tools.ts",
+          "version": "repo-file-v1:sha256:07b7b8ab774f34437f8c4da9018871e93d62a94fef628783bb8d1af1525c4256"
+        }
+      ]
+    },
+    {
+      "id": "claim_46a870990d2849ee938528f0f2056dc7",
+      "statement": "Assistant coaches can draft stories and post to the feed, but publishing a story requires the head coach's publish rule for the team (assistantsMayPublish); the default is that assistants cannot publish.",
+      "evidence": [
+        {
+          "resource": "repo://lib/mcp/tools.test.ts",
+          "version": "repo-file-v1:sha256:81b76e03025b6df7ca05d92265fe0de74a5351a4acded1833c0083a9625c61ea"
+        },
+        {
+          "resource": "repo://lib/permissions/index.ts",
+          "version": "repo-file-v1:sha256:1afdf153681e6700373073f18e07e5fa4d2a0ca574816900c3812771346bf926"
+        },
+        {
+          "resource": "repo://lib/permissions/permissions.test.ts",
+          "version": "repo-file-v1:sha256:fac81906c49b02daa8c62b94042c77c2025bbb8ca18ed5ad5f81491b677c2734"
+        }
+      ]
+    },
+    {
+      "id": "claim_b8f9f44842c64279908caeb5d3b4bf67",
+      "statement": "The planned built-in Studio, Sync and Comms agents described in the spec are not implemented in the code; the only AI agent path is an external assistant connecting to /mcp.",
+      "evidence": [
+        {
+          "resource": "repo://docs/SPEC.md",
+          "version": "repo-file-v1:sha256:245793f52271c51a249cbc71a934d42d3e9c6abea2283171c324b595761c02aa"
+        },
+        {
+          "resource": "repo://lib/mcp/server.ts",
+          "version": "repo-file-v1:sha256:35e4bb18917203ac1cfad5581dbb94a2d9b5cfc2039ed38089ad3413d95a1d95"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.9.0",
+    "at": "2026-12-28T08:16:14.982Z"
+  }
+}

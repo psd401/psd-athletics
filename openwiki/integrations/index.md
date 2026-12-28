@@ -1,4 +1,5 @@
 # Files
 
-- [Studio agents and MCP server](mcp-server-and-agents.md) - The planned MCP server at /mcp and built-in Studio agents: tool inventory, PSD MCP standard requirements, risk tier, audit/undo and permission-request behavior.
-- [Arbiter schedule sync, external integrations and alerts](schedule-sync-and-alerts.md) - Planned read-only Arbiter polling with auto-publish/hold rules, the table of external systems (GoFan, NFHS, Final Forms, Google, SMS/email), and the follower alert service.
+- [Identity, sign-in and sessions](identity-and-sign-in.md) - How Athletics Studio signs people in with Better Auth and Google limited to the psd401.net domain, how the domain rule is enforced at three points, how the local-only development sign-in is gated, how sessions guard Studio pages and APIs, and how the OAuth and MCP resource settings sit at the boundary.
+- [MCP server and AI assistant access](mcp-server-and-agents.md) - The live MCP endpoint at /mcp: bearer-token checks, connection resolution per person and OAuth client, revocation that keeps old tokens refused, the seven registered psd_athletics_* tools, and the rule that assistants never exceed their person's grants.
+- [Arbiter schedule sync and follower alerts](schedule-sync-and-alerts.md) - Status of the planned read-only Arbiter schedule sync (not built, Arbiter is the source of truth) and of the built follower alert system - confirmation codes, the alert outbox with quiet hours, the SES and End User Messaging senders, and the five-minute drain job.

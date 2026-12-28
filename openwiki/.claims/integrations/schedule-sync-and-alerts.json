@@ -1,0 +1,320 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:a89ce9b49ed03989e493b9b2221f33ce92a096b7060ae3eef16054a2f4719353",
+  "claims": [
+    {
+      "id": "claim_8c906e68e76a4bc5b50ab8907500f78b",
+      "statement": "The Arbiter schedule sync is planned and not implemented: no code reads Arbiter or writes schedule_change rows, and jobs/ contains only the deliver-alerts handler, so no sync job exists.",
+      "evidence": [
+        {
+          "resource": "repo://docs/QUESTIONS.md",
+          "version": "repo-file-v1:sha256:6fc353c5d035691252745b15afa908cbaa57a2f39fb1db5b83b8585b3ab577a0"
+        },
+        {
+          "resource": "repo://jobs/deliver-alerts.ts",
+          "version": "repo-file-v1:sha256:b57ddd3bd6da52a6db756b22100c87a80a9cee5f1536184ebd99314ca47f7bb9"
+        },
+        {
+          "resource": "repo://lib/db/schema.ts#L316-L335",
+          "version": "repo-lines-v1:sha256:44d597308f492280cc464bc05a5cdb5dcb37263db223e39e798901c710134556:eyJzZWxlY3RlZExpbmVDb3VudCI6MjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU1MzhlZmYyMjc1MTcwNDBhNDZiOTQ2NWFkNzQ0NjY4OTBjMjgxZjhhYjlmMWI3MTI0ZTYxYzdiOWEwY2U0NzciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ5OTY3ZWMxZWQzODM2ZjhlYjE3YWZmMTcyYjViZmVmN2RlNjA0ODVhNDM5YzZjYTExYzU5MWUxNzU1NzM5YWUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImE5ZTJkZDhjNmUyNDZiMDg2YTVhOWVlMWFlYTFkYWFjYzg0NDJhNTJkODIwYmI1NjFkMzRhODczNWZlMWY1ZDkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImVhM2UyMjAyMjUzYmUyYTEyNzQxYzJlYjEzYzUxMTZlNmFlM2NjZDhkN2FlNzYyYTNhOWEyMzI1MTRjMDk1ODEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_da1f8a15bd414341a19851a27cdb13a1",
+      "statement": "The platform never writes to Arbiter: the specification states Arbiter is the source of truth and the platform never writes to it, and the MCP server offers no update_schedule tool.",
+      "evidence": [
+        {
+          "resource": "repo://docs/MCP.md#L23-L23",
+          "version": "repo-lines-v1:sha256:b11338610a6a5a3f6a30154e7edef1343d7d21ee17a8f54014ce373f0d20cb04:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYjExMzM4NjEwYTZhNWEzZjZhMzAxNTRlN2VkZWYxMzQzZDdkMjFlZTE3YThmNTQwMTRjZTM3M2YwZDIwY2IwNCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYjExMzM4NjEwYTZhNWEzZjZhMzAxNTRlN2VkZWYxMzQzZDdkMjFlZTE3YThmNTQwMTRjZTM3M2YwZDIwY2IwNCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZGFhZTU0YTdhMjVhNjFkY2M2N2VjNzQ3MTYyMTE3ZTVkMjhlOWFmZDgxZDk2ZGRkYTAzNjllZjVlM2VlMTcyZCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYTk0YzRiNTI1YmU4MWJmN2M2YmFmZTZmYTZmMTU5NGI1MzJiMzJkZDA4M2M0ZWM0MTAyNTM4ZDBiZDkwNDhjYyJ9"
+        },
+        {
+          "resource": "repo://docs/SPEC.md#L128-L128",
+          "version": "repo-lines-v1:sha256:b20644c85eee39b9e8d7150fe0886594b1ff2c3aa723ece698358a4c09eb3e6f:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYjIwNjQ0Yzg1ZWVlMzliOWU4ZDcxNTBmZTA4ODY1OTRiMWZmMmMzYWE3MjNlY2U2OTgzNThhNGMwOWViM2U2ZiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYjIwNjQ0Yzg1ZWVlMzliOWU4ZDcxNTBmZTA4ODY1OTRiMWZmMmMzYWE3MjNlY2U2OTgzNThhNGMwOWViM2U2ZiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMWZmMzEwMTJjYzdkMTM5MGJmZDljMTVmZThmMGM4YWI2ZmU5YzZiMzVhMjg0ZGNlNGQ1ZDA5MDNjY2FiMmQwMCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMjliYmVlNDQzYmNkMmQ5NDFhMTNlYmQzMDRkZTAyZWVkM2Q2NzUzY2NkYmMzNzhkNWJkZTg0Y2UwMjRiMTBiZCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_5c9ab1001f2649f6880a28c4fe8e30ef",
+      "statement": "The planned sync rules are: poll every 15 minutes from 6 AM to 10 PM; hold changes within 2 hours of game time for a person; publish JV and C-team changes automatically; publish other changes automatically only when the league site shows the same change, otherwise hold them. The order of these checks is an inference that must be confirmed before coding.",
+      "evidence": [
+        {
+          "resource": "repo://docs/SPEC.md#L128-L128",
+          "version": "repo-lines-v1:sha256:b20644c85eee39b9e8d7150fe0886594b1ff2c3aa723ece698358a4c09eb3e6f:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYjIwNjQ0Yzg1ZWVlMzliOWU4ZDcxNTBmZTA4ODY1OTRiMWZmMmMzYWE3MjNlY2U2OTgzNThhNGMwOWViM2U2ZiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYjIwNjQ0Yzg1ZWVlMzliOWU4ZDcxNTBmZTA4ODY1OTRiMWZmMmMzYWE3MjNlY2U2OTgzNThhNGMwOWViM2U2ZiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMWZmMzEwMTJjYzdkMTM5MGJmZDljMTVmZThmMGM4YWI2ZmU5YzZiMzVhMjg0ZGNlNGQ1ZDA5MDNjY2FiMmQwMCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMjliYmVlNDQzYmNkMmQ5NDFhMTNlYmQzMDRkZTAyZWVkM2Q2NzUzY2NkYmMzNzhkNWJkZTg0Y2UwMjRiMTBiZCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_d05a05f92bd64beab45a8f3f30296b25",
+      "statement": "queueGameChange and queueFinal have no production caller: a repository-wide search finds them only in lib/alerts/outbox.ts (their definitions), lib/alerts/alerts.test.ts, and documentation that says nothing calls them yet.",
+      "evidence": [
+        {
+          "resource": "repo://docs/DECISIONS.md#L197-L197",
+          "version": "repo-lines-v1:sha256:333242ce7f5d914bd63b7c9fa193b53afe7576814306c2bd255da5f46d18ffbf:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMzMzMjQyY2U3ZjVkOTE0YmQ2M2I3YzlmYTE5M2I1M2FmZTc1NzY4MTQzMDZjMmJkMjU1ZGE1ZjQ2ZDE4ZmZiZiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMzMzMjQyY2U3ZjVkOTE0YmQ2M2I3YzlmYTE5M2I1M2FmZTc1NzY4MTQzMDZjMmJkMjU1ZGE1ZjQ2ZDE4ZmZiZiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMTFkNzQ3NjIzMzZiM2YwMjI1NWYzMDY5YzkxNDMzOGEwNjJhZGNkZDFkNGMzZjVlNWZiNDI3ZTJkNTA4ZmExMyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMDY3OTQzMmE3OTRkMTBkZGRiOWM5NTAxNzU1MzQxMzU0YTg4MjI3NWM2MDY1ODExZTEwMWQ3YjU0MzFjMzY2MyJ9"
+        },
+        {
+          "resource": "repo://lib/alerts/alerts.test.ts",
+          "version": "repo-file-v1:sha256:9f3c9c73296ee8e5f99a656529e329d2a1770400617f6eb361c5a1f7476d0c88"
+        },
+        {
+          "resource": "repo://lib/alerts/outbox.ts",
+          "version": "repo-file-v1:sha256:275ff8b3886ef0d85bd3603670111bc340b65d06201ebd66f361c11ad5b4288e"
+        }
+      ]
+    },
+    {
+      "id": "claim_80f8327828504e6cb0f16515c34b001e",
+      "statement": "Alert queueing targets only followers of the game's team who are verified (verifiedAt set), not stopped, and opted in to that kind of message; it skips any follower who already has an alert_message row with the same game and body, whatever that row's status, and inserts one queued row per remaining follower using the follower's contact kind as the channel.",
+      "evidence": [
+        {
+          "resource": "repo://lib/alerts/outbox.ts",
+          "version": "repo-file-v1:sha256:275ff8b3886ef0d85bd3603670111bc340b65d06201ebd66f361c11ad5b4288e"
+        },
+        {
+          "resource": "repo://lib/db/schema.ts#L523-L560",
+          "version": "repo-lines-v1:sha256:53d5a3f3e64168ff30427d3a1a3c1a6a6ca733cf666c12c840618325d9747f77:eyJzZWxlY3RlZExpbmVDb3VudCI6MzgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA2MGE4ZmUxYjE3OGVhOGM3NDY3MTViYmYwMjM3ZjAxYTZmZDdiNmU1MWYwMDQ5MWZkOGFkNjlhNTNjNjMyYTQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg5OWIxMWRmNmNkZDc0M2ZjMmRmNTgwNTk1MjkzN2Y1MDJhOGEwYTY2NDI3Y2VlNjRiOTk1OTQ2ZWJlMDdjMzciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQyMjZhMzMwYjFmN2UyNTc0MmQ2NmQ2YWJhNzNhNTVlMWU0YzllZTRjOTk1MTk0Yjc3NzEzNWViYjVjYWY5YjUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjFiZTg2NTgyNjVlNGZlMTA4ZjAyZjgxNDExZTRhZWM1ZjViZTU5OGZlNGZhODZmZGFjNGEzMTAyMzcwNGRlN2IifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_ede1245d6c184f72a134cf00af7efab5",
+      "statement": "queueFinal builds the final message from the recorded score only and queues nothing when the game has no result or a missing score.",
+      "evidence": [
+        {
+          "resource": "repo://lib/alerts/alerts.test.ts",
+          "version": "repo-file-v1:sha256:9f3c9c73296ee8e5f99a656529e329d2a1770400617f6eb361c5a1f7476d0c88"
+        },
+        {
+          "resource": "repo://lib/alerts/outbox.ts",
+          "version": "repo-file-v1:sha256:275ff8b3886ef0d85bd3603670111bc340b65d06201ebd66f361c11ad5b4288e"
+        }
+      ]
+    },
+    {
+      "id": "claim_29161d7bb31d4ba8bae18634897c2979",
+      "statement": "Quiet hours hold queued alerts between 21:00 and 07:00 Pacific, except for messages about a game whose start date equals today's Pacific date; messages with no associated game wait during quiet hours.",
+      "evidence": [
+        {
+          "resource": "repo://lib/alerts/outbox.ts",
+          "version": "repo-file-v1:sha256:275ff8b3886ef0d85bd3603670111bc340b65d06201ebd66f361c11ad5b4288e"
+        },
+        {
+          "resource": "repo://lib/schedule/time.ts",
+          "version": "repo-file-v1:sha256:807fffe96559f28d781cd5054f974151dd6d9b1f23a9914e90fc275829d768a8"
+        }
+      ]
+    },
+    {
+      "id": "claim_e4cac3c2ae3941ef821ed07742a1324d",
+      "statement": "deliverOutbox processes up to 200 queued rows per run in a fixed order: a row whose follower has stopped is marked failed first; then quiet hours hold it; then a row whose channel has no sender stays queued; otherwise it is sent and recorded as sent (with sent_at and provider_id) or failed. Only queued rows are read, so repeated runs are safe.",
+      "evidence": [
+        {
+          "resource": "repo://lib/alerts/outbox.ts",
+          "version": "repo-file-v1:sha256:275ff8b3886ef0d85bd3603670111bc340b65d06201ebd66f361c11ad5b4288e"
+        }
+      ]
+    },
+    {
+      "id": "claim_e531bb55d7bf4e84bdea81a5c17987b1",
+      "statement": "A provider error marks an alert failed with no automatic retry anywhere in the code; the End User Messaging client is created with maxAttempts 1 and the comment in eum-sender assigns retries to the outbox, but deliverOutbox has no retry path.",
+      "evidence": [
+        {
+          "resource": "repo://lib/alerts/eum-sender.ts",
+          "version": "repo-file-v1:sha256:a9b47850f90467389225954a00e4d5145d87605f52cbeecea4707c6c3cd83637"
+        },
+        {
+          "resource": "repo://lib/alerts/outbox.ts",
+          "version": "repo-file-v1:sha256:275ff8b3886ef0d85bd3603670111bc340b65d06201ebd66f361c11ad5b4288e"
+        }
+      ]
+    },
+    {
+      "id": "claim_58fe0eef2a574220aac42574af1336dc",
+      "statement": "When the text provider reports that the destination opted out, the outbox also sets the follower's stoppedAt, so later alerts stop for that follower.",
+      "evidence": [
+        {
+          "resource": "repo://lib/alerts/eum-sender.ts",
+          "version": "repo-file-v1:sha256:a9b47850f90467389225954a00e4d5145d87605f52cbeecea4707c6c3cd83637"
+        },
+        {
+          "resource": "repo://lib/alerts/outbox.ts",
+          "version": "repo-file-v1:sha256:275ff8b3886ef0d85bd3603670111bc340b65d06201ebd66f361c11ad5b4288e"
+        }
+      ]
+    },
+    {
+      "id": "claim_05f6eb07cee544c09632b2d906ef56b9",
+      "statement": "Sender selection is environment-driven: with local dev sign-in on, both channels use log senders that send nothing and write a masked contact line; otherwise email uses SES only when ALERTS_EMAIL=ses and ALERTS_EMAIL_FROM are set, and texts use End User Messaging only when ALERTS_SMS=eum and SMS_POOL_ARN are set; with neither, a channel has no sender and sign-up refuses it.",
+      "evidence": [
+        {
+          "resource": "repo://lib/alerts/sender.ts",
+          "version": "repo-file-v1:sha256:a04e40b9ad6a4ce8036d675df2c7c44f8d0874cb7c695b6fc09c61d94182e749"
+        }
+      ]
+    },
+    {
+      "id": "claim_806a294ed3a94b22a6161465f019c0fe",
+      "statement": "In AWS the app task always sets ALERTS_EMAIL=ses, the sender address and the SES configuration set, but adds the text-sender variables (ALERTS_SMS=eum, SMS_POOL_ARN, SMS_CONFIGURATION_SET) only when sms_origination_identity_arn is set, so texting stays off until that variable is provided.",
+      "evidence": [
+        {
+          "resource": "repo://infra/modules/athletics/app.tf#L140-L185",
+          "version": "repo-lines-v1:sha256:565fbc3172a39f5d7ebe36f87c5dfa467ae743dfe8bb86a05aea860b101da582:eyJzZWxlY3RlZExpbmVDb3VudCI6NDYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU5OTcyNTI3ZGY5ZjU1ZDlkZWQ2NmY3NzEzMTZiMDUyNzgwNjI4NDYwMDg3N2RjYWE5YzRiZTVkMTY0NTk4OTIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijg3YTdiODdjYTNiNTI2NTgyYTEwZDY3ZDUzN2MyZWMyNzBhMTY5NzdiOGY4MWE3ODBmMjU1MmJiZWRmNjMyY2UiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImExZmViOWU1N2VlZDY5MTQ4Yjg1MWE5YTJlZDZlYjY2MTk4ZjkzYzdhYTYyNTc1MmZkZDcxMzQ4MmRjZjhhZWMifQ"
+        },
+        {
+          "resource": "repo://infra/modules/athletics/sms.tf",
+          "version": "repo-file-v1:sha256:d61c831f482e040a7e277b1283ac43416f34070d3e189c86d7ac09f191134810"
+        },
+        {
+          "resource": "repo://infra/modules/athletics/variables.tf",
+          "version": "repo-file-v1:sha256:b972241199b1703692311b697470fec75ebd6061e283ef7bd87cf2a91cacb7a5"
+        }
+      ]
+    },
+    {
+      "id": "claim_d09131739ec145e4a5e535ef900e20bd",
+      "statement": "The SES sender sends one SendEmailCommand per message with the sender name Peninsula Athletics and the configured from address and configuration set.",
+      "evidence": [
+        {
+          "resource": "repo://lib/alerts/ses-sender.ts",
+          "version": "repo-file-v1:sha256:0ed8385a039344ddb31d829100613ce54177fadc850bdc2fa7981b8641b65e27"
+        }
+      ]
+    },
+    {
+      "id": "claim_6ac8bf1ebbc248d69123f05c92cf498e",
+      "statement": "The End User Messaging sender sends one transactional SendTextMessage per message from the configured pool ARN, and maps an opted-out destination error to OptedOutError.",
+      "evidence": [
+        {
+          "resource": "repo://lib/alerts/eum-sender.ts",
+          "version": "repo-file-v1:sha256:a9b47850f90467389225954a00e4d5145d87605f52cbeecea4707c6c3cd83637"
+        }
+      ]
+    },
+    {
+      "id": "claim_67b71ee627e7445ea94afb72f975a8c8",
+      "statement": "Every alert contains a way to stop: email bodies end with a signed stop link built from an HMAC of the follower ID, and the stop page needs a button press; text bodies end with 'Reply STOP to end.' and rely on the provider's STOP handling.",
+      "evidence": [
+        {
+          "resource": "repo://app/alerts/stop/page.tsx",
+          "version": "repo-file-v1:sha256:784d692c34e8b2526e07a163b33656c0a605d587d3c06b56b6a7b31b3c321088"
+        },
+        {
+          "resource": "repo://lib/alerts/follow.ts",
+          "version": "repo-file-v1:sha256:76e16042383b155e2168c11946ceb5c7bab3eb0cfa4ab00a5bff6b293c8b450f"
+        },
+        {
+          "resource": "repo://lib/alerts/outbox.ts",
+          "version": "repo-file-v1:sha256:275ff8b3886ef0d85bd3603670111bc340b65d06201ebd66f361c11ad5b4288e"
+        }
+      ]
+    },
+    {
+      "id": "claim_85173db122964a4facae0a1648baa327",
+      "statement": "The stop-link signing key comes from ALERTS_SECRET, then BETTER_AUTH_SECRET; production refuses to run without a configured secret.",
+      "evidence": [
+        {
+          "resource": "repo://lib/alerts/follow.ts",
+          "version": "repo-file-v1:sha256:76e16042383b155e2168c11946ceb5c7bab3eb0cfa4ab00a5bff6b293c8b450f"
+        }
+      ]
+    },
+    {
+      "id": "claim_d5fd4a2073a04bec9330a0faa9168f5c",
+      "statement": "Following needs no account: startFollow validates the contact, team selection and at least one of changes or finals, refuses a channel with no sender, stores the follower and teams, and sends a six-digit code that is stored hashed, expires after 30 minutes, locks after five wrong tries, and can be resent at most every two minutes. Only a confirmed code sets verifiedAt, and no alert is sent to unconfirmed followers.",
+      "evidence": [
+        {
+          "resource": "repo://lib/alerts/alerts.test.ts",
+          "version": "repo-file-v1:sha256:9f3c9c73296ee8e5f99a656529e329d2a1770400617f6eb361c5a1f7476d0c88"
+        },
+        {
+          "resource": "repo://lib/alerts/follow.ts",
+          "version": "repo-file-v1:sha256:76e16042383b155e2168c11946ceb5c7bab3eb0cfa4ab00a5bff6b293c8b450f"
+        }
+      ]
+    },
+    {
+      "id": "claim_a4d12d83fc004733a31826478e646930",
+      "statement": "Email and text contacts are both confirmed with the same six-digit code flow, and contact input is normalized: emails are lowercased and US mobile numbers are stored as +1 followed by ten digits; anything else is refused.",
+      "evidence": [
+        {
+          "resource": "repo://lib/alerts/contact.ts",
+          "version": "repo-file-v1:sha256:594a9cd5bdcd93c59485309686ccf15e696d22e04590fd66a924d2611737fb40"
+        },
+        {
+          "resource": "repo://lib/alerts/follow.ts",
+          "version": "repo-file-v1:sha256:76e16042383b155e2168c11946ceb5c7bab3eb0cfa4ab00a5bff6b293c8b450f"
+        }
+      ]
+    },
+    {
+      "id": "claim_cf2f52580c3f44bf87d692f3a81ae99f",
+      "statement": "The drain job runs in AWS as an EventBridge Scheduler target that starts the app task on Fargate with the command bun run job deliver-alerts; the schedule expression defaults to rate(5 minutes), and retries are set to zero.",
+      "evidence": [
+        {
+          "resource": "repo://infra/modules/athletics/jobs.tf",
+          "version": "repo-file-v1:sha256:cee0e5edde49baecfe2025eb9ad5609c9a36f37dcd385a0809bb6a2bd37618c7"
+        },
+        {
+          "resource": "repo://infra/modules/athletics/variables.tf",
+          "version": "repo-file-v1:sha256:b972241199b1703692311b697470fec75ebd6061e283ef7bd87cf2a91cacb7a5"
+        }
+      ]
+    },
+    {
+      "id": "claim_4995f64198b94768b024f2d4c8f5e446",
+      "statement": "Locally and in AWS, bun run job <name> loads jobs/<name>.ts and runs its default export; the deliver-alerts handler calls deliverOutbox with the app database, the configured senders and the current time.",
+      "evidence": [
+        {
+          "resource": "repo://jobs/deliver-alerts.ts",
+          "version": "repo-file-v1:sha256:b57ddd3bd6da52a6db756b22100c87a80a9cee5f1536184ebd99314ca47f7bb9"
+        },
+        {
+          "resource": "repo://scripts/job.ts",
+          "version": "repo-file-v1:sha256:3ab0416cc5e726939e2ca70d76a9948c732d6be1d087663063235d9dbfaa8ff8"
+        }
+      ]
+    },
+    {
+      "id": "claim_c8064ccfc50c4d3aa30f9ea024611d3d",
+      "statement": "The alert message kind enum includes album, but no code queues album alerts; album emails are planned to use SES after alerts are built.",
+      "evidence": [
+        {
+          "resource": "repo://docs/DECISIONS.md#L199-L210",
+          "version": "repo-lines-v1:sha256:ede04f36a8e0cd8ed29ddf42a89cd9c915009dd148af03239d50741bc5b0348a:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImViZGExMmZkYzYwMmE2N2Q1NTNmZjRhYzZmYjZlOGEwZGY0NzJmNmQwODE2NjI1ODQ3ZmFmYTAyOWY5NmNkZjEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImZlNjg4MWU1MzdmM2ZkYThhOTcxNDgzNDMzNDExOGZiNWE5ZmEzMTY5ZjEwOWZiMWQ3NzE4NWZiYjg3ZmEzZjYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImZiZjIxZTY2ZmIwOTBmOGE0NmVlOGRjYzQyNzhhMjQzZTc1MzRmYjM1YTk3ODc3NTNkMmEyZGExYmE1YjAzZTEifQ"
+        },
+        {
+          "resource": "repo://lib/db/schema.ts#L52-L52",
+          "version": "repo-lines-v1:sha256:98ee7b2828d689752cf8e32ca251f895aeee2a0adf2fce94177e447a30430876:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOThlZTdiMjgyOGQ2ODk3NTJjZjhlMzJjYTI1MWY4OTVhZWVlMmEwYWRmMmZjZTk0MTc3ZTQ0N2EzMDQzMDg3NiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOThlZTdiMjgyOGQ2ODk3NTJjZjhlMzJjYTI1MWY4OTVhZWVlMmEwYWRmMmZjZTk0MTc3ZTQ0N2EzMDQzMDg3NiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZjBhNTYyODZjNzJlMmFhZTlkYjg5NGY2MmQzNTNlMTk4NjhmMDE0NzU4ZjE0YjM5NThhN2Q2OTE1NjFmMDE0MyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiN2U3NzYwYjJiYmY5OWUwZGFmZTEwZWU2NjBlMDZmMWZmYTVkZDBjOTRhZjE4MDcyMzNkY2NlNjQ2MmU4ZWVlNiJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_cac7dbea03444fa7b5ba121d862a1467",
+      "statement": "The alert test suite covers contact parsing, the confirmation code flow (wrong codes, lockout, expiry, resend limit), text sign-up refused without a provider, stop links, one message per change per follower, quiet-hour holding with the same-day exception, finals from the recorded score, provider failure marking rows failed, and opted-out text stopping the follower.",
+      "evidence": [
+        {
+          "resource": "repo://lib/alerts/alerts.test.ts",
+          "version": "repo-file-v1:sha256:9f3c9c73296ee8e5f99a656529e329d2a1770400617f6eb361c5a1f7476d0c88"
+        }
+      ]
+    },
+    {
+      "id": "claim_800d29504a2741a8a663afd07438fefa",
+      "statement": "Email is decided to go through AWS SES, decided by the CIO on 2026-10-09; texts are decided to share the psd-eoc End User Messaging pool with a separate athletics configuration set, pending athletics carrier registration.",
+      "evidence": [
+        {
+          "resource": "repo://docs/DECISIONS.md#L186-L200",
+          "version": "repo-lines-v1:sha256:2a6e42b81fcb16cbd8f6727a1b61aad06e7c6cccaf58960b4599ef3b38559657:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImQ3Nzk2NzkyNmJkOGFmZWM3OWE2MDY4ODA0YmZlZjVlZmY0ZjcyNjc4YzZkZjA3ZGI0MDc0NTM5NmRmNTZiNWMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjJlMWRjMGVhZTM3ZjZhOTQzYmFhYmI5MjllZGE1NDA5ZWU0M2E3ZjhkOTdiZDE5YzhiZjU4NTc3YWFiNmVlZjYifQ"
+        },
+        {
+          "resource": "repo://docs/DECISIONS.md#L225-L235",
+          "version": "repo-lines-v1:sha256:0dc4a3aabcd2461396fbb39a3c9e4a4c48c8c750b7f71b43baf67f797caef2a1:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdiZDBlZjlkZGI5YjczOTIzMzI2Y2UwZmIxNTQzNGM2NTNjYzAwZWY4ODkwZTI3OTViNzA4OTZkYTYwZTcwM2MiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImUwZjhkMTM0Njk2Nzk5ZmE4MmEyYTA3NGYzNDFhMGNlY2EwOGExYzA3MGNiNDgyNWZiZWEwMTcxZjkyMGIzNjkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjRjNTc5OGVkMGJkYmJiOGE2MjY0NjQ2MGI0ZmU1Y2IxNDBmZTUyZDU2MjdjZDFjY2U2ZWUxNDI2OGZhZjRlNjciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjkyNjkyODE0NDVkMjNmNjU4YWI2NWUzOWI1YjNkNTg2YzQwNTEzMWQ1ZjUyNzExOTQ1ZTgyYzBiOTI3YjBlMDUifQ"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.9.0",
+    "at": "2026-12-28T08:16:14.982Z"
+  }
+}

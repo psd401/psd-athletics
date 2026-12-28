@@ -1,0 +1,340 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:f832da9d59ecefb16d23c31832f2fa4a8b51c68fb110a622fda183d7039cc586",
+  "claims": [
+    {
+      "id": "claim_5c64900eb5d6424f989cd6b5a8927925",
+      "statement": "Terraform for the app is split into three parts: bootstrap/ creates the state bucket and its KMS key once, envs/prod is the single production root module that calls modules/athletics, and modules/athletics declares the application resources.",
+      "evidence": [
+        {
+          "resource": "repo://infra/bootstrap/main.tf",
+          "version": "repo-file-v1:sha256:8af3c979bd1ca3962c396bc773bfc535cb9839621414120f45248c476cac9180"
+        },
+        {
+          "resource": "repo://infra/envs/prod/main.tf",
+          "version": "repo-file-v1:sha256:a1ca381c1aacfe41d4d4083ef99f0d154c6d43e8a6395ac4441a1733f2b6ff4e"
+        },
+        {
+          "resource": "repo://infra/modules/athletics/app.tf",
+          "version": "repo-file-v1:sha256:40a73544f2ddeb46fedcc4b074be0c44512afb161e1c61353b59dcfbce1d8ebe"
+        }
+      ]
+    },
+    {
+      "id": "claim_23cf2397780c4300888842d49a577956",
+      "statement": "The envs/prod AWS provider pins allowed_account_ids to a required aws_account_id variable with a 12-digit validation, so plans against any other account are refused; the account ID and sms_origination_identity_arn have no defaults.",
+      "evidence": [
+        {
+          "resource": "repo://infra/envs/prod/providers.tf",
+          "version": "repo-file-v1:sha256:fdeeff52214bb26162ffd05e598b2a558b1cd510f8f164375940e35827461593"
+        },
+        {
+          "resource": "repo://infra/envs/prod/variables.tf",
+          "version": "repo-file-v1:sha256:f8a4420755ace75d1a596088a3f51860347182e9bf1b71dbaf6cbe0b73f3b5a9"
+        }
+      ]
+    },
+    {
+      "id": "claim_e95237bfacc340d2ad86f6c3d1562d3f",
+      "statement": "The app's ECS service runs on Fargate with ARM64 tasks, two desired tasks by default, behind an ALB, and the deployment circuit breaker is enabled with rollback; hosting is ECS, not App Runner.",
+      "evidence": [
+        {
+          "resource": "repo://infra/modules/athletics/app.tf",
+          "version": "repo-file-v1:sha256:40a73544f2ddeb46fedcc4b074be0c44512afb161e1c61353b59dcfbce1d8ebe"
+        },
+        {
+          "resource": "repo://infra/modules/athletics/variables.tf",
+          "version": "repo-file-v1:sha256:b972241199b1703692311b697470fec75ebd6061e283ef7bd87cf2a91cacb7a5"
+        }
+      ]
+    },
+    {
+      "id": "claim_19f1a3e9d44b4d7c8dc2cdcf536f171d",
+      "statement": "The ECS service ignores task_definition changes in Terraform, so new image revisions registered by CI are not reverted by a Terraform apply.",
+      "evidence": [
+        {
+          "resource": "repo://infra/modules/athletics/app.tf",
+          "version": "repo-file-v1:sha256:40a73544f2ddeb46fedcc4b074be0c44512afb161e1c61353b59dcfbce1d8ebe"
+        }
+      ]
+    },
+    {
+      "id": "claim_6e46a61c814f4a3f9cca507ad5de7155",
+      "statement": "The app's network has two public subnets for the ALB and app tasks and two private subnets for the database, with no NAT gateway; app tasks take public IPs for outbound calls.",
+      "evidence": [
+        {
+          "resource": "repo://infra/modules/athletics/app.tf",
+          "version": "repo-file-v1:sha256:40a73544f2ddeb46fedcc4b074be0c44512afb161e1c61353b59dcfbce1d8ebe"
+        },
+        {
+          "resource": "repo://infra/modules/athletics/network.tf",
+          "version": "repo-file-v1:sha256:7b26e26264a7c54427b1f9460a433166cf93f016e3224ee4e1e2c502bfd1f8d3"
+        }
+      ]
+    },
+    {
+      "id": "claim_2bccdf97d76e4233bc29da12832a923a",
+      "statement": "Network access is restricted by security group chaining: the app accepts port 3000 only from the ALB group, and the database accepts port 5432 only from the app group, with the default security group having no rules.",
+      "evidence": [
+        {
+          "resource": "repo://infra/modules/athletics/network.tf",
+          "version": "repo-file-v1:sha256:7b26e26264a7c54427b1f9460a433166cf93f016e3224ee4e1e2c502bfd1f8d3"
+        }
+      ]
+    },
+    {
+      "id": "claim_56cbc63b6add46e48f5554d34a2788ae",
+      "statement": "The ALB terminates HTTPS with an ACM certificate validated by DNS, redirects port 80 to HTTPS with a 301, and health checks each task at /api/health on port 3000.",
+      "evidence": [
+        {
+          "resource": "repo://infra/modules/athletics/app.tf",
+          "version": "repo-file-v1:sha256:40a73544f2ddeb46fedcc4b074be0c44512afb161e1c61353b59dcfbce1d8ebe"
+        },
+        {
+          "resource": "repo://infra/modules/athletics/load_balancer.tf",
+          "version": "repo-file-v1:sha256:b0d74341be8c2c26036f1f9fe73c1e79f18fbb0cbf6f2ce9db06ee230abf79bb"
+        }
+      ]
+    },
+    {
+      "id": "claim_02a2167496f442d38aaf599780bf2318",
+      "statement": "A regional WAF web ACL is attached to the ALB with the AWS common and known-bad-inputs managed rule sets and a per-IP rate limit of 1000 that blocks, and its logs redact cookie and authorization headers.",
+      "evidence": [
+        {
+          "resource": "repo://infra/modules/athletics/waf.tf",
+          "version": "repo-file-v1:sha256:0497a8fdba7757ac80c40bc8a08e8af556b390baef9fd11e0510baf1ee2bdb69"
+        }
+      ]
+    },
+    {
+      "id": "claim_b2e5bd06e74d483ab3370344a761e3d9",
+      "statement": "The RDS PostgreSQL 17 instance is encrypted, not publicly accessible, forces SSL through its parameter group, keeps 14 days of backups, has deletion protection and prevent_destroy set, and runs single-AZ in production.",
+      "evidence": [
+        {
+          "resource": "repo://infra/envs/prod/main.tf",
+          "version": "repo-file-v1:sha256:a1ca381c1aacfe41d4d4083ef99f0d154c6d43e8a6395ac4441a1733f2b6ff4e"
+        },
+        {
+          "resource": "repo://infra/modules/athletics/database.tf",
+          "version": "repo-file-v1:sha256:fd0faaef108835789a33c26c2ee04fae878b96c2c3b5d0f8f16ee49bac378132"
+        }
+      ]
+    },
+    {
+      "id": "claim_5660a8a63fb544d897413992ef4d9828",
+      "statement": "The RDS master password is generated and held by RDS in Secrets Manager (manage_master_user_password), so it does not enter Terraform state, and the app reads that secret when a database connection opens.",
+      "evidence": [
+        {
+          "resource": "repo://infra/modules/athletics/database.tf",
+          "version": "repo-file-v1:sha256:fd0faaef108835789a33c26c2ee04fae878b96c2c3b5d0f8f16ee49bac378132"
+        },
+        {
+          "resource": "repo://lib/db/postgres.ts",
+          "version": "repo-file-v1:sha256:92091c14ec14bab7e6dc4874117c7dc0f45d3d0745a0b49aeb78ac42ef538bd1"
+        }
+      ]
+    },
+    {
+      "id": "claim_47b52fd6f6ec43229cd75d4c02535dd4",
+      "statement": "A single customer-managed KMS key with yearly rotation encrypts the ECR repository, app secrets, photo bucket, app log groups, Performance Insights and the scheduler; the SNS alarm topic uses the AWS-managed key and the load balancer log bucket uses SSE-S3 because ALB access logs do not support KMS.",
+      "evidence": [
+        {
+          "resource": "repo://infra/modules/athletics/kms.tf",
+          "version": "repo-file-v1:sha256:d4ee42dc88e8b38111b79aaebec8bc688262934956868824111e436908cab8ff"
+        },
+        {
+          "resource": "repo://infra/modules/athletics/monitoring.tf",
+          "version": "repo-file-v1:sha256:aafde8dec6b4c20749bd161d6c2898845981d6a292636b7d010a89c4a9e372c6"
+        },
+        {
+          "resource": "repo://infra/modules/athletics/storage.tf",
+          "version": "repo-file-v1:sha256:c252c3231ef370b9eed9630eda2b0ca58e985154f90172714c711aa535f2529b"
+        }
+      ]
+    },
+    {
+      "id": "claim_d0dc6df60b0243c5866b91fe6ccec8a1",
+      "statement": "The app's four secrets are created empty by Terraform; their values are set by an administrator by hand and never pass through Terraform state, and the task definition references them by ARN so they are injected at container start.",
+      "evidence": [
+        {
+          "resource": "repo://infra/README.md",
+          "version": "repo-file-v1:sha256:bd323c70087c28e77af529a5ef11703508cc1af1640a9d18aa6dfc493a260c1a"
+        },
+        {
+          "resource": "repo://infra/modules/athletics/app.tf",
+          "version": "repo-file-v1:sha256:40a73544f2ddeb46fedcc4b074be0c44512afb161e1c61353b59dcfbce1d8ebe"
+        },
+        {
+          "resource": "repo://infra/modules/athletics/secrets.tf",
+          "version": "repo-file-v1:sha256:1afe73b13f8a0c61cdebf0701725d0713d93aa052e117cb71c8754bc014057d1"
+        }
+      ]
+    },
+    {
+      "id": "claim_75a675969bc14b1c857be47f5cfd0ee1",
+      "statement": "The photo bucket is private, KMS-encrypted, versioned and TLS-only, and photos are served through the app's media route rather than directly from S3.",
+      "evidence": [
+        {
+          "resource": "repo://infra/modules/athletics/storage.tf",
+          "version": "repo-file-v1:sha256:c252c3231ef370b9eed9630eda2b0ca58e985154f90172714c711aa535f2529b"
+        }
+      ]
+    },
+    {
+      "id": "claim_334d7061a4dd425bb38a96419f7ad7a6",
+      "statement": "Alert email is sent through an SES domain identity with DKIM CNAMEs and a configuration set that requires TLS and suppresses bounces and complaints; the task role may send only through that identity and configuration set.",
+      "evidence": [
+        {
+          "resource": "repo://infra/modules/athletics/app.tf",
+          "version": "repo-file-v1:sha256:40a73544f2ddeb46fedcc4b074be0c44512afb161e1c61353b59dcfbce1d8ebe"
+        },
+        {
+          "resource": "repo://infra/modules/athletics/email.tf",
+          "version": "repo-file-v1:sha256:ac7875c41965598d97671b55081c213403feea7bd38e9325371010e2d4356846"
+        }
+      ]
+    },
+    {
+      "id": "claim_f34deaf72a65496f8c8cc3f86e40a334",
+      "statement": "Text alerts use psd-eoc's existing End User Messaging pool: Terraform creates only a configuration set and an SMS send permission, and creates nothing for texting unless sms_origination_identity_arn is set.",
+      "evidence": [
+        {
+          "resource": "repo://infra/modules/athletics/app.tf",
+          "version": "repo-file-v1:sha256:40a73544f2ddeb46fedcc4b074be0c44512afb161e1c61353b59dcfbce1d8ebe"
+        },
+        {
+          "resource": "repo://infra/modules/athletics/sms.tf",
+          "version": "repo-file-v1:sha256:d61c831f482e040a7e277b1283ac43416f34070d3e189c86d7ac09f191134810"
+        }
+      ]
+    },
+    {
+      "id": "claim_d7c81b1f054048ef85b8c797be84eff4",
+      "statement": "An EventBridge Scheduler schedule runs the same app image every five minutes with the command bun run job deliver-alerts as a Fargate task using the latest task definition revision, with no retries; the handler drains the alert outbox idempotently.",
+      "evidence": [
+        {
+          "resource": "repo://infra/modules/athletics/jobs.tf",
+          "version": "repo-file-v1:sha256:cee0e5edde49baecfe2025eb9ad5609c9a36f37dcd385a0809bb6a2bd37618c7"
+        },
+        {
+          "resource": "repo://jobs/deliver-alerts.ts",
+          "version": "repo-file-v1:sha256:b57ddd3bd6da52a6db756b22100c87a80a9cee5f1536184ebd99314ca47f7bb9"
+        }
+      ]
+    },
+    {
+      "id": "claim_eaea3c14a5ed429a9254da5fc2a5072d",
+      "statement": "Route 53 records are created only under the site hostname: an A alias to the load balancer, the certificate validation CNAME and the SES DKIM CNAMEs, and only when route53_zone_id is set; otherwise the records are published as the dns_records output.",
+      "evidence": [
+        {
+          "resource": "repo://infra/modules/athletics/dns.tf",
+          "version": "repo-file-v1:sha256:adee9c7d4e587bc29a0fb1873e7e9383e983de534be4358c7fedc36b14cb3158"
+        },
+        {
+          "resource": "repo://infra/modules/athletics/outputs.tf",
+          "version": "repo-file-v1:sha256:c11b2b184ebcb48d1c2b037e2e76f9e3cc4109ef524ebb39d1875fd767aa772e"
+        }
+      ]
+    },
+    {
+      "id": "claim_f943b35ac4de492da8c5102ec9e217f0",
+      "statement": "CloudWatch alarms cover site 5xx errors above 10 in five minutes, unhealthy web tasks, database CPU above 80 percent and database free storage below 2 GiB, all notifying one SNS topic whose email subscription exists only when alarm_email is set.",
+      "evidence": [
+        {
+          "resource": "repo://infra/modules/athletics/monitoring.tf",
+          "version": "repo-file-v1:sha256:aafde8dec6b4c20749bd161d6c2898845981d6a292636b7d010a89c4a9e372c6"
+        }
+      ]
+    },
+    {
+      "id": "claim_537697c494d14d918580c113e9677689",
+      "statement": "The Dockerfile builds a multi-stage Node 24 image that installs with a frozen lockfile, bundles the RDS certificate authority file, runs as uid 1000 and starts with bun run start on port 3000.",
+      "evidence": [
+        {
+          "resource": "repo://Dockerfile",
+          "version": "repo-file-v1:sha256:00069017fa44d98b1906d9d23a7f9e2c132f09cdea671558f2d0331a28c5249e"
+        }
+      ]
+    },
+    {
+      "id": "claim_fa209e33a02846cca0aa7b5e8e863453",
+      "statement": "The ECR repository uses immutable image tags, scan on push, KMS encryption and a lifecycle rule keeping the 30 most recent images.",
+      "evidence": [
+        {
+          "resource": "repo://infra/modules/athletics/app.tf",
+          "version": "repo-file-v1:sha256:40a73544f2ddeb46fedcc4b074be0c44512afb161e1c61353b59dcfbce1d8ebe"
+        }
+      ]
+    },
+    {
+      "id": "claim_8cc7afac7b074d58a4ca65a4b5c7978f",
+      "statement": "The GitHub deploy role can be assumed only by a job in the psd401/psd-athletics production GitHub environment, through the GitHub OIDC provider, and it can push images, register and update the ECS service, run migration tasks and pass only the two task roles.",
+      "evidence": [
+        {
+          "resource": "repo://infra/modules/athletics/ci.tf",
+          "version": "repo-file-v1:sha256:509ec3b9e7bd928250b024d93b0b63e978627b48cc93585cfef39e3528dc8027"
+        }
+      ]
+    },
+    {
+      "id": "claim_77af57cfb52642c5b8914998d4791dac",
+      "statement": "The deploy role has no permission on the Terraform state bucket or any other infrastructure API, so the repository declares no role that applies Terraform.",
+      "evidence": [
+        {
+          "resource": "repo://infra/bootstrap/main.tf",
+          "version": "repo-file-v1:sha256:8af3c979bd1ca3962c396bc773bfc535cb9839621414120f45248c476cac9180"
+        },
+        {
+          "resource": "repo://infra/modules/athletics/ci.tf",
+          "version": "repo-file-v1:sha256:509ec3b9e7bd928250b024d93b0b63e978627b48cc93585cfef39e3528dc8027"
+        }
+      ]
+    },
+    {
+      "id": "claim_58b754585ad141e1abe058362f85923d",
+      "statement": "Terraform apply for this app requires the owner's approval: the CIO approves each plan before it is applied, and agents must never run terraform apply locally.",
+      "evidence": [
+        {
+          "resource": "repo://AGENTS.md",
+          "version": "repo-file-v1:sha256:10757cd34dc10eed57db98edc4f3dd6d0383370ac85b484db9eef7c15cfb421f"
+        },
+        {
+          "resource": "repo://docs/DECISIONS.md",
+          "version": "repo-file-v1:sha256:4410870877c68840128c43b604b16b3e6df2ae91369e350b83600dcedf1b2c62"
+        }
+      ]
+    },
+    {
+      "id": "claim_c87a865871844a6cb9f5dc200967acc9",
+      "statement": "The production Terraform checks recorded in the infra README (terraform fmt and validate, tflint with the AWS ruleset and Checkov) are run locally; no GitHub workflow in this repository runs them.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/psd-ci.yml",
+          "version": "repo-file-v1:sha256:d003ee14498b240c2d39216696a8f0f9236da28ba8690e1c7843ff8ca05ca34e"
+        },
+        {
+          "resource": "repo://infra/README.md",
+          "version": "repo-file-v1:sha256:bd323c70087c28e77af529a5ef11703508cc1af1640a9d18aa6dfc493a260c1a"
+        }
+      ]
+    },
+    {
+      "id": "claim_27fb35a0779547f8a60553d1029f24f1",
+      "statement": "The deploy sequence is build the arm64 image, push to ECR, register a task definition revision, run bun run db:migrate as a one-off task in the app subnets, then update the service; this flow depends on a reusable workflow not yet present in PSD401/.github.",
+      "evidence": [
+        {
+          "resource": "repo://infra/README.md",
+          "version": "repo-file-v1:sha256:bd323c70087c28e77af529a5ef11703508cc1af1640a9d18aa6dfc493a260c1a"
+        },
+        {
+          "resource": "repo://infra/modules/athletics/outputs.tf",
+          "version": "repo-file-v1:sha256:c11b2b184ebcb48d1c2b037e2e76f9e3cc4109ef524ebb39d1875fd767aa772e"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.9.0",
+    "at": "2026-12-28T08:16:14.982Z"
+  }
+}

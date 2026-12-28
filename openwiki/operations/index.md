@@ -1,3 +1,5 @@
 # Files
 
-- [CI, repository standards and PR workflow](ci-and-workflow.md) - How changes land in psd-athletics (thin org reusable workflows, Tier A review, CODEOWNERS, OpenWiki refresh), the exact commands, PR evidence bar and anti-patterns that fail review.
+- [CI, review gates and automation workflows](ci-and-workflow.md) - What the GitHub Actions workflows in psd-athletics do, how each is a thin caller of a PSD401/.github reusable workflow pinned by commit SHA, how Dependabot PRs are routed, the OpenWiki refresh, and which checks are or are not required gates.
+- [AWS infrastructure and deployment](infrastructure-and-deployment.md) - What the Terraform in infra/ declares for psd-athletics (bootstrap state bucket, envs/prod root, modules/athletics), which AWS services the app uses and how they connect, how images reach ECS, and the rule that only the CIO approves a Terraform apply.
+- [Local development, configuration and database setup](local-development-and-config.md) - Operational guide to running psd-athletics locally. Covers the bun package scripts, the dev server, the environment variables and switches (DATABASE_URL, RDS settings, alert channels, dev sign-in), macOS Keychain secrets, the in-memory PGlite database, migrations, fixture seeding and running jobs.

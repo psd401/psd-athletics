@@ -1,0 +1,350 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:35b17b5cc554d03c8add740e7f5e612e68f835f30c828f9be2c56fe542ccd195",
+  "claims": [
+    {
+      "id": "claim_15f95c6ec29b46f98d99880245152f2e",
+      "statement": "A single server-side function, can(actor, action, scope), in lib/permissions/index.ts decides every permission; it returns true when any of the actor's grants allows the action on the scope, and social.share is allowed only to the district AD.",
+      "evidence": [
+        {
+          "resource": "repo://lib/permissions/index.ts",
+          "version": "repo-file-v1:sha256:1afdf153681e6700373073f18e07e5fa4d2a0ca574816900c3812771346bf926"
+        }
+      ]
+    },
+    {
+      "id": "claim_7e26ae91554240d5a627ec38cc2dbc96",
+      "statement": "The Studio and the MCP server both call can() through the same library functions, so MCP tools do not carry a separate permission or audit path.",
+      "evidence": [
+        {
+          "resource": "repo://lib/mcp/tools.ts",
+          "version": "repo-file-v1:sha256:07b7b8ab774f34437f8c4da9018871e93d62a94fef628783bb8d1af1525c4256"
+        },
+        {
+          "resource": "repo://lib/permissions/index.ts",
+          "version": "repo-file-v1:sha256:1afdf153681e6700373073f18e07e5fa4d2a0ca574816900c3812771346bf926"
+        },
+        {
+          "resource": "repo://lib/studio/context.ts",
+          "version": "repo-file-v1:sha256:533a80dabc05e008c0cf19a324520afc77664c6caa080ca85309b8badda34f35"
+        }
+      ]
+    },
+    {
+      "id": "claim_0369369b639a4d3da0a055076a945d88",
+      "statement": "The district AD grant allows every action at every school and team, while school AD grants allow the school's team and school actions (including content.takedown, people.manage and rules.manage) only at their own school.",
+      "evidence": [
+        {
+          "resource": "repo://lib/permissions/index.ts",
+          "version": "repo-file-v1:sha256:1afdf153681e6700373073f18e07e5fa4d2a0ca574816900c3812771346bf926"
+        },
+        {
+          "resource": "repo://lib/permissions/permissions.test.ts",
+          "version": "repo-file-v1:sha256:fac81906c49b02daa8c62b94042c77c2025bbb8ca18ed5ad5f81491b677c2734"
+        }
+      ]
+    },
+    {
+      "id": "claim_3a8d7b02c07345d290b3747c06ec723c",
+      "statement": "Secretary grants allow school.edit, people.invite and photo.upload only at school scope; a secretary grant is refused for any scope that carries a team, so album operations that always pass a team scope cannot use the secretary photo.upload grant.",
+      "evidence": [
+        {
+          "resource": "repo://lib/permissions/index.ts",
+          "version": "repo-file-v1:sha256:1afdf153681e6700373073f18e07e5fa4d2a0ca574816900c3812771346bf926"
+        },
+        {
+          "resource": "repo://lib/photos/albums.ts",
+          "version": "repo-file-v1:sha256:b513a738e4bc4df30c0318ea78e95c95eb8de0217b19369653f43d186058390d"
+        }
+      ]
+    },
+    {
+      "id": "claim_6d5a9520340d4b54abd9c3d45707dce2",
+      "statement": "Head coach grants allow team.edit, roster.view and roster.edit, story drafting and publishing, feed posting, photo upload, album publishing and schedule.confirm for their own team only, and do not allow content.takedown.",
+      "evidence": [
+        {
+          "resource": "repo://lib/permissions/index.ts",
+          "version": "repo-file-v1:sha256:1afdf153681e6700373073f18e07e5fa4d2a0ca574816900c3812771346bf926"
+        },
+        {
+          "resource": "repo://lib/permissions/permissions.test.ts",
+          "version": "repo-file-v1:sha256:fac81906c49b02daa8c62b94042c77c2025bbb8ca18ed5ad5f81491b677c2734"
+        }
+      ]
+    },
+    {
+      "id": "claim_ef8d14bf44304aa5afcb79744eb556e3",
+      "statement": "Assistant coach grants allow roster.view, story drafting, feed posting and photo upload for their team; story.publish and album.publish are added only when the team's publish rule sets assistantsMayPublish to true.",
+      "evidence": [
+        {
+          "resource": "repo://lib/permissions/index.ts",
+          "version": "repo-file-v1:sha256:1afdf153681e6700373073f18e07e5fa4d2a0ca574816900c3812771346bf926"
+        },
+        {
+          "resource": "repo://lib/permissions/load-actor.test.ts",
+          "version": "repo-file-v1:sha256:74441f87a053c6c8b8d0e5e510a65fe9d7da9a8139da0de2ae1ac1daba1e6483"
+        }
+      ]
+    },
+    {
+      "id": "claim_b7e939a1869e4310a20b3a22b7b5f075",
+      "statement": "Photographer grants allow only photo.upload for their team, and a photographer cannot view the roster or publish albums.",
+      "evidence": [
+        {
+          "resource": "repo://lib/permissions/index.ts",
+          "version": "repo-file-v1:sha256:1afdf153681e6700373073f18e07e5fa4d2a0ca574816900c3812771346bf926"
+        },
+        {
+          "resource": "repo://lib/permissions/permissions.test.ts",
+          "version": "repo-file-v1:sha256:fac81906c49b02daa8c62b94042c77c2025bbb8ca18ed5ad5f81491b677c2734"
+        }
+      ]
+    },
+    {
+      "id": "claim_db5b2e2cdb324e088aec3d8d9409b9ac",
+      "statement": "loadActor builds the actor from role assignments whose start date is on or before the Pacific day and whose end date is null or not before that day, filling each team grant's school from the team row, so an assignment grants nothing after its end date.",
+      "evidence": [
+        {
+          "resource": "repo://lib/permissions/index.ts",
+          "version": "repo-file-v1:sha256:1afdf153681e6700373073f18e07e5fa4d2a0ca574816900c3812771346bf926"
+        },
+        {
+          "resource": "repo://lib/permissions/load-actor.test.ts",
+          "version": "repo-file-v1:sha256:74441f87a053c6c8b8d0e5e510a65fe9d7da9a8139da0de2ae1ac1daba1e6483"
+        }
+      ]
+    },
+    {
+      "id": "claim_b92e1cbfbfda4a5ebba72a247c387dd7",
+      "statement": "canAssign allows only the district AD to give the school AD role, nobody to give the district AD role, school ADs and holders of people.manage to give the secretary role, and people.manage or people.invite holders to give coach and photographer roles at the same school.",
+      "evidence": [
+        {
+          "resource": "repo://lib/permissions/index.ts",
+          "version": "repo-file-v1:sha256:1afdf153681e6700373073f18e07e5fa4d2a0ca574816900c3812771346bf926"
+        },
+        {
+          "resource": "repo://lib/permissions/permissions.test.ts",
+          "version": "repo-file-v1:sha256:fac81906c49b02daa8c62b94042c77c2025bbb8ca18ed5ad5f81491b677c2734"
+        }
+      ]
+    },
+    {
+      "id": "claim_ebbde40c58664c82b7b164e1984f31fe",
+      "statement": "The role_assignment table enforces grant shape: district AD rows have no school or team, school AD and secretary rows have a school and no team, and coach and photographer rows have a team, with end date not before start date.",
+      "evidence": [
+        {
+          "resource": "repo://lib/db/schema.ts",
+          "version": "repo-file-v1:sha256:68c47740c76af232ded33c499c515eb7bfd2fc79995a1747bd8b3f9c0c841e6e"
+        }
+      ]
+    },
+    {
+      "id": "claim_2520643dfae44cf592ac526dfb2f584e",
+      "statement": "An MCP call runs as the connected person with the same grants; serveMcp passes the agent connection id into loadActor, which records it on the actor without changing the grants, so an assistant cannot exceed the connecting person's access.",
+      "evidence": [
+        {
+          "resource": "repo://docs/DECISIONS.md",
+          "version": "repo-file-v1:sha256:4410870877c68840128c43b604b16b3e6df2ae91369e350b83600dcedf1b2c62"
+        },
+        {
+          "resource": "repo://lib/mcp/server.ts",
+          "version": "repo-file-v1:sha256:35e4bb18917203ac1cfad5581dbb94a2d9b5cfc2039ed38089ad3413d95a1d95"
+        },
+        {
+          "resource": "repo://lib/permissions/load-actor.test.ts",
+          "version": "repo-file-v1:sha256:74441f87a053c6c8b8d0e5e510a65fe9d7da9a8139da0de2ae1ac1daba1e6483"
+        }
+      ]
+    },
+    {
+      "id": "claim_91df0c553d3040af86acedd6e45ec526",
+      "statement": "The MCP server registers seven tools (teams list, schedule get, drafts list, story draft, roster update, feed post and content publish) and no tool writes the schedule; the content publish tool publishes directly when the person holds the publish grant, with no dry-run or approval step in this code.",
+      "evidence": [
+        {
+          "resource": "repo://lib/mcp/server.ts",
+          "version": "repo-file-v1:sha256:35e4bb18917203ac1cfad5581dbb94a2d9b5cfc2039ed38089ad3413d95a1d95"
+        },
+        {
+          "resource": "repo://lib/mcp/tools.ts",
+          "version": "repo-file-v1:sha256:07b7b8ab774f34437f8c4da9018871e93d62a94fef628783bb8d1af1525c4256"
+        }
+      ]
+    },
+    {
+      "id": "claim_1fef4f60cd9c4dfeb80279138fabb1a1",
+      "statement": "An assistant connection is revoked only by its own person; revocation marks the connection revoked and deletes that person's OAuth access tokens, refresh tokens and consent for the client, and any token issued at or before the revocation is refused.",
+      "evidence": [
+        {
+          "resource": "repo://lib/mcp/connection.ts",
+          "version": "repo-file-v1:sha256:80b40ca1c4a788e30ca7bb50002498b17a231e5a009980d9ddc08cd04f2b1b98"
+        }
+      ]
+    },
+    {
+      "id": "claim_0b5dc71afce844e2aeded38f359eb067",
+      "statement": "recordChange writes an audit row with the acting person, the agent connection if any, verb, object type and id, school and team scope, before and after snapshots, and an undo_until set 30 minutes after the record time by default (UNDO_MINUTES); an undoMinutes value of zero or less stores no window.",
+      "evidence": [
+        {
+          "resource": "repo://lib/audit/audit.test.ts",
+          "version": "repo-file-v1:sha256:319cea128320635efba5368b13abef80639b956f789d6dc773bb6a3d86aa2920"
+        },
+        {
+          "resource": "repo://lib/audit/index.ts",
+          "version": "repo-file-v1:sha256:6a6e0be6fc7cf3a47561229cb80a0ece23bd90c035e386769827e2ae5f7088d7"
+        }
+      ]
+    },
+    {
+      "id": "claim_de73b247f99a49f2af967589f0bb19a2",
+      "statement": "undoChange restores the before snapshot in one transaction (deleting a created row, re-inserting a deleted row, or writing back the earlier fields of an edit) and refuses when the change is missing, already undone, outside its undo window, not made by the caller without content.takedown at the change's scope, or of an object type outside the undoable tables.",
+      "evidence": [
+        {
+          "resource": "repo://lib/audit/audit.test.ts",
+          "version": "repo-file-v1:sha256:319cea128320635efba5368b13abef80639b956f789d6dc773bb6a3d86aa2920"
+        },
+        {
+          "resource": "repo://lib/audit/index.ts",
+          "version": "repo-file-v1:sha256:6a6e0be6fc7cf3a47561229cb80a0ece23bd90c035e386769827e2ae5f7088d7"
+        }
+      ]
+    },
+    {
+      "id": "claim_db844e67308241d69c159ebb2268da3c",
+      "statement": "A successful undo marks the original audit row with undoneBy and undoneAt and writes a new audit row with verb undo, swapped snapshots and no undo window of its own.",
+      "evidence": [
+        {
+          "resource": "repo://lib/audit/audit.test.ts",
+          "version": "repo-file-v1:sha256:319cea128320635efba5368b13abef80639b956f789d6dc773bb6a3d86aa2920"
+        },
+        {
+          "resource": "repo://lib/audit/index.ts",
+          "version": "repo-file-v1:sha256:6a6e0be6fc7cf3a47561229cb80a0ece23bd90c035e386769827e2ae5f7088d7"
+        }
+      ]
+    },
+    {
+      "id": "claim_b538cb18f4fc44adaa88845461466074",
+      "statement": "The Studio activity list shows each person their own changes plus all changes at schools where they hold content.takedown, and marks a change undoable only when the window is open, the change is not undone or itself an undo, and the actor passes the author-or-takedown check.",
+      "evidence": [
+        {
+          "resource": "repo://lib/studio/activity.ts",
+          "version": "repo-file-v1:sha256:562025cdc1c66623a5759ac0b504b329267a9dd8dae98e73a53cba32ef9caf5a"
+        }
+      ]
+    },
+    {
+      "id": "claim_a8b47bdf148843a2ac2cd326200e31a5",
+      "statement": "Publishing a story requires story.publish, and editing an already-published story also requires story.publish; unpublishing is allowed to holders of story.publish or content.takedown.",
+      "evidence": [
+        {
+          "resource": "repo://lib/studio/stories.ts",
+          "version": "repo-file-v1:sha256:7973a0630865b538c6442a3111be8ae22b9e3434155af53985450dbc1e0a7fd4"
+        }
+      ]
+    },
+    {
+      "id": "claim_6ba9c6e0015d4217b85d49d98bdfd40a",
+      "statement": "Feed posts are published at creation time; creating or publishing a feed post requires feed.post, and removing a post is allowed to its author with feed.post, to holders of team.edit or content.takedown.",
+      "evidence": [
+        {
+          "resource": "repo://lib/feed/posts.ts",
+          "version": "repo-file-v1:sha256:c34a0468ac06f74ba54ea935f0b4149da5dd0b78ef81ee815b20dfea7252cd5d"
+        }
+      ]
+    },
+    {
+      "id": "claim_082691e9eb0e4645809d287a87851cdb",
+      "statement": "Photos uploaded by a person without album.publish are held with a waiting-for-coach reason, and only album.publish holders can release them; publishAlbum requires album.publish and refuses to publish any photo that lacks an image description.",
+      "evidence": [
+        {
+          "resource": "repo://lib/photos/albums.ts",
+          "version": "repo-file-v1:sha256:b513a738e4bc4df30c0318ea78e95c95eb8de0217b19369653f43d186058390d"
+        }
+      ]
+    },
+    {
+      "id": "claim_0926fb97c67548aeaaf9b7a3bf427364",
+      "statement": "The photo media route serves published photos publicly, serves held or draft photos only to signed-in people with photo.upload or content.takedown at the photo's scope, and never serves the private original file.",
+      "evidence": [
+        {
+          "resource": "repo://app/media/%5Bphoto%5D/%5Bsize%5D/route.ts",
+          "version": "repo-file-v1:sha256:41395f37bb50e1f06eb6b14ad31c9b071a12209f19d324ceff2118ba6f2cfeae"
+        }
+      ]
+    },
+    {
+      "id": "claim_17fd777149214a54b492a7404a360b7e",
+      "statement": "Photo processing writes every stored rendition with EXIF and other metadata dropped, after reading the capture time from EXIF, so public renditions do not carry location or camera metadata.",
+      "evidence": [
+        {
+          "resource": "repo://lib/photos/ingest.test.ts",
+          "version": "repo-file-v1:sha256:2805efaa216ceb355adb62aff5cdce45bcb8e14f478c225e6f642aafa570aeed"
+        },
+        {
+          "resource": "repo://lib/photos/ingest.ts",
+          "version": "repo-file-v1:sha256:9f1d6ab7741ab056eca0926fe808a1df53e4e86a4040e22d33d171f6dadde0f2"
+        }
+      ]
+    },
+    {
+      "id": "claim_1e4ac24ab72b48e5945d38aa7fcfac7d",
+      "statement": "The roster table has directory-information fields only (display name, jersey number, position, grade, release opt-out, published time) with no contact, medical or eligibility columns, and roster names must match a first name and last initial.",
+      "evidence": [
+        {
+          "resource": "repo://lib/db/schema.ts",
+          "version": "repo-file-v1:sha256:68c47740c76af232ded33c499c515eb7bfd2fc79995a1747bd8b3f9c0c841e6e"
+        },
+        {
+          "resource": "repo://lib/studio/team-content.ts",
+          "version": "repo-file-v1:sha256:5ee6ff1617d90d456df7445da7707998931dd2906ff29454bba0cdfdce98036c"
+        }
+      ]
+    },
+    {
+      "id": "claim_50f89ff933fe4a52aa66b5e0712c35e9",
+      "statement": "The photo_release_opt_out flag is stored on roster entries but no code path reads it to hold photos, and jersey-number matching against the roster is not implemented.",
+      "evidence": [
+        {
+          "resource": "repo://lib/db/schema.ts",
+          "version": "repo-file-v1:sha256:68c47740c76af232ded33c499c515eb7bfd2fc79995a1747bd8b3f9c0c841e6e"
+        },
+        {
+          "resource": "repo://lib/photos/albums.ts",
+          "version": "repo-file-v1:sha256:b513a738e4bc4df30c0318ea78e95c95eb8de0217b19369653f43d186058390d"
+        }
+      ]
+    },
+    {
+      "id": "claim_f4565a552d7a4eb1ba92e0ff3e7ef0ea",
+      "statement": "Sign-in is restricted to the psd401.net domain by the auth configuration, so only district Google accounts can reach the Studio and MCP.",
+      "evidence": [
+        {
+          "resource": "repo://lib/auth/domain.ts",
+          "version": "repo-file-v1:sha256:c1ddf49a17f1544f1a431085cfcbe262a83e49eb8f661e9f22ea38a59fe3ff42"
+        },
+        {
+          "resource": "repo://lib/auth/server.ts",
+          "version": "repo-file-v1:sha256:a8b3dc9a2bd3f771c5d1776aa7048bb4210baee790af14f1733d2995bcced18d"
+        }
+      ]
+    },
+    {
+      "id": "claim_a32a4aaf3faf4600be887661c26ef124",
+      "statement": "The social.share permission exists, but no code in this repository calls it to post to an official school social account.",
+      "evidence": [
+        {
+          "resource": "repo://lib/permissions/index.ts",
+          "version": "repo-file-v1:sha256:1afdf153681e6700373073f18e07e5fa4d2a0ca574816900c3812771346bf926"
+        },
+        {
+          "resource": "repo://lib/permissions/permissions.test.ts",
+          "version": "repo-file-v1:sha256:fac81906c49b02daa8c62b94042c77c2025bbb8ca18ed5ad5f81491b677c2734"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.9.0",
+    "at": "2026-12-28T08:16:14.982Z"
+  }
+}
