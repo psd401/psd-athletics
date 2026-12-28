@@ -1,0 +1,356 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:708185254d7728cab6b04664f579c9d8e63f1c6d81f2730f695f2b4fe2929bef",
+  "claims": [
+    {
+      "id": "claim_dbac03b0e2414715996fb7a43bdab979",
+      "statement": "The district hub at / renders a header, hero, live score ticker, seven-day week board, Fish Bowl band, school cards, families grid and follow-a-team form for both schools, and calls connection() so Live, Tonight and Final states use the request time.",
+      "evidence": [
+        {
+          "resource": "repo://app/page.tsx",
+          "version": "repo-file-v1:sha256:3047cb28efe9e8f7e6f408bfacad9a673b89eac0a79d74edbbe635d66ae19675"
+        },
+        {
+          "resource": "repo://components/hub/hub-header.tsx",
+          "version": "repo-file-v1:sha256:1a489cb8b58b6cdda0044662ff7e2913a1c8941c4904e9ef64e3b552a3a35edb"
+        }
+      ]
+    },
+    {
+      "id": "claim_c987ebdd2202413492c5e2b600e85717",
+      "statement": "One dynamic route app/[school] serves the per-school pages for both schools from a shared template; only the slugs ghh and phs are pre-declared, dynamicParams is false, and per-school words, links, images and layout ('tides' or 'seahawks') come from lib/schools/content.ts.",
+      "evidence": [
+        {
+          "resource": "repo://app/%5Bschool%5D/page.tsx",
+          "version": "repo-file-v1:sha256:cb2ace1928bee491a2c2982fd8b3680d9716ff87c4786c535975a879b692717b"
+        },
+        {
+          "resource": "repo://lib/schools/content.ts",
+          "version": "repo-file-v1:sha256:420e807d82e4a2c3a0957eb6b30c9eb08bbc585ddadef47503ce56c8f896ac1c"
+        }
+      ]
+    },
+    {
+      "id": "claim_085b9b11470348ac8d178df990fe996c",
+      "statement": "The school home page chooses between the 'tides' and 'seahawks' layouts from the school content record, while both use the same masthead, ticker, week, finals, stories and footer components.",
+      "evidence": [
+        {
+          "resource": "repo://app/%5Bschool%5D/page.tsx",
+          "version": "repo-file-v1:sha256:cb2ace1928bee491a2c2982fd8b3680d9716ff87c4786c535975a879b692717b"
+        }
+      ]
+    },
+    {
+      "id": "claim_598a57f86e82427fb8eb13fce31f115e",
+      "statement": "The team page at /[school]/teams/[sport] resolves one team per sport and level from the ?level query parameter (defaulting to varsity), returns not found for unknown sports, and renders the schedule and results table, roster, coach note, documents, partners, album cards and feed posts from one template.",
+      "evidence": [
+        {
+          "resource": "repo://app/%5Bschool%5D/teams/%5Bsport%5D/page.tsx",
+          "version": "repo-file-v1:sha256:2e0fae28bada10d94bb75780901185143d2e54c9442671a78c746b28d6627fee"
+        }
+      ]
+    },
+    {
+      "id": "claim_76cc84d165f94f32952c4011be1e4508",
+      "statement": "The roster on a team page is shown only from the team's published content, and an empty roster shows text saying the coaching staff posts it in Athletics Studio.",
+      "evidence": [
+        {
+          "resource": "repo://app/%5Bschool%5D/teams/%5Bsport%5D/page.tsx",
+          "version": "repo-file-v1:sha256:2e0fae28bada10d94bb75780901185143d2e54c9442671a78c746b28d6627fee"
+        }
+      ]
+    },
+    {
+      "id": "claim_f076a845cd42494d9c253f681408e100",
+      "statement": "The game-day page at /[school]/game/[id] returns not found unless the game belongs to the school slug in the URL, and shows status, countdown, tickets for home games, Watch or Calendar, Directions and up-next games.",
+      "evidence": [
+        {
+          "resource": "repo://app/%5Bschool%5D/game/%5Bid%5D/page.tsx",
+          "version": "repo-file-v1:sha256:e413091090550270a9b98a7aca6ff4c182bf233d4ef404efd8cdbdc17d25c0db"
+        }
+      ]
+    },
+    {
+      "id": "claim_bd041c6f66de42e8870f5f3f31098e33",
+      "statement": "The 'Know before you go' section on home-game pages shows bracketed placeholder text for gates, parking, tickets, bag policy and accessible seating, because home-venue details are not yet in the data.",
+      "evidence": [
+        {
+          "resource": "repo://app/%5Bschool%5D/game/%5Bid%5D/page.tsx",
+          "version": "repo-file-v1:sha256:e413091090550270a9b98a7aca6ff4c182bf233d4ef404efd8cdbdc17d25c0db"
+        }
+      ]
+    },
+    {
+      "id": "claim_26b14b35e1874c3d9db0470e0e6e9b60",
+      "statement": "The schedule page at /[school]/schedule takes its filters from search parameters and shows a month view only when view=month is set; otherwise it shows the list view.",
+      "evidence": [
+        {
+          "resource": "repo://app/%5Bschool%5D/schedule/page.tsx",
+          "version": "repo-file-v1:sha256:40e472c8d6d12633e4a44620fb58204b52d03dac282fb243cd623836da938143"
+        }
+      ]
+    },
+    {
+      "id": "claim_105087fb098047fcb71c7285c912aa98",
+      "statement": "The feed page at /[school]/feed lists coach posts from all teams with an optional team filter and states that the feed has no likes or comments.",
+      "evidence": [
+        {
+          "resource": "repo://app/%5Bschool%5D/feed/page.tsx",
+          "version": "repo-file-v1:sha256:cbe6cacefc084248aa08e2d92d8a2bf77f85ed830664df88ce22360e272768b9"
+        }
+      ]
+    },
+    {
+      "id": "claim_8d4e977238344448a0b2cd7ba0c431a4",
+      "statement": "The staff page at /[school]/staff shows athletics office contacts and one head-coach card per sport taken from the varsity team, and renders coach names and roles without email addresses.",
+      "evidence": [
+        {
+          "resource": "repo://app/%5Bschool%5D/staff/page.tsx",
+          "version": "repo-file-v1:sha256:8a19330a79b6b56abe7e9834c4430c080485ffa6815a1c52b6089040faf9f6c6"
+        }
+      ]
+    },
+    {
+      "id": "claim_0270984eaf4b4fc09766a5c4455d65fc",
+      "statement": "The follow-a-team flow starts at /alerts, where the form submits to startFollowAction, which redirects to /alerts/confirm for code entry and returns validation errors to /alerts with the team kept when it is a valid id; the same action backs the hub and school home forms, and unsubscribing goes through /alerts/stop.",
+      "evidence": [
+        {
+          "resource": "repo://app/alerts/actions.ts",
+          "version": "repo-file-v1:sha256:0a353f7525dc6fed57ed3e94c704f666d3a562e391b1b27fa6a69aedb4a549be"
+        },
+        {
+          "resource": "repo://app/alerts/page.tsx",
+          "version": "repo-file-v1:sha256:5adf19721867330ad5563157c5bf7d001e5c07a83b891b73b201ae0ac163edc3"
+        },
+        {
+          "resource": "repo://components/school/school-sections.tsx",
+          "version": "repo-file-v1:sha256:ab3a429f1beb6241b621e4e0fcd65080b7139f8590e03aa7a13ee715793f2ccc"
+        }
+      ]
+    },
+    {
+      "id": "claim_96536a547fce4a889b8bb7d2534f32d8",
+      "statement": "The families page at /families renders the registration steps from lib/families/steps, linking each step to its external form where a link exists and showing 'Link coming soon' otherwise; registration itself remains in Final Forms.",
+      "evidence": [
+        {
+          "resource": "repo://app/families/page.tsx",
+          "version": "repo-file-v1:sha256:3b941a40a8dc0347a8b4998a98cfde3495623e40005dae1a6557271524fb4f2e"
+        },
+        {
+          "resource": "repo://components/school/school-sections.tsx",
+          "version": "repo-file-v1:sha256:ab3a429f1beb6241b621e4e0fcd65080b7139f8590e03aa7a13ee715793f2ccc"
+        }
+      ]
+    },
+    {
+      "id": "claim_11d64c6d3cbb4679ac4ad25491d1627e",
+      "statement": "Every Studio page is gated by the Studio layout, which calls requireStudio; a signed-out visitor is redirected to /sign-in with a next parameter, and requireStudio loads the session, actor grants and teams used for scoped permission checks.",
+      "evidence": [
+        {
+          "resource": "repo://app/studio/layout.tsx",
+          "version": "repo-file-v1:sha256:91bc9b536ba7e3e9b3f84b4c7aeb4393179ea74c9ad1d821bf597b19158bc7df"
+        },
+        {
+          "resource": "repo://lib/studio/context.ts",
+          "version": "repo-file-v1:sha256:533a80dabc05e008c0cf19a324520afc77664c6caa080ca85309b8badda34f35"
+        }
+      ]
+    },
+    {
+      "id": "claim_1cc271aac3284018a8277e1dd58a807f",
+      "statement": "The Studio navigation is built from permission checks: Today, Activity and Assistants always appear; Team pages and Stories appear when the person has teams; Post, Photos and People and roles appear only when the matching can() action holds for some team or school.",
+      "evidence": [
+        {
+          "resource": "repo://app/studio/layout.tsx",
+          "version": "repo-file-v1:sha256:91bc9b536ba7e3e9b3f84b4c7aeb4393179ea74c9ad1d821bf597b19158bc7df"
+        }
+      ]
+    },
+    {
+      "id": "claim_8313851092f849518b780a490a52f729",
+      "statement": "Studio detail pages return not found rather than an error when the person lacks scope: the story editor requires story.draft or content.takedown, and the team editor requires team.edit or roster.view.",
+      "evidence": [
+        {
+          "resource": "repo://app/studio/stories/%5Bid%5D/page.tsx",
+          "version": "repo-file-v1:sha256:4eb5c9662620bad05fb8bfe953343cce16e3834fb5415f977545a6ebb233f88e"
+        },
+        {
+          "resource": "repo://app/studio/teams/%5Bid%5D/page.tsx",
+          "version": "repo-file-v1:sha256:f6d86173b258d52e826bc5a2086da29355f4b9b006d758edc6970047e39a8e57"
+        }
+      ]
+    },
+    {
+      "id": "claim_d04459c56a264eebbcf4f61bcfca99e8",
+      "statement": "Studio route handlers for sideline posts and album uploads reject any request whose Origin header does not match the request origin with 403, redirect unsigned requests to sign-in, and cap request sizes at 25 MB per photo.",
+      "evidence": [
+        {
+          "resource": "repo://app/studio/photos/%5Bid%5D/upload/route.ts",
+          "version": "repo-file-v1:sha256:64a1c34b38d3a1c565ee505eec3b0d57f1bab5477703e9647a411a8949887339"
+        },
+        {
+          "resource": "repo://app/studio/post/submit/route.ts",
+          "version": "repo-file-v1:sha256:f9bfc23ff70ee690601abae3c391f9a0942a425ed58355e2a5b7b8a48519a9a2"
+        }
+      ]
+    },
+    {
+      "id": "claim_26acbee89d1648a1b3c414773f580f6a",
+      "statement": "The photo file route at /media/[photo]/[size] serves only thumb, card or full sizes, never the private full-size original; published photos are public with a five-minute cache, while held or draft photos are returned only to a signed-in person with photo.upload or content.takedown for the photo's scope, and otherwise 404.",
+      "evidence": [
+        {
+          "resource": "repo://app/media/%5Bphoto%5D/%5Bsize%5D/route.ts",
+          "version": "repo-file-v1:sha256:41395f37bb50e1f06eb6b14ad31c9b071a12209f19d324ceff2118ba6f2cfeae"
+        }
+      ]
+    },
+    {
+      "id": "claim_9b5ddbeda96d4676a47ee1abfb7a7883",
+      "statement": "The calendar feed at /api/calendar/[feed] serves only ghh.ics and phs.ics, applies the request's filter parameters, and caches publicly for 900 seconds; the single-game ICS route at /api/games/[id]/ics returns an attachment with no-store.",
+      "evidence": [
+        {
+          "resource": "repo://app/api/calendar/%5Bfeed%5D/route.ts",
+          "version": "repo-file-v1:sha256:ba5c5d003b29664a677ca068ff1e470953ae23672f5016d2b9cdb15dfbc02394"
+        },
+        {
+          "resource": "repo://app/api/games/%5Bid%5D/ics/route.ts",
+          "version": "repo-file-v1:sha256:d9e50b4315d33c0cce4cef7db6817fa90a90b1433f18cb0fdd4d387093e1a25b"
+        }
+      ]
+    },
+    {
+      "id": "claim_5fc9bf99c75444269f957b283d3a5c00",
+      "statement": "The /api/health route is a shallow GET that returns ok with no-store for the load balancer and deliberately does not check the database.",
+      "evidence": [
+        {
+          "resource": "repo://app/api/health/route.ts",
+          "version": "repo-file-v1:sha256:7ef2cbaf20ccb51b458a398e856307bb6e2046a4d673f7c6bf117ff84bb860db"
+        }
+      ]
+    },
+    {
+      "id": "claim_5fb15efb5bb041228e7a00c329b7a58c",
+      "statement": "The /mcp route accepts only POST, wraps its handler in requireMcpAuth to verify the bearer token against the MCP resource, and answers GET and DELETE with 405 because the server is stateless.",
+      "evidence": [
+        {
+          "resource": "repo://app/mcp/route.ts",
+          "version": "repo-file-v1:sha256:b7174b4863fedc785d9e1567692610cd452d19dc03b08f51ec581bf90466e93b"
+        }
+      ]
+    },
+    {
+      "id": "claim_f59a5f63a18743aebd3a8821caae9ed5",
+      "statement": "The Better Auth HTTP handler is documented at app/api/auth/[...all]/route.ts, but this review could not read that file from the working tree, so its presence is unverified; the OAuth consent code calls /api/auth/oauth2 endpoints.",
+      "evidence": [
+        {
+          "resource": "repo://components/studio/consent-buttons.tsx",
+          "version": "repo-file-v1:sha256:eb09c7fc28c48d39fdbfeefb69b68c9eee4b38c2f5ff046596996a20f338d214"
+        },
+        {
+          "resource": "repo://docs/PLAN.md",
+          "version": "repo-file-v1:sha256:ab5db14b0f04b9b2daa7fb7117ce89974a02a6afaa5d1df68de0d5cf5d0011a8"
+        },
+        {
+          "resource": "repo://lib/auth/oauth-flow.ts",
+          "version": "repo-file-v1:sha256:1d17fb4a45cf429e5d04a11e1f9a5d7a48c0cd2373a98160948919d9c4e7ded3"
+        }
+      ]
+    },
+    {
+      "id": "claim_bddb4703777747fe80183212071b401d",
+      "statement": "The /connect page is the consent screen for an AI assistant: it verifies the signed OAuth query, sends a signed-out person to sign-in, looks up the requesting client, and lists what the assistant can and cannot do.",
+      "evidence": [
+        {
+          "resource": "repo://app/connect/page.tsx",
+          "version": "repo-file-v1:sha256:02ef5183dfeb7a96cce8280b361a1ac0058201f20fdf0f36672fd9c7da402725"
+        }
+      ]
+    },
+    {
+      "id": "claim_eb80894fb7224408b8569dbe0f4c2ea0",
+      "statement": "The schedule-sync Studio page (/studio/schedule-sync) is planned but has no route file or navigation entry; the Today page states that the Arbiter sync is not yet connected.",
+      "evidence": [
+        {
+          "resource": "repo://app/studio/layout.tsx",
+          "version": "repo-file-v1:sha256:91bc9b536ba7e3e9b3f84b4c7aeb4393179ea74c9ad1d821bf597b19158bc7df"
+        },
+        {
+          "resource": "repo://app/studio/page.tsx",
+          "version": "repo-file-v1:sha256:f54aa7ba951a232e30126c340d4e7f23661139c9b22407cc73bd015d56e7248d"
+        }
+      ]
+    },
+    {
+      "id": "claim_b50e5d99c21f4e13a6f51fbcb842eba2",
+      "statement": "Several spec routes are built under different paths: /studio/media is /studio/photos, /studio/media/albums/new is /studio/photos/new, and /studio/agents is /studio/assistants.",
+      "evidence": [
+        {
+          "resource": "repo://app/studio/assistants/page.tsx",
+          "version": "repo-file-v1:sha256:d734a1a14e7d9baff96b7be447c544dfe7fcd3c3758c57336ec45a78bb2c6ea2"
+        },
+        {
+          "resource": "repo://app/studio/layout.tsx",
+          "version": "repo-file-v1:sha256:91bc9b536ba7e3e9b3f84b4c7aeb4393179ea74c9ad1d821bf597b19158bc7df"
+        },
+        {
+          "resource": "repo://app/studio/photos/new/page.tsx",
+          "version": "repo-file-v1:sha256:54a069e2d41097a4f5b90531dc52a6d9d4815320b8d0e8afa23e44a4faed96d1"
+        }
+      ]
+    },
+    {
+      "id": "claim_9caed95c26644e15a7711bc86180d301",
+      "statement": "Search and the EN · ES language toggle are not built on the hub header; the component comment says they wait until they work.",
+      "evidence": [
+        {
+          "resource": "repo://components/hub/hub-header.tsx",
+          "version": "repo-file-v1:sha256:1a489cb8b58b6cdda0044662ff7e2913a1c8941c4904e9ef64e3b552a3a35edb"
+        }
+      ]
+    },
+    {
+      "id": "claim_4c6d453c703b42379c07ac52d2a6be57",
+      "statement": "The phone tab bar renders four tabs (Today, Schedule, Scores, Teams) linking to the school home, schedule and anchors on the home page, and is imported by the school home, schedule, game-day, team and feed pages; its comment says it is hidden above 640 px.",
+      "evidence": [
+        {
+          "resource": "repo://app/%5Bschool%5D/game/%5Bid%5D/page.tsx",
+          "version": "repo-file-v1:sha256:e413091090550270a9b98a7aca6ff4c182bf233d4ef404efd8cdbdc17d25c0db"
+        },
+        {
+          "resource": "repo://app/%5Bschool%5D/schedule/page.tsx",
+          "version": "repo-file-v1:sha256:40e472c8d6d12633e4a44620fb58204b52d03dac282fb243cd623836da938143"
+        },
+        {
+          "resource": "repo://components/school/phone-tabbar.tsx",
+          "version": "repo-file-v1:sha256:7466ae15dae7ecaf05c26f76c500ceb42a312e803fa2e9ca5e283627e1823f01"
+        }
+      ]
+    },
+    {
+      "id": "claim_24dc4eab7a384a32b6dc18fe97dfc6b6",
+      "statement": "Route-level automated tests cover only the health route and the photo file route; public and Studio surfaces are covered by Playwright specs in e2e/ (hub, school, schedule, gameday, team, feed, photos, staff, families, alerts, phone, mcp, smoke and the studio-* specs).",
+      "evidence": [
+        {
+          "resource": "repo://app/api/health/route.test.ts",
+          "version": "repo-file-v1:sha256:a1ddb5825b9836272e9f9d38fe72ec2961406e0d45d1cded3b08198282f1d03f"
+        },
+        {
+          "resource": "repo://app/media/%5Bphoto%5D/%5Bsize%5D/route.test.ts",
+          "version": "repo-file-v1:sha256:84d91ab33e65085b928c038cbfacc7fa733a5c02d325a3ef4e7f4b5d7675bfa4"
+        },
+        {
+          "resource": "repo://e2e/smoke.spec.ts",
+          "version": "repo-file-v1:sha256:4abc0a32eea27b20e3d610c86c6986b720c1a7722f4e5ae254274e16f5794a86"
+        },
+        {
+          "resource": "repo://e2e/studio.spec.ts",
+          "version": "repo-file-v1:sha256:aa092dcd3004a751d3d90a384ddb226462d26b9c17a22091226de3b08e9614da"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.9.0",
+    "at": "2026-12-28T08:16:14.982Z"
+  }
+}

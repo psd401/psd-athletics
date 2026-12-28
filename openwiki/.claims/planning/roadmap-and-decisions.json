@@ -1,0 +1,296 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:4a51268adae0602dfb254f7167ebf1ee5f244d0df09ae7fc2261522407ce051f",
+  "claims": [
+    {
+      "id": "claim_8fb3a741ba7b4013a752f006cc948c9f",
+      "statement": "Build Phases 1, 2, 4, 5, 6 and 7 of SPEC §11 are present in code: the foundation (themes, schema, seed, Better Auth sign-in, Playwright and axe), the fixture-driven public sites, the Studio core, photos, alerts and the MCP server all exist in the repository.",
+      "evidence": [
+        {
+          "resource": "repo://app/%5Bschool%5D/page.tsx",
+          "version": "repo-file-v1:sha256:cb2ace1928bee491a2c2982fd8b3680d9716ff87c4786c535975a879b692717b"
+        },
+        {
+          "resource": "repo://drizzle/0000_initial_schema.sql",
+          "version": "repo-file-v1:sha256:1c3b351aa6ff391e0ae63260ef994468d8ba76629150521857f47255ec6d8783"
+        },
+        {
+          "resource": "repo://e2e/smoke.spec.ts",
+          "version": "repo-file-v1:sha256:4abc0a32eea27b20e3d610c86c6986b720c1a7722f4e5ae254274e16f5794a86"
+        },
+        {
+          "resource": "repo://lib/alerts/outbox.ts",
+          "version": "repo-file-v1:sha256:275ff8b3886ef0d85bd3603670111bc340b65d06201ebd66f361c11ad5b4288e"
+        },
+        {
+          "resource": "repo://lib/db/seed.ts",
+          "version": "repo-file-v1:sha256:840ddf89c4b99a6f031b86eb29198d43e4f6dfe5a92b3cc43d201cb6812f9280"
+        },
+        {
+          "resource": "repo://lib/mcp/tools.ts",
+          "version": "repo-file-v1:sha256:07b7b8ab774f34437f8c4da9018871e93d62a94fef628783bb8d1af1525c4256"
+        },
+        {
+          "resource": "repo://lib/permissions/index.ts",
+          "version": "repo-file-v1:sha256:1afdf153681e6700373073f18e07e5fa4d2a0ca574816900c3812771346bf926"
+        },
+        {
+          "resource": "repo://styles/themes.css",
+          "version": "repo-file-v1:sha256:d3469325fa2b1b58fca6575eb6de65f46679377f3b75f47e453377db9892fd4d"
+        }
+      ]
+    },
+    {
+      "id": "claim_ec4690820fac409790379a5e62e942cc",
+      "statement": "The Arbiter schedule sync (Phase 3) is not built: the only job handler is the alert drain, there is no Arbiter client, and the schedule_change table is defined with no writer in the code.",
+      "evidence": [
+        {
+          "resource": "repo://jobs/deliver-alerts.ts",
+          "version": "repo-file-v1:sha256:b57ddd3bd6da52a6db756b22100c87a80a9cee5f1536184ebd99314ca47f7bb9"
+        },
+        {
+          "resource": "repo://lib/db/schema.ts",
+          "version": "repo-file-v1:sha256:68c47740c76af232ded33c499c515eb7bfd2fc79995a1747bd8b3f9c0c841e6e"
+        },
+        {
+          "resource": "repo://scripts/job.ts",
+          "version": "repo-file-v1:sha256:3ab0416cc5e726939e2ca70d76a9948c732d6be1d087663063235d9dbfaa8ff8"
+        }
+      ]
+    },
+    {
+      "id": "claim_fc602b30723e4d558755d6dbd5ba1a7c",
+      "statement": "queueGameChange and queueFinal, which would queue follower messages from a schedule change or a final, have no production caller; they are exercised only by tests, so followers receive no messages from real games.",
+      "evidence": [
+        {
+          "resource": "repo://lib/alerts/alerts.test.ts",
+          "version": "repo-file-v1:sha256:9f3c9c73296ee8e5f99a656529e329d2a1770400617f6eb361c5a1f7476d0c88"
+        },
+        {
+          "resource": "repo://lib/alerts/outbox.ts",
+          "version": "repo-file-v1:sha256:275ff8b3886ef0d85bd3603670111bc340b65d06201ebd66f361c11ad5b4288e"
+        }
+      ]
+    },
+    {
+      "id": "claim_fe31fcaf1f06424ba4c23842b6d56d6c",
+      "statement": "The alert outbox is drained by the scheduled job handler jobs/deliver-alerts.ts, which Terraform runs through EventBridge Scheduler every five minutes (rate(5 minutes) default), and deliverOutbox holds non-same-day messages during quiet hours.",
+      "evidence": [
+        {
+          "resource": "repo://infra/modules/athletics/jobs.tf",
+          "version": "repo-file-v1:sha256:cee0e5edde49baecfe2025eb9ad5609c9a36f37dcd385a0809bb6a2bd37618c7"
+        },
+        {
+          "resource": "repo://infra/modules/athletics/variables.tf",
+          "version": "repo-file-v1:sha256:b972241199b1703692311b697470fec75ebd6061e283ef7bd87cf2a91cacb7a5"
+        },
+        {
+          "resource": "repo://jobs/deliver-alerts.ts",
+          "version": "repo-file-v1:sha256:b57ddd3bd6da52a6db756b22100c87a80a9cee5f1536184ebd99314ca47f7bb9"
+        },
+        {
+          "resource": "repo://lib/alerts/outbox.ts",
+          "version": "repo-file-v1:sha256:275ff8b3886ef0d85bd3603670111bc340b65d06201ebd66f361c11ad5b4288e"
+        }
+      ]
+    },
+    {
+      "id": "claim_f19834cb74e2411f97cbc3fdfd0a53f9",
+      "statement": "Text alerts stay disabled in the infrastructure module until the sms_origination_identity_arn variable is set, which the repository does not supply; the variable has no default because the repository is public.",
+      "evidence": [
+        {
+          "resource": "repo://infra/envs/prod/variables.tf",
+          "version": "repo-file-v1:sha256:f8a4420755ace75d1a596088a3f51860347182e9bf1b71dbaf6cbe0b73f3b5a9"
+        },
+        {
+          "resource": "repo://infra/modules/athletics/sms.tf",
+          "version": "repo-file-v1:sha256:d61c831f482e040a7e277b1283ac43416f34070d3e189c86d7ac09f191134810"
+        }
+      ]
+    },
+    {
+      "id": "claim_fb8ba02a1ba44dc3b1def2f89fc5d74c",
+      "statement": "The Studio and the MCP server share one permission module: can(actor, action, scope) in lib/permissions decides every action, and grants come only from role assignments that have started and not ended on the current day.",
+      "evidence": [
+        {
+          "resource": "repo://lib/permissions/index.ts",
+          "version": "repo-file-v1:sha256:1afdf153681e6700373073f18e07e5fa4d2a0ca574816900c3812771346bf926"
+        }
+      ]
+    },
+    {
+      "id": "claim_9b1ff5697e63400b8d8f9118957801af",
+      "statement": "The MCP server exposes seven psd_athletics_* tools, and psd_athletics_content_publish publishes a story, a team's roster entries or a draft feed post when the signed-in person is allowed to, rather than only returning a link.",
+      "evidence": [
+        {
+          "resource": "repo://docs/MCP.md",
+          "version": "repo-file-v1:sha256:db1c314b0966673012eaa183be14bf1a9be66182023aeefe83462a99846a1342"
+        },
+        {
+          "resource": "repo://lib/mcp/server.test.ts",
+          "version": "repo-file-v1:sha256:4365415074155bfa8084cb1dd358f3ffe9e9f05dfb2f64118e82f5be4f97dcfc"
+        },
+        {
+          "resource": "repo://lib/mcp/tools.ts",
+          "version": "repo-file-v1:sha256:07b7b8ab774f34437f8c4da9018871e93d62a94fef628783bb8d1af1525c4256"
+        }
+      ]
+    },
+    {
+      "id": "claim_df1779dab338406f8095ad9c9f0309d8",
+      "statement": "The decision log supersedes the dry-run default of SPEC §8 for the MCP server: an assistant has its person's full access, gated by OAuth and can(), with audit and a 30-minute undo, as recorded in DECISIONS entry 112.",
+      "evidence": [
+        {
+          "resource": "repo://docs/DECISIONS.md",
+          "version": "repo-file-v1:sha256:4410870877c68840128c43b604b16b3e6df2ae91369e350b83600dcedf1b2c62"
+        },
+        {
+          "resource": "repo://docs/MCP.md",
+          "version": "repo-file-v1:sha256:db1c314b0966673012eaa183be14bf1a9be66182023aeefe83462a99846a1342"
+        },
+        {
+          "resource": "repo://docs/SPEC.md",
+          "version": "repo-file-v1:sha256:245793f52271c51a249cbc71a934d42d3e9c6abea2283171c324b595761c02aa"
+        }
+      ]
+    },
+    {
+      "id": "claim_9cb0d79e268f460caec17606880dfba6",
+      "statement": "Photo ingest keeps no camera metadata: the upload path reads the capture time and re-encodes every stored size, so the private copy is metadata-free, and only WebP sizes are produced, deferring AVIF as DECISIONS 86 records, which departs from the SPEC §7 wording.",
+      "evidence": [
+        {
+          "resource": "repo://docs/DECISIONS.md",
+          "version": "repo-file-v1:sha256:4410870877c68840128c43b604b16b3e6df2ae91369e350b83600dcedf1b2c62"
+        },
+        {
+          "resource": "repo://docs/SPEC.md",
+          "version": "repo-file-v1:sha256:245793f52271c51a249cbc71a934d42d3e9c6abea2283171c324b595761c02aa"
+        },
+        {
+          "resource": "repo://lib/photos/ingest.ts",
+          "version": "repo-file-v1:sha256:9f1d6ab7741ab056eca0926fe808a1df53e4e86a4040e22d33d171f6dadde0f2"
+        }
+      ]
+    },
+    {
+      "id": "claim_ffb733547bd94ab6a6d775c9965ad471",
+      "statement": "The MCP SDK version differs across sources: docs/PLAN.md §2 names @modelcontextprotocol/sdk 1.x, DECISIONS 109 records @modelcontextprotocol/server 2.1.0, and package.json pins @modelcontextprotocol/server at 2.5.0; the package.json pin is the one the code runs against.",
+      "evidence": [
+        {
+          "resource": "repo://docs/DECISIONS.md",
+          "version": "repo-file-v1:sha256:4410870877c68840128c43b604b16b3e6df2ae91369e350b83600dcedf1b2c62"
+        },
+        {
+          "resource": "repo://docs/PLAN.md",
+          "version": "repo-file-v1:sha256:ab5db14b0f04b9b2daa7fb7117ce89974a02a6afaa5d1df68de0d5cf5d0011a8"
+        },
+        {
+          "resource": "repo://package.json",
+          "version": "repo-file-v1:sha256:3e410e1acbfd08ec026244bbb61c5e46c20ef0475eb8607a9d77d8c670b9bec9"
+        }
+      ]
+    },
+    {
+      "id": "claim_9f6de9ebed21433dbad5aca5e69df673",
+      "statement": "The root AGENTS.md and README.md still say the app is not built, which contradicts the routes, libraries and tests present in the repository; the status shown on the wiki should follow the code.",
+      "evidence": [
+        {
+          "resource": "repo://AGENTS.md",
+          "version": "repo-file-v1:sha256:10757cd34dc10eed57db98edc4f3dd6d0383370ac85b484db9eef7c15cfb421f"
+        },
+        {
+          "resource": "repo://README.md",
+          "version": "repo-file-v1:sha256:500fe54feabe354b0415f16a6b4f4546384901fbf240b9243b675e9e06f63652"
+        },
+        {
+          "resource": "repo://app/mcp/route.ts",
+          "version": "repo-file-v1:sha256:b7174b4863fedc785d9e1567692610cd452d19dc03b08f51ec581bf90466e93b"
+        }
+      ]
+    },
+    {
+      "id": "claim_497496ff39fc4bfda7099812ebf639e5",
+      "statement": "Phase 8 (migration and launch) has not started in code: next.config.ts defines no redirects from the school sites or PlayOn, and no content import tooling exists in scripts/.",
+      "evidence": [
+        {
+          "resource": "repo://next.config.ts",
+          "version": "repo-file-v1:sha256:0e372e404f233e0784376d898bda1f60c7797879d7028cb1fe93357e069ec7b9"
+        },
+        {
+          "resource": "repo://scripts/job.ts",
+          "version": "repo-file-v1:sha256:3ab0416cc5e726939e2ca70d76a9948c732d6be1d087663063235d9dbfaa8ff8"
+        }
+      ]
+    },
+    {
+      "id": "claim_9090f4d30c9b4a6f97f4fffe91f0632e",
+      "statement": "Public school pages label schedules as 'Synced from Arbiter' only when every row has source 'arbiter', but the seed writes only 'fixture' rows, so the label reflects the fixture snapshot until an Arbiter producer exists.",
+      "evidence": [
+        {
+          "resource": "repo://app/page.tsx",
+          "version": "repo-file-v1:sha256:3047cb28efe9e8f7e6f408bfacad9a673b89eac0a79d74edbbe635d66ae19675"
+        },
+        {
+          "resource": "repo://lib/db/seed.ts",
+          "version": "repo-file-v1:sha256:840ddf89c4b99a6f031b86eb29198d43e4f6dfe5a92b3cc43d201cb6812f9280"
+        }
+      ]
+    },
+    {
+      "id": "claim_7d3c480f7d84489da1327161f574b09a",
+      "statement": "Open district questions are recorded in docs/QUESTIONS.md with 29 items: 20 open, 3 partly answered (1, 4, 26), 3 answered but still open or unconfirmed (17, 20, 27), and 3 closed (12, 19, 21), as the file's own status column states.",
+      "evidence": [
+        {
+          "resource": "repo://docs/QUESTIONS.md",
+          "version": "repo-file-v1:sha256:6fc353c5d035691252745b15afa908cbaa57a2f39fb1db5b83b8585b3ab577a0"
+        }
+      ]
+    },
+    {
+      "id": "claim_f2de4ac209b844e7a25bbfc3c93883ad",
+      "statement": "Google sign-in cannot succeed in production until the Google OAuth client credentials replace a filler secret value, so the Google button shows but fails at Google; this is recorded in DECISIONS 116 and open as QUESTIONS 17.",
+      "evidence": [
+        {
+          "resource": "repo://docs/DECISIONS.md",
+          "version": "repo-file-v1:sha256:4410870877c68840128c43b604b16b3e6df2ae91369e350b83600dcedf1b2c62"
+        },
+        {
+          "resource": "repo://docs/QUESTIONS.md",
+          "version": "repo-file-v1:sha256:6fc353c5d035691252745b15afa908cbaa57a2f39fb1db5b83b8585b3ab577a0"
+        },
+        {
+          "resource": "repo://lib/auth/domain.ts",
+          "version": "repo-file-v1:sha256:c1ddf49a17f1544f1a431085cfcbe262a83e49eb8f661e9f22ea38a59fe3ff42"
+        }
+      ]
+    },
+    {
+      "id": "claim_7660eb14e8b444e6af7a1a681eb2d663",
+      "statement": "The Dependabot auto-merge workflow merges a PR without a human approval only when it is a narrow class of updates (patch updates to development dependencies, or patch and minor bumps of the PSD401/.github reusable pins) and the required checks pass; every other PR still needs a person, as the CIO decided on 2026-11-26.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/dependabot-auto-merge.yml",
+          "version": "repo-file-v1:sha256:06060417be3de5c7e719629e981bdce6a2ba422841b0512cf71fafa23fb06bf9"
+        },
+        {
+          "resource": "repo://docs/DECISIONS.md",
+          "version": "repo-file-v1:sha256:4410870877c68840128c43b604b16b3e6df2ae91369e350b83600dcedf1b2c62"
+        }
+      ]
+    },
+    {
+      "id": "claim_8cefd0d16b424abfa9994356c8b87512",
+      "statement": "Decisions in the log are attributed to roles: the CIO decided visibility, the Better Auth choice, the MCP full-access rule, the SES sender, the texting arrangement and the account-id removal, and the page records each decider by role with its date.",
+      "evidence": [
+        {
+          "resource": "repo://docs/DECISIONS.md",
+          "version": "repo-file-v1:sha256:4410870877c68840128c43b604b16b3e6df2ae91369e350b83600dcedf1b2c62"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.9.0",
+    "at": "2026-12-28T08:16:14.982Z"
+  }
+}

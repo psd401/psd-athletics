@@ -1,0 +1,398 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:068f098b9125605a6be1c6aa2f30c2e6d6c9fffc2390cdbd83167a7e20b6cbe0",
+  "claims": [
+    {
+      "id": "claim_e4b9e383fcd34f31bfb6a08fafb76bcd",
+      "statement": "A Studio server action identifies the actor through requireStudio, which reads the Better Auth session, redirects signed-out visitors to sign-in, and builds the actor with loadActor using no agent connection id, so audit rows written from the web path have a null agentConnectionId.",
+      "evidence": [
+        {
+          "resource": "repo://app/studio/stories/actions.ts",
+          "version": "repo-file-v1:sha256:c1053fdb96e3dc6e7a8c3ceb69bc214d767bfd88d6aefe6d198c34aabe3be76a"
+        },
+        {
+          "resource": "repo://lib/audit/index.ts",
+          "version": "repo-file-v1:sha256:6a6e0be6fc7cf3a47561229cb80a0ece23bd90c035e386769827e2ae5f7088d7"
+        },
+        {
+          "resource": "repo://lib/studio/context.ts",
+          "version": "repo-file-v1:sha256:533a80dabc05e008c0cf19a324520afc77664c6caa080ca85309b8badda34f35"
+        }
+      ]
+    },
+    {
+      "id": "claim_09357386a2d04f72ae1f58bdbbf5947e",
+      "statement": "An MCP request is authenticated by requireMcpAuth in app/mcp/route.ts and then serveMcp calls resolveConnection before any tool runs; a refused connection returns HTTP 403 and no tool executes, and an accepted connection loads the actor with the connection id attached.",
+      "evidence": [
+        {
+          "resource": "repo://app/mcp/route.ts",
+          "version": "repo-file-v1:sha256:b7174b4863fedc785d9e1567692610cd452d19dc03b08f51ec581bf90466e93b"
+        },
+        {
+          "resource": "repo://lib/mcp/server.ts",
+          "version": "repo-file-v1:sha256:35e4bb18917203ac1cfad5581dbb94a2d9b5cfc2039ed38089ad3413d95a1d95"
+        }
+      ]
+    },
+    {
+      "id": "claim_5bcfc119ca7640dcb76d6489d4cf72d7",
+      "statement": "resolveConnection maps the token's subject and OAuth client to an agent_connection row, reusing the latest unrevoked row or creating one, and refuses any token issued at or before the latest revocation of that person's connection to that client.",
+      "evidence": [
+        {
+          "resource": "repo://lib/mcp/connection.test.ts",
+          "version": "repo-file-v1:sha256:56e77eb3476d01624dff41cf5027adfff9f9ab75e85d67bc980c1d0e34831f07"
+        },
+        {
+          "resource": "repo://lib/mcp/connection.ts",
+          "version": "repo-file-v1:sha256:80b40ca1c4a788e30ca7bb50002498b17a231e5a009980d9ddc08cd04f2b1b98"
+        }
+      ]
+    },
+    {
+      "id": "claim_5c149fcf720043c9a77530c60ed69887",
+      "statement": "loadActor returns only role assignments that have started and not ended as of the given day; passing an agent connection id attaches it to the actor without changing its grants, so an assistant acts with exactly the grants of the person who connected it.",
+      "evidence": [
+        {
+          "resource": "repo://lib/mcp/server.ts",
+          "version": "repo-file-v1:sha256:35e4bb18917203ac1cfad5581dbb94a2d9b5cfc2039ed38089ad3413d95a1d95"
+        },
+        {
+          "resource": "repo://lib/permissions/index.ts",
+          "version": "repo-file-v1:sha256:1afdf153681e6700373073f18e07e5fa4d2a0ca574816900c3812771346bf926"
+        }
+      ]
+    },
+    {
+      "id": "claim_0183c06732114ebe8721dd642a75d8d3",
+      "statement": "can(actor, action, scope) is the single permission rule function: it allows an action when any grant matches, the district athletic director is allowed every action except social.share, school-level roles match on school, team-level roles match on team and school, and an assistant coach gains story.publish and album.publish only when the team's rule lets assistants publish.",
+      "evidence": [
+        {
+          "resource": "repo://lib/permissions/index.ts",
+          "version": "repo-file-v1:sha256:1afdf153681e6700373073f18e07e5fa4d2a0ca574816900c3812771346bf926"
+        },
+        {
+          "resource": "repo://lib/permissions/permissions.test.ts",
+          "version": "repo-file-v1:sha256:fac81906c49b02daa8c62b94042c77c2025bbb8ca18ed5ad5f81491b677c2734"
+        }
+      ]
+    },
+    {
+      "id": "claim_7bb5138d3d62416b805600e5916171c3",
+      "statement": "Both entry paths reach can() through the same shared domain functions rather than separate checks: the Studio server actions and the MCP tool functions both call functions such as createStory, updateStory, publishStory, addRosterEntry, publishRoster, createPost, publishPost and addPhotos, which run their own can() checks and throw a PermissionError when refused.",
+      "evidence": [
+        {
+          "resource": "repo://lib/feed/posts.ts",
+          "version": "repo-file-v1:sha256:c34a0468ac06f74ba54ea935f0b4149da5dd0b78ef81ee815b20dfea7252cd5d"
+        },
+        {
+          "resource": "repo://lib/mcp/tools.ts",
+          "version": "repo-file-v1:sha256:07b7b8ab774f34437f8c4da9018871e93d62a94fef628783bb8d1af1525c4256"
+        },
+        {
+          "resource": "repo://lib/photos/albums.ts",
+          "version": "repo-file-v1:sha256:b513a738e4bc4df30c0318ea78e95c95eb8de0217b19369653f43d186058390d"
+        },
+        {
+          "resource": "repo://lib/studio/stories.ts",
+          "version": "repo-file-v1:sha256:7973a0630865b538c6442a3111be8ae22b9e3434155af53985450dbc1e0a7fd4"
+        },
+        {
+          "resource": "repo://lib/studio/team-content.ts",
+          "version": "repo-file-v1:sha256:5ee6ff1617d90d456df7445da7707998931dd2906ff29454bba0cdfdce98036c"
+        }
+      ]
+    },
+    {
+      "id": "claim_138c4ac8878a48c79ac6369ff11c40f0",
+      "statement": "The MCP rosterUpdate tool performs an extra roster.edit check before calling the shared addRosterEntry and removeRosterEntry functions, which perform their own authorization again.",
+      "evidence": [
+        {
+          "resource": "repo://lib/mcp/tools.ts#L170-L190",
+          "version": "repo-lines-v1:sha256:44ccfccf6b7ba98327eb3a11329c9f29c7e89bc7891ddce4c627761a92c022f5:eyJzZWxlY3RlZExpbmVDb3VudCI6MjEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjUzMjljN2IxNWY2MzZmZTc3NGM3YjlkMTQ0N2FkOWY5N2M0YzAzN2JmODRlZGZhZDc1YjUyZTUzZjI2YTQ5MDEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQyYTJjYjI1YTEyMmI0NDIyMWE2MjM0ZWM2NjBhN2I1ZmI3ZjliZGU3YjNiOWUyYjNjNTU5YTBkOTZmYWM3MzkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImEzYTIyYzFlYmQ1MmRmZDU5OTlmMjE0NmI3Mjk0NTg5ZjFhMzAyYTZiNzIwNzhkNDZkOTIzMjIxNTE1MzMyZTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjcyOWYyOGEwN2NjNzVkZDg4ZWE3YTlmMThkZDRhOGQ5MDFlOWFjMzA4YzM2OTgzNzI1Njk4MDdlMDNmODcwNGYifQ"
+        },
+        {
+          "resource": "repo://lib/studio/team-content.ts",
+          "version": "repo-file-v1:sha256:5ee6ff1617d90d456df7445da7707998931dd2906ff29454bba0cdfdce98036c"
+        }
+      ]
+    },
+    {
+      "id": "claim_995603ab94bd4cc6a8dfeee4e10dc33e",
+      "statement": "Domain change functions perform the write first and then call recordChange with the actor, verb, object type, object id, scope, a before snapshot (null for creations) and an after snapshot (null for deletions); the write and the audit insert are separate statements and are not wrapped in one transaction on these paths.",
+      "evidence": [
+        {
+          "resource": "repo://lib/feed/posts.ts",
+          "version": "repo-file-v1:sha256:c34a0468ac06f74ba54ea935f0b4149da5dd0b78ef81ee815b20dfea7252cd5d"
+        },
+        {
+          "resource": "repo://lib/photos/albums.ts",
+          "version": "repo-file-v1:sha256:b513a738e4bc4df30c0318ea78e95c95eb8de0217b19369653f43d186058390d"
+        },
+        {
+          "resource": "repo://lib/studio/people.ts",
+          "version": "repo-file-v1:sha256:d00558978214bd3fffef97a45211e2e87781142eb79cabb069afb7f367227f32"
+        },
+        {
+          "resource": "repo://lib/studio/stories.ts",
+          "version": "repo-file-v1:sha256:7973a0630865b538c6442a3111be8ae22b9e3434155af53985450dbc1e0a7fd4"
+        },
+        {
+          "resource": "repo://lib/studio/team-content.ts",
+          "version": "repo-file-v1:sha256:5ee6ff1617d90d456df7445da7707998931dd2906ff29454bba0cdfdce98036c"
+        }
+      ]
+    },
+    {
+      "id": "claim_892361f868eb4612a9b44b2ea292d464",
+      "statement": "recordChange inserts one audit_log row storing the actor's person id, the actor's agent connection id or null, the verb, object type and id, the school and team from the scope, the before and after snapshots, and an undoUntil set to creation time plus 30 minutes by default, or null when undoMinutes is zero or less.",
+      "evidence": [
+        {
+          "resource": "repo://lib/audit/audit.test.ts",
+          "version": "repo-file-v1:sha256:319cea128320635efba5368b13abef80639b956f789d6dc773bb6a3d86aa2920"
+        },
+        {
+          "resource": "repo://lib/audit/index.ts",
+          "version": "repo-file-v1:sha256:6a6e0be6fc7cf3a47561229cb80a0ece23bd90c035e386769827e2ae5f7088d7"
+        }
+      ]
+    },
+    {
+      "id": "claim_e2ac79cb42e0459e9c5c8ffb6c69669c",
+      "statement": "Changes made by an assistant are audited with its agent connection id: recordChange copies the actor's connection id into the audit row, createStory sets draftedByAgent when a connection id is present, and the MCP drafts list reports that flag.",
+      "evidence": [
+        {
+          "resource": "repo://lib/audit/index.ts",
+          "version": "repo-file-v1:sha256:6a6e0be6fc7cf3a47561229cb80a0ece23bd90c035e386769827e2ae5f7088d7"
+        },
+        {
+          "resource": "repo://lib/mcp/tools.test.ts",
+          "version": "repo-file-v1:sha256:81b76e03025b6df7ca05d92265fe0de74a5351a4acded1833c0083a9625c61ea"
+        },
+        {
+          "resource": "repo://lib/mcp/tools.ts",
+          "version": "repo-file-v1:sha256:07b7b8ab774f34437f8c4da9018871e93d62a94fef628783bb8d1af1525c4256"
+        },
+        {
+          "resource": "repo://lib/studio/stories.ts",
+          "version": "repo-file-v1:sha256:7973a0630865b538c6442a3111be8ae22b9e3434155af53985450dbc1e0a7fd4"
+        }
+      ]
+    },
+    {
+      "id": "claim_da71f9f9e96544edace1a3e2ab37d110",
+      "statement": "The nine object types that recordChange can record (coach_note, story, roster_entry, document, sponsor, role_assignment, album, photo, feed_post) are the same types that undoChange can restore, and every recordChange call site in the library uses one of them.",
+      "evidence": [
+        {
+          "resource": "repo://lib/audit/index.ts",
+          "version": "repo-file-v1:sha256:6a6e0be6fc7cf3a47561229cb80a0ece23bd90c035e386769827e2ae5f7088d7"
+        },
+        {
+          "resource": "repo://lib/feed/posts.ts",
+          "version": "repo-file-v1:sha256:c34a0468ac06f74ba54ea935f0b4149da5dd0b78ef81ee815b20dfea7252cd5d"
+        },
+        {
+          "resource": "repo://lib/photos/albums.ts",
+          "version": "repo-file-v1:sha256:b513a738e4bc4df30c0318ea78e95c95eb8de0217b19369653f43d186058390d"
+        },
+        {
+          "resource": "repo://lib/studio/people.ts",
+          "version": "repo-file-v1:sha256:d00558978214bd3fffef97a45211e2e87781142eb79cabb069afb7f367227f32"
+        },
+        {
+          "resource": "repo://lib/studio/team-content.ts",
+          "version": "repo-file-v1:sha256:5ee6ff1617d90d456df7445da7707998931dd2906ff29454bba0cdfdce98036c"
+        }
+      ]
+    },
+    {
+      "id": "claim_b51097709f354fe49c982634165ed831",
+      "statement": "undoChange refuses a change that is missing, already undone, past its undoUntil time, or not made by the acting person without content.takedown for the change's school and team; the undo window is 30 minutes by default and a change still inside it can be undone by its author or a school or district athletic director.",
+      "evidence": [
+        {
+          "resource": "repo://lib/audit/audit.test.ts",
+          "version": "repo-file-v1:sha256:319cea128320635efba5368b13abef80639b956f789d6dc773bb6a3d86aa2920"
+        },
+        {
+          "resource": "repo://lib/audit/index.ts",
+          "version": "repo-file-v1:sha256:6a6e0be6fc7cf3a47561229cb80a0ece23bd90c035e386769827e2ae5f7088d7"
+        }
+      ]
+    },
+    {
+      "id": "claim_3be6cf200cba40bb89ba2116825a0ec5",
+      "statement": "undoChange restores the before state in one transaction: a creation is deleted, a deletion is reinserted with its timestamps revived, and an edit or other change is written back from the before fields; it then marks the original audit row as undone and writes an undo audit row with the snapshots swapped and no undo window, so an undo cannot itself be undone.",
+      "evidence": [
+        {
+          "resource": "repo://lib/audit/audit.test.ts",
+          "version": "repo-file-v1:sha256:319cea128320635efba5368b13abef80639b956f789d6dc773bb6a3d86aa2920"
+        },
+        {
+          "resource": "repo://lib/audit/index.ts",
+          "version": "repo-file-v1:sha256:6a6e0be6fc7cf3a47561229cb80a0ece23bd90c035e386769827e2ae5f7088d7"
+        }
+      ]
+    },
+    {
+      "id": "claim_97937b0a15d94f558e2e98137e1fdf88",
+      "statement": "The undo control is only in the Studio Activity page, which calls undoChange from a server action; the activity list marks a change as undoable only when its window is open, it is not already undone or an undo row, and the viewer is allowed to undo it, and none of the seven MCP tools can undo a change.",
+      "evidence": [
+        {
+          "resource": "repo://app/studio/activity/page.tsx",
+          "version": "repo-file-v1:sha256:db51712dd95903c1b0e9eefe5b7d80d908178f42cb9e9bf17172fb0257421ef0"
+        },
+        {
+          "resource": "repo://lib/mcp/server.ts",
+          "version": "repo-file-v1:sha256:35e4bb18917203ac1cfad5581dbb94a2d9b5cfc2039ed38089ad3413d95a1d95"
+        },
+        {
+          "resource": "repo://lib/studio/activity.ts",
+          "version": "repo-file-v1:sha256:562025cdc1c66623a5759ac0b504b329267a9dd8dae98e73a53cba32ef9caf5a"
+        }
+      ]
+    },
+    {
+      "id": "claim_137eb126ea344c48add5e90e01a51aec",
+      "statement": "Read-only MCP tools do not write audit rows; only tools that change content, roster, feed or publication state call the audited domain functions.",
+      "evidence": [
+        {
+          "resource": "repo://lib/mcp/server.ts",
+          "version": "repo-file-v1:sha256:35e4bb18917203ac1cfad5581dbb94a2d9b5cfc2039ed38089ad3413d95a1d95"
+        },
+        {
+          "resource": "repo://lib/mcp/tools.ts",
+          "version": "repo-file-v1:sha256:07b7b8ab774f34437f8c4da9018871e93d62a94fef628783bb8d1af1525c4256"
+        }
+      ]
+    },
+    {
+      "id": "claim_f7843c8e80fa48ce95b2707ad8c4b8fe",
+      "statement": "Public story pages read only published stories: listPublishedStories and getPublishedStory filter on status published and a set publishedAt, so drafts and unpublished stories never reach the school home or story pages.",
+      "evidence": [
+        {
+          "resource": "repo://app/%5Bschool%5D/page.tsx",
+          "version": "repo-file-v1:sha256:cb2ace1928bee491a2c2982fd8b3680d9716ff87c4786c535975a879b692717b"
+        },
+        {
+          "resource": "repo://app/%5Bschool%5D/stories/%5Bslug%5D/page.tsx",
+          "version": "repo-file-v1:sha256:cc0057c64d76a39529bc20bfb1451c13c4c15b21ca80d9d84940775d6578994e"
+        },
+        {
+          "resource": "repo://lib/studio/stories.ts",
+          "version": "repo-file-v1:sha256:7973a0630865b538c6442a3111be8ae22b9e3434155af53985450dbc1e0a7fd4"
+        }
+      ]
+    },
+    {
+      "id": "claim_201638383aec46fda1972a019e3ebd87",
+      "statement": "A photo is public only when its album is published, the photo has a publishedAt time, and it is neither hidden nor held; the media route serves public photos with a five-minute public cache and serves other photos only to a signed-in person who holds photo.upload or content.takedown for the team, and never serves the private full-size copy.",
+      "evidence": [
+        {
+          "resource": "repo://app/media/%5Bphoto%5D/%5Bsize%5D/route.ts",
+          "version": "repo-file-v1:sha256:41395f37bb50e1f06eb6b14ad31c9b071a12209f19d324ceff2118ba6f2cfeae"
+        },
+        {
+          "resource": "repo://lib/photos/albums.ts",
+          "version": "repo-file-v1:sha256:b513a738e4bc4df30c0318ea78e95c95eb8de0217b19369653f43d186058390d"
+        }
+      ]
+    },
+    {
+      "id": "claim_2057e104318c43ad80dd18b419e91d8b",
+      "statement": "After a successful story, photo, album or feed change, the Studio server actions call revalidatePath on the public school layout, while the team-page actions revalidate only the Studio team path.",
+      "evidence": [
+        {
+          "resource": "repo://app/studio/photos/actions.ts",
+          "version": "repo-file-v1:sha256:500a7c5cd4b8a7663f1b8862abce39026579993a41705ba39c478028358d4fa7"
+        },
+        {
+          "resource": "repo://app/studio/post/actions.ts",
+          "version": "repo-file-v1:sha256:2540e9b864602865a5920ea82b0912084ebbc7b6e25a29ec6b209c24f958dba3"
+        },
+        {
+          "resource": "repo://app/studio/stories/actions.ts",
+          "version": "repo-file-v1:sha256:c1053fdb96e3dc6e7a8c3ceb69bc214d767bfd88d6aefe6d198c34aabe3be76a"
+        },
+        {
+          "resource": "repo://app/studio/teams/%5Bid%5D/actions.ts",
+          "version": "repo-file-v1:sha256:5e57ec3463004967817a71b5a3b564f081e5981fceefedc26e081a816f46755b"
+        }
+      ]
+    },
+    {
+      "id": "claim_0338962d98094a60a0d26e7aa787e2d7",
+      "statement": "Expected ValidationError and PermissionError failures are shown to the person or assistant with their message: Studio server actions redirect back with an error parameter, and the MCP run wrapper returns an isError tool result, while other errors are re-thrown.",
+      "evidence": [
+        {
+          "resource": "repo://app/studio/stories/actions.ts",
+          "version": "repo-file-v1:sha256:c1053fdb96e3dc6e7a8c3ceb69bc214d767bfd88d6aefe6d198c34aabe3be76a"
+        },
+        {
+          "resource": "repo://lib/mcp/server.ts",
+          "version": "repo-file-v1:sha256:35e4bb18917203ac1cfad5581dbb94a2d9b5cfc2039ed38089ad3413d95a1d95"
+        },
+        {
+          "resource": "repo://lib/studio/errors.ts",
+          "version": "repo-file-v1:sha256:5acda7f65816605313e8297558126ee881c89d7e909a0676db77b97e76940b6a"
+        }
+      ]
+    },
+    {
+      "id": "claim_cd14e9aee3a64af0a3ab6d00f1694a22",
+      "statement": "Photo uploads through the route handler at app/studio/photos/[id]/upload/route.ts check the request Origin and session, build the actor with loadActor, and call addPhotos, so this non-action entry point uses the same permission check and audit write.",
+      "evidence": [
+        {
+          "resource": "repo://app/studio/photos/%5Bid%5D/upload/route.ts",
+          "version": "repo-file-v1:sha256:64a1c34b38d3a1c565ee505eec3b0d57f1bab5477703e9647a411a8949887339"
+        },
+        {
+          "resource": "repo://lib/photos/albums.ts",
+          "version": "repo-file-v1:sha256:b513a738e4bc4df30c0318ea78e95c95eb8de0217b19369653f43d186058390d"
+        }
+      ]
+    },
+    {
+      "id": "claim_b59c30c1556345f4bacd205df0eb556a",
+      "statement": "Role assignment and ending run through canAssign, which wraps can() for people.manage and people.invite, and endRole removes a role that has not started yet while ending a started role yesterday, recording remove or end audit rows.",
+      "evidence": [
+        {
+          "resource": "repo://lib/permissions/index.ts",
+          "version": "repo-file-v1:sha256:1afdf153681e6700373073f18e07e5fa4d2a0ca574816900c3812771346bf926"
+        },
+        {
+          "resource": "repo://lib/studio/people.ts",
+          "version": "repo-file-v1:sha256:d00558978214bd3fffef97a45211e2e87781142eb79cabb069afb7f367227f32"
+        }
+      ]
+    },
+    {
+      "id": "claim_53277e47c80446b187833fe461a356c6",
+      "statement": "Focused tests cover the audit window, agent attribution, restore and undo behavior, the MCP tool permission boundary and connection refusal after revocation.",
+      "evidence": [
+        {
+          "resource": "repo://lib/audit/audit.test.ts",
+          "version": "repo-file-v1:sha256:319cea128320635efba5368b13abef80639b956f789d6dc773bb6a3d86aa2920"
+        },
+        {
+          "resource": "repo://lib/mcp/connection.test.ts",
+          "version": "repo-file-v1:sha256:56e77eb3476d01624dff41cf5027adfff9f9ab75e85d67bc980c1d0e34831f07"
+        },
+        {
+          "resource": "repo://lib/mcp/tools.test.ts",
+          "version": "repo-file-v1:sha256:81b76e03025b6df7ca05d92265fe0de74a5351a4acded1833c0083a9625c61ea"
+        },
+        {
+          "resource": "repo://lib/permissions/load-actor.test.ts",
+          "version": "repo-file-v1:sha256:74441f87a053c6c8b8d0e5e510a65fe9d7da9a8139da0de2ae1ac1daba1e6483"
+        },
+        {
+          "resource": "repo://lib/permissions/permissions.test.ts",
+          "version": "repo-file-v1:sha256:fac81906c49b02daa8c62b94042c77c2025bbb8ca18ed5ad5f81491b677c2734"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.9.0",
+    "at": "2026-12-28T08:16:14.982Z"
+  }
+}

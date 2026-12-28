@@ -10,7 +10,7 @@ openwiki:
   invariants: [Committed migrations are never edited; a schema change goes into lib/db/schema.ts and then bun run db:generate writes a new migration., Game rows carry an arbiter_id; Arbiter is the source of truth and is never written to., Photo.alt_text must be non-blank before a photo is published (database check)., RosterEntry holds directory-information fields and photo_release_opt_out only, with no contact, medical or eligibility columns., The seed runs only when the school table is empty.]
 verified:
   - by: openwiki/0.9.0
-    at: 2026-12-21T08:16:32.840Z
+    at: 2026-12-28T08:16:14.982Z
 sources:
   - id: openwiki-source-e119253b3c3737247dc63f2a
     resource: repo://.openwikiignore
@@ -50,15 +50,14 @@ sources:
     resource: repo://lib/photos/albums.ts
   - id: openwiki-source-b901c1c031f33939af127002
     resource: repo://lib/studio/stories.ts
-generated: { by: "openwiki/0.9.0", at: "2026-12-21T08:16:32.840Z" }
+generated: { by: "openwiki/0.9.0", at: "2026-12-28T08:16:14.982Z" }
 ---
 
 # Data model and migrations
 
 **Consult this page** before writing a migration, changing the seed, or writing a query that touches more than one table. The schema is implemented in `lib/db/schema.ts` (Drizzle ORM over Postgres) and the committed migrations in `drizzle/` create it. Where this page and the code disagree, the code wins; update this page in the same change.
 
-<!-- openwiki: broken internal link [../architecture/runtime-and-data-access.md] file "../architecture/runtime-and-data-access.md" does not exist. Fix the href or restore the target, then delete this comment. -->
-The database is reached through one `Db` type. With `DATABASE_URL` (or the RDS settings) the app uses `node-postgres`. Without them it creates an in-memory PGlite database, migrates it from `drizzle/`, and seeds it on first use. See [runtime and data access](../architecture/runtime-and-data-access.md) for the wiring.
+The database is reached through one `Db` type. With `DATABASE_URL` (or the RDS settings) the app uses `node-postgres`. Without them it creates an in-memory PGlite database, migrates it from `drizzle/`, and seeds it on first use. The wiring is in `lib/db/client.ts` (`getDb`, `createMemoryDb`); the [current app architecture](../architecture/current-app.md) page describes the surrounding system.
 
 ## Migration history
 
@@ -115,8 +114,7 @@ Two check constraints enforce the scope rules:
 | `schedule_change` | Game, field, old and new values, `source`, `matched_league_site`, `status` (`pending`, `applied`, `held`), optional `rule_id`, `decided_by` and `decided_at`, `detected_at`. |
 | `rule` | `kind` (`publish`, `media`, `sync`), optional school or team, `settings` jsonb, `updated_by`. |
 
-<!-- openwiki: broken internal link [schedule-and-game-states.md] file "schedule-and-game-states.md" does not exist. Fix the href or restore the target, then delete this comment. -->
-The sync and hold behaviour that uses `schedule_change` is in [schedule sync and alerts](../integrations/schedule-sync-and-alerts.md). The game states the UI shows are in [schedule and game states](schedule-and-game-states.md).
+The sync and hold behaviour that uses `schedule_change` is in [schedule sync and alerts](../integrations/schedule-sync-and-alerts.md). The game states are the values of the `game_status` enum (see [enum values](#enum-values)).
 
 ## Content
 
@@ -133,8 +131,7 @@ The sync and hold behaviour that uses `schedule_change` is in [schedule sync and
 | `sponsor` | School, optional team, name, url, `logo_key`, sort, `active`. |
 | `coach_note` | Team, author, body, `published_at`. |
 
-<!-- openwiki: broken internal link [team-content-and-feed.md] file "team-content-and-feed.md" does not exist. Fix the href or restore the target, then delete this comment. -->
-`roster_entry` is deliberately narrow. It has no contact, medical or eligibility columns, and the schema test checks its column list. The schema's own comment cites the district's directory-information rules and the student-privacy rule in `AGENTS.md`. Public team pages read only published roster entries and their directory fields (see [team content and feed](team-content-and-feed.md)).
+`roster_entry` is deliberately narrow. It has no contact, medical or eligibility columns, and the schema test checks its column list. The schema's own comment cites the district's directory-information rules and the student-privacy rule in `AGENTS.md`. Public team pages read only published roster entries and their directory fields (see [surfaces and routes](../product/surfaces-and-routes.md)). The photo publishing and hold rules for the `photo` and `photo_report` tables are in [photos](photos.md).
 
 Roster jersey numbers, position and grade are present as columns, but [open question 4](../../docs/QUESTIONS.md) still asks whether rosters carry jersey numbers and where photo-release opt-outs live. Treat those columns as provisional until the answer is recorded.
 
@@ -244,8 +241,7 @@ Run them with `bun run test` (the package script), not bare `bun test`.
 - **Public data:** school contacts' email and phone stay out of public queries. Any new public query must select only the columns it renders.
 - **Seed changes:** keep the seed idempotent and public. Do not carry student data into seeds, fixtures used by tests, or migrations.
 - **Test first** for permissions, schedule-change states and photo holds, per [roles](roles-permissions-privacy.md).
-<!-- openwiki: broken internal link [../architecture/planned-architecture.md] file "../architecture/planned-architecture.md" does not exist. Fix the href or restore the target, then delete this comment. -->
-- **Choose the ORM and database before the first migration** (already done here: Drizzle over Postgres). Update [planned architecture](../architecture/planned-architecture.md) if the stack changes.
+- **Choose the ORM and database before the first migration** (already done here: Drizzle over Postgres). Update the [architecture](../architecture/index.md) pages if the stack changes.
 
 ## Open questions
 

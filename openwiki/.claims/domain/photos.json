@@ -1,0 +1,416 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:6440c1fd9c9ef3edb66b30b129149ab45172ee798ae6d898326754cc16cb4b35",
+  "claims": [
+    {
+      "id": "claim_45dd949fd4624cf6a7d3cf9f824b8fa9",
+      "statement": "processPhoto re-encodes every stored variant through sharp after applying EXIF orientation, and sharp output carries no EXIF, XMP or IPTC metadata, so camera and GPS data never reach a stored file, including the private original.",
+      "evidence": [
+        {
+          "resource": "repo://lib/photos/ingest.test.ts#L1-L30",
+          "version": "repo-lines-v1:sha256:13bc9647989e8f308c55854957a0fe2c17ed1b3c33c22987ca0d433c4a2beaef:eyJzZWxlY3RlZExpbmVDb3VudCI6MzAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRjZDBkMmE3MjMxZTI2OTRjODhjZGQ1NWNlZTE1OGRmMjUxOTg0YTc5ZjQ0YTUyNTgwYTI3YmUwOWQ5NmIyN2YiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjVmMDNjMzE3ZGY0MzYyNzUwYTc0ZDg1Yjc1NTE2NDQ0MGFkMjM1NmQ5Y2FjYTJhZTRkNjk1M2I4Zjg3NzUxZTMifQ"
+        },
+        {
+          "resource": "repo://lib/photos/ingest.ts#L67-L92",
+          "version": "repo-lines-v1:sha256:7da64c25217ebf54e2e8672e2f50def2dc76e794addb273f0c8f272948e93862:eyJzZWxlY3RlZExpbmVDb3VudCI6MjYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjczNzkzYTgxZWVkZjdhMzljNGNlZGFlM2ZhYmJiNmYzZGYwYjMwZDc0ZTQ2YmRhMmE0YjZmN2U1MWZmNTg2OGUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjcyZWNlMTZkMjgyMmNmZGMxYjY2ZmJkMGFiY2IzMjkyNjNjYzRjYzYyNzQwNGIxZTM5MmNiYzM1ZTM4YzI4OTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_772b2bc99f864308a6f60d98a1187f9d",
+      "statement": "Capture time is taken from EXIF DateTimeOriginal (falling back to DateTimeDigitized); a valid camera OffsetTimeOriginal is used when present, otherwise the wall-clock time is read as Pacific time, and takenAt is null when no capture time is recorded.",
+      "evidence": [
+        {
+          "resource": "repo://lib/photos/ingest.test.ts#L14-L40",
+          "version": "repo-lines-v1:sha256:e5ef3b445e09e9dee066ebe4a4faac01ed293b70677d827e78a2d75881f42970:eyJzZWxlY3RlZExpbmVDb3VudCI6MjcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImJiZWIwNTU4YzA0YjQ5YzQ5MDU5NWViYTM3MGZmZmYzNTU5ZTkzOWZlZDg1YWViNmMxZjI2YzgwMDQ4ZjYzNjAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU2NmRlYjRjMjUzMjVlNDk1ODhmOTY4Nzk1ZmJiN2YwZTc2YzEwNzRhOGRkZjkzZjZiZWU0OTVmNjNhNWVjYzkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjU4ODQ0MTg0M2FjMjY0Nzk5ZjU0YzhhYjJkYTI5NTgwMGI3N2ZmZjRlOGY3MDEzNTIzOTBlOTgwMjFmNzcyMjMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjdmM2Y4OWI1N2Y1ZjZjNDg4ZjQ2N2QyNzNhZDM1ZTMxOTUzMjBiNDU1Njk4M2QxN2M3NDRlYTExN2Q1MGQ0ZjgifQ"
+        },
+        {
+          "resource": "repo://lib/photos/ingest.ts#L43-L65",
+          "version": "repo-lines-v1:sha256:e2e523fa26c65b0e60945375d63dc752c4763d5a7965760afe59cf14b024b02a:eyJzZWxlY3RlZExpbmVDb3VudCI6MjMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVhZjIyY2YwNzMyNTkyYzI0NzE0MWNiZTYxZWZhMTEwMTI2MTJmNWEzMTIyYjlhZjliYmFmNTJmNTcyNGQxOTQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjA3ZDZkOWExNjQzY2MxMWU1NzhmYTZjZTYwNWRiMWQ2Y2NkOGFkZDZkNjE2ZDQ3OGRkMzZiZmQzYjAyNDQwMWMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQzNjVkNzQ0OTFhODBmOTdkMDRkNDc1ODAxNTFiYjBmMGEzZmMwZDliZjdlMWM3ZTQ5MTNlN2E4Mzg2ZmNjMTEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_29e8edb8416045d2ae0b4f81c804d0d3",
+      "statement": "Public size variants are WebP thumb (480), card (1200) and full (2400) at quality 80 and never enlarged; the original is re-encoded as JPEG at quality 90 and kept as a private variant stored under the photo's key.",
+      "evidence": [
+        {
+          "resource": "repo://lib/photos/albums.ts",
+          "version": "repo-file-v1:sha256:b513a738e4bc4df30c0318ea78e95c95eb8de0217b19369653f43d186058390d"
+        },
+        {
+          "resource": "repo://lib/photos/ingest.ts#L28-L33",
+          "version": "repo-lines-v1:sha256:f0523c3d70e865d038a1c19fa7d21b9702e8611feb9b85630be46b211a0c3768:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDA1NTk1NjY3OGU1NTNlMmY3Mjk0NmQ0Yjg1MTYzOGUzYzc2NDM3NzFjYmZkOGQ4ZDJiY2RiOThjMTFlMjIxYyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYjAyZDJjMGQ2ZGM1ZTc0ZDkyZmExNGI5MWRiZWEyNjQwOTBiZWIzNWZkYjkxODhkOWIzNDExODFkY2U5ZjRjZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOGYzZmMwNGJlMmFjYjM5MjdkNzQ1ZjhkMzcxZDdiMmQyZDRhNTNjYjhkZDFjNDYwYTM5ODIxZWRjMzdmOTBlMiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYzdkOWFjNWU2Njc0ZjE1ODZhMjg4OGRlYzdiZDFjMWU0M2ExZmZkZDczMTVjOWNkNGQzNWUzNzRlYzZhNDZlYyJ9"
+        },
+        {
+          "resource": "repo://lib/photos/ingest.ts#L79-L88",
+          "version": "repo-lines-v1:sha256:dceee8c719b7294d04d0feefcf99d54117f755a6f3e8b1197c257feef5fbe876:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFhMDYwNjZmYzcwNmM5ZDk1MDQ5Njc2MDM0ODA4ZGEwNDI3NGFjMGRhMDNlNDA5OWE2N2U3YzBhMzg4OGU2NzMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImEyMmFmOGRjNjQxYjMxNjE1MjQ1N2Y1ZDQxYWFiMDE2MjIyZTY0NmI4ODJiOTEzNDM3MTM1YmMxZjY4ZGIyNjEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjcxMjQwN2QyYjRhODM3MjEwN2NjZTRiMzdkN2QzNGVlZmY0ZjEyMmFmNzQ1YTcwNWI2NGVmNDQ0YmNiMzQ1NDMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImQ4YjVjZjNmYWIwYWU0OTdmMmY2N2QyMzc5OTAxMjg0OGU0Y2Y2ZjM2NWJhNGFjZjVhMDdkNWI5NGE0YzA4NTIifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_58b441e271fe4a86a03f717c5534d571",
+      "statement": "processPhoto accepts only images sharp reports as jpeg, png, webp, heif or avif, refuses images above 50 million pixels, and throws a ValidationError for unreadable files; addPhotos processes every file before storing any, so a bad file in a batch stores nothing.",
+      "evidence": [
+        {
+          "resource": "repo://lib/photos/albums.test.ts",
+          "version": "repo-file-v1:sha256:5032d85e5dc4af19909f78419e6dec529a284c3dbb2c284bdaf9e32e12ea4a07"
+        },
+        {
+          "resource": "repo://lib/photos/albums.ts",
+          "version": "repo-file-v1:sha256:b513a738e4bc4df30c0318ea78e95c95eb8de0217b19369653f43d186058390d"
+        },
+        {
+          "resource": "repo://lib/photos/ingest.ts#L35-L39",
+          "version": "repo-lines-v1:sha256:7b7fe822bf3f69d11cc3875c0c4091f3520ba31db54b378b6bf5e361715d0564:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYzljZjMwYWU0YWEzNzhhYWZhYWJjZjBmZjE1ZWJmOTY0OGZkNWMxOTRiZDQwZjVmN2RkNTQ5MzMxMWM1NDQwNCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDJiMjQyNWMxZWYzZGM0N2QyNTBkNjRkMGM2NzYzMWFhNmJhNDc1NDBlMmE0YzU0ZjQ0MWM4NmFkZTE5M2UxMCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMGI0YzM0MjZkNzliMmI4MjcwMDMwMmNiZTlmNDMwNjU2MDM0ZjhkNmZjOTMzYWY2MmEyNGYxNTI4OTA5N2QzMyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMDdkNmQ5YTE2NDNjYzExZTU3OGZhNmNlNjA1ZGIxZDZjY2Q4YWRkNmQ2MTZkNDc4ZGQzNmJmZDNiMDI0NDAxYyJ9"
+        },
+        {
+          "resource": "repo://lib/photos/ingest.ts#L67-L76",
+          "version": "repo-lines-v1:sha256:f4002bbb9ec093efe3534471547c6d914c2abd8c1ad43a6333905ae7ca55428e:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjczNzkzYTgxZWVkZjdhMzljNGNlZGFlM2ZhYmJiNmYzZGYwYjMwZDc0ZTQ2YmRhMmE0YjZmN2U1MWZmNTg2OGUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjcyZWNlMTZkMjgyMmNmZGMxYjY2ZmJkMGFiY2IzMjkyNjNjYzRjYzYyNzQwNGIxZTM5MmNiYzM1ZTM4YzI4OTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImU0MmRlZDk2OTRhMjEwNzljMzIyNTUxZDIwNGYzYmZlMzJlY2QxNjMyYThiZDM0ZDliYmQ0MGJjODY1ODQ3MTkifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_324e208e45f146058b513e0846064859",
+      "statement": "The Studio upload route handler requires a session and an Origin header equal to the request origin, accepts at most 20 files of 25 MB each per request, and on success redirects to the album with the message that location data was removed.",
+      "evidence": [
+        {
+          "resource": "repo://app/studio/photos/%5Bid%5D/upload/route.ts",
+          "version": "repo-file-v1:sha256:64a1c34b38d3a1c565ee505eec3b0d57f1bab5477703e9647a411a8949887339"
+        }
+      ]
+    },
+    {
+      "id": "claim_186d9967c30148cdaa16075d0466e179",
+      "statement": "Photo storage is a three-method interface (put, get, deletePrefix) whose keys must match a restricted relative-path pattern with no '..' segments; the default adapter is a local folder at PHOTO_STORAGE_DIR or .data/photos, and PHOTO_STORAGE=s3 selects the S3 adapter, which requires PHOTO_BUCKET.",
+      "evidence": [
+        {
+          "resource": "repo://lib/photos/storage.ts#L10-L23",
+          "version": "repo-lines-v1:sha256:8026723e039be060a71c0b8c8f5c295dc68136364d1b57d68d049063cc742da9:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk3MjllMTM2Y2IxNWQxZjIyODQ1NTk4Yjg5OWNkY2VlNTQ2MGZjZGZmODcyMDNkYmVjZjhkNWRmNTc0NDM2NDUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImQzM2E1MTU2ZTQ0MmQ4MDZmYzZkYWQ2ZjYyMDM0NmYxNzlmODg2NDAxYmU1MDI4N2I5ZmQyMzgzZjVjMjY5NzYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImZmN2ZiMDNjMmZhYWYxMzQ0N2Y5Mzk5YWM0NTI2Nzk0NThhOGUwZDE3YWMxYWY4YmRiNWE4Y2JhOWQ1ZmUzN2QifQ"
+        },
+        {
+          "resource": "repo://lib/photos/storage.ts#L71-L85",
+          "version": "repo-lines-v1:sha256:c1fd7d4f90a776b97c17e4fe5238570cea109e07183d2cd5f632ba03293ce514:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjBhYTlkMTEyZmY0YWE2ODAyZTEwZTdmMGJlNTAwMGM4NDdlYTQxZjk5NThlZTg1YmM5NmFlN2RjYTIxOTliMDYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjhlNzM1OWIxOTliOGZhNWJlOWRjMzQxYWYwYjI3ZWFlYjA2Y2FiMzc4NDFjMTkyMWEyYjViMWQwYTRiNTk5NGIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_9ed01ce526be4fe6b097729dde888f14",
+      "statement": "The S3 adapter implements the same storage interface using a bucket, sets content type from the key extension, treats NoSuchKey as a missing file, and deletes a prefix by listing and batch-deleting keys.",
+      "evidence": [
+        {
+          "resource": "repo://lib/photos/s3-storage.ts",
+          "version": "repo-file-v1:sha256:2e11fe3f44c663d6a5cb65fa135ea3b3b9360db27e4f38ff83f8dd96c20e476a"
+        }
+      ]
+    },
+    {
+      "id": "claim_867fbdf19f474ff68d7b2e9d5675d81d",
+      "statement": "The application deployment module sets PHOTO_STORAGE to s3, so production photo files live in S3 rather than a local folder.",
+      "evidence": [
+        {
+          "resource": "repo://infra/modules/athletics/app.tf#L163-L163",
+          "version": "repo-lines-v1:sha256:5ae1b29f34fb7c5ba0d7555e901d59fdd180c5d88be6c87be8daea69ba3cbb73:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNWFlMWIyOWYzNGZiN2M1YmEwZDc1NTVlOTAxZDU5ZmRkMTgwYzVkODhiZTZjODdiZThkYWVhNjliYTNjYmI3MyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNWFlMWIyOWYzNGZiN2M1YmEwZDc1NTVlOTAxZDU5ZmRkMTgwYzVkODhiZTZjODdiZThkYWVhNjliYTNjYmI3MyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMzUyODkzMzA5NTAyNTUwM2RjZWU1ZmVjYmI1ODk0ZTAwNTNkMzNmZmU1ZDI2MGFjZWM3NDQ0M2IyMTc1YWRlYiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNDUyZTllNWFmMGE5NDUxMmIwNWNjYzdlYjBhNjgyODdkYmQ0OWYzY2ViMDg3ZjNiOTQzNjI3ZmQxMzMzNjljNSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_b8ae459c4f0b40519d83f540c1e1f2f8",
+      "statement": "No test in the repository imports or exercises the S3 photo storage adapter; the photo tests use the in-memory and local adapters only.",
+      "evidence": [
+        {
+          "resource": "repo://app/media/%5Bphoto%5D/%5Bsize%5D/route.test.ts",
+          "version": "repo-file-v1:sha256:84d91ab33e65085b928c038cbfacc7fa733a5c02d325a3ef4e7f4b5d7675bfa4"
+        },
+        {
+          "resource": "repo://lib/photos/albums.test.ts",
+          "version": "repo-file-v1:sha256:5032d85e5dc4af19909f78419e6dec529a284c3dbb2c284bdaf9e32e12ea4a07"
+        },
+        {
+          "resource": "repo://lib/photos/s3-storage.ts",
+          "version": "repo-file-v1:sha256:2e11fe3f44c663d6a5cb65fa135ea3b3b9360db27e4f38ff83f8dd96c20e476a"
+        }
+      ]
+    },
+    {
+      "id": "claim_d34987774caf44378cb058b9c78b1f82",
+      "statement": "Uploads by a user who lacks album.publish are stored with heldReason 'Waiting for the coach to review'; holds are released only by a user with album.publish, and the hold is the only gate that keeps a volunteer or assistant upload out of the public view before the coach decides.",
+      "evidence": [
+        {
+          "resource": "repo://lib/photos/albums.test.ts",
+          "version": "repo-file-v1:sha256:5032d85e5dc4af19909f78419e6dec529a284c3dbb2c284bdaf9e32e12ea4a07"
+        },
+        {
+          "resource": "repo://lib/photos/albums.ts",
+          "version": "repo-file-v1:sha256:b513a738e4bc4df30c0318ea78e95c95eb8de0217b19369653f43d186058390d"
+        }
+      ]
+    },
+    {
+      "id": "claim_f7140d2ce15342b4bdb5e836cf3c2aa8",
+      "statement": "Publishing an album requires album.publish, publishes only photos with neither heldReason nor hiddenReason, refuses to publish while any such ready photo lacks an image description, and refuses an album with no ready photos.",
+      "evidence": [
+        {
+          "resource": "repo://lib/photos/albums.ts",
+          "version": "repo-file-v1:sha256:b513a738e4bc4df30c0318ea78e95c95eb8de0217b19369653f43d186058390d"
+        }
+      ]
+    },
+    {
+      "id": "claim_a678526c64ae4de28bc3485066d30c6e",
+      "statement": "Every published photo needs a non-blank image description, enforced by the publishAlbum check, by describePhoto input validation (300 characters maximum after whitespace collapse), and by the photo_published_has_alt database check constraint.",
+      "evidence": [
+        {
+          "resource": "repo://lib/db/schema.ts#L385-L386",
+          "version": "repo-lines-v1:sha256:6e6601f39c1c604b493b1326d1a84010bc4a1cb914e29582c58704d504aebc04:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMTRmYTJhMDllNWExZTI2NDliMzg3YTlkYWI3OTk0YTc0YzY3N2VlMDUyMjY3YTI4OTkyY2Q5YTgwZTJiODBhMSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYzY3ODgzYzE4N2IwZWRhZTQwNWY0NmViYmI1NWNhNzE3MjVjMGNjZWYzMDdlZTYzZDI4MTBlZTllNzdkNGRmZiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYzQ4MTU2OTYxNzU1YmJmOGI5MGVhMmQyOGQyM2JjZGY3OTEzMDU0MzQzYmU2ZDNkNGNmMmQwODU3ZDQ5NmEyMyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMTEwZDljYjgwODJjYTAwY2I2OTNmMDhiNTZjMjY0MjMyMjIzNDQ0ODllODhhOTY3NGU2N2JlZmQ4NGM2M2E4ZiJ9"
+        },
+        {
+          "resource": "repo://lib/photos/albums.ts",
+          "version": "repo-file-v1:sha256:b513a738e4bc4df30c0318ea78e95c95eb8de0217b19369653f43d186058390d"
+        }
+      ]
+    },
+    {
+      "id": "claim_c68afc1298d2487f8790c94fc54f337e",
+      "statement": "A family's report on a public photo hides it immediately by setting hiddenReason to 'Reported by a family; waiting for review' and inserts an open photo_report row in one transaction, with no sign-in required and the reporter's contact stored on the report only.",
+      "evidence": [
+        {
+          "resource": "repo://app/%5Bschool%5D/photos/%5Balbum%5D/%5Bphoto%5D/actions.ts",
+          "version": "repo-file-v1:sha256:b9ff32cd2b4c47f5b69dc1a3a74adda35b2ce713bda7ee687d0353c80ac98bcb"
+        },
+        {
+          "resource": "repo://lib/photos/albums.ts",
+          "version": "repo-file-v1:sha256:b513a738e4bc4df30c0318ea78e95c95eb8de0217b19369653f43d186058390d"
+        }
+      ]
+    },
+    {
+      "id": "claim_f99f574525ef44949d0787f4274f5636",
+      "statement": "A coach or an athletic director with content.takedown decides an open photo report: 'kept' clears the hidden state and 'removed' sets 'Removed after a report', and each decision is recorded on the report and audited.",
+      "evidence": [
+        {
+          "resource": "repo://app/studio/photos/actions.ts",
+          "version": "repo-file-v1:sha256:500a7c5cd4b8a7663f1b8862abce39026579993a41705ba39c478028358d4fa7"
+        },
+        {
+          "resource": "repo://lib/photos/albums.ts",
+          "version": "repo-file-v1:sha256:b513a738e4bc4df30c0318ea78e95c95eb8de0217b19369653f43d186058390d"
+        }
+      ]
+    },
+    {
+      "id": "claim_71b430be82af42d2ad58dbc32a6db319",
+      "statement": "Filing a family report sends no notification; the coach and athletic director learn of it only through the open-report list on the Studio photos page, so the SPEC's notify-on-report behaviour is not implemented.",
+      "evidence": [
+        {
+          "resource": "repo://app/studio/photos/page.tsx",
+          "version": "repo-file-v1:sha256:738e35e155b4a2e1eb0a9bdf2e38cce0fedba76b2730112bb2257e98c9906c64"
+        },
+        {
+          "resource": "repo://docs/SPEC.md",
+          "version": "repo-file-v1:sha256:245793f52271c51a249cbc71a934d42d3e9c6abea2283171c324b595761c02aa"
+        },
+        {
+          "resource": "repo://lib/photos/albums.ts",
+          "version": "repo-file-v1:sha256:b513a738e4bc4df30c0318ea78e95c95eb8de0217b19369653f43d186058390d"
+        }
+      ]
+    },
+    {
+      "id": "claim_2c1a80aa726e4d7baf2ab136a1e42f95",
+      "statement": "A photo is public only when its album is published and the photo has a publishedAt timestamp with neither hiddenReason nor heldReason set; photoForServing exposes this flag to the media route.",
+      "evidence": [
+        {
+          "resource": "repo://lib/photos/albums.ts",
+          "version": "repo-file-v1:sha256:b513a738e4bc4df30c0318ea78e95c95eb8de0217b19369653f43d186058390d"
+        }
+      ]
+    },
+    {
+      "id": "claim_7158bc2a324840e9ae04f8fe7fc1c932",
+      "statement": "The media route serves only the thumb, card and full WebP sizes; any other size, including the private original, returns 404, and malformed photo ids are rejected before lookup.",
+      "evidence": [
+        {
+          "resource": "repo://app/media/%5Bphoto%5D/%5Bsize%5D/route.test.ts",
+          "version": "repo-file-v1:sha256:84d91ab33e65085b928c038cbfacc7fa733a5c02d325a3ef4e7f4b5d7675bfa4"
+        },
+        {
+          "resource": "repo://app/media/%5Bphoto%5D/%5Bsize%5D/route.ts",
+          "version": "repo-file-v1:sha256:41395f37bb50e1f06eb6b14ad31c9b071a12209f19d324ceff2118ba6f2cfeae"
+        }
+      ]
+    },
+    {
+      "id": "claim_822ded2e5381402eb3716d038cd607b2",
+      "statement": "Public media responses carry a five-minute public cache for published photos, and non-public photos are served only to a signed-in user with photo.upload or content.takedown on the photo's team, with no-store caching; everyone else receives a 404.",
+      "evidence": [
+        {
+          "resource": "repo://app/media/%5Bphoto%5D/%5Bsize%5D/route.test.ts",
+          "version": "repo-file-v1:sha256:84d91ab33e65085b928c038cbfacc7fa733a5c02d325a3ef4e7f4b5d7675bfa4"
+        },
+        {
+          "resource": "repo://app/media/%5Bphoto%5D/%5Bsize%5D/route.ts",
+          "version": "repo-file-v1:sha256:41395f37bb50e1f06eb6b14ad31c9b071a12209f19d324ceff2118ba6f2cfeae"
+        }
+      ]
+    },
+    {
+      "id": "claim_db37895912ed4c428fd5c111c0909046",
+      "statement": "Public album pages resolve only under the owning school's address, list only visible photos, and render each photo through the media route's card size.",
+      "evidence": [
+        {
+          "resource": "repo://app/%5Bschool%5D/photos/%5Balbum%5D/page.tsx",
+          "version": "repo-file-v1:sha256:efb5b1ff67a0c5bd94fc74d3b284eaaa8e7c4b204a12c130e8cef866467ca17b"
+        },
+        {
+          "resource": "repo://e2e/photos.spec.ts",
+          "version": "repo-file-v1:sha256:96705151843d4cef1592376211a47897e4371a85b836436bbca672e71751c545"
+        },
+        {
+          "resource": "repo://lib/photos/cards.ts",
+          "version": "repo-file-v1:sha256:a7223a7d3e19e9de54b39395a68255d89e1a520f53114b2efcbd58ea6eda8376"
+        }
+      ]
+    },
+    {
+      "id": "claim_4a89761117ae4d189a2169991e22a725",
+      "statement": "Photo feed posts require feed.post, so photographers cannot post them; each photo needs an image description, up to four photos are allowed per post, and the photos are stored in the team's day 'Sideline' album and published at once without the coach hold.",
+      "evidence": [
+        {
+          "resource": "repo://lib/feed/posts.test.ts",
+          "version": "repo-file-v1:sha256:870e1d714b58096d0351ae4d0db3303c184c96a3e9906c518659592ad2abaec5"
+        },
+        {
+          "resource": "repo://lib/feed/posts.ts",
+          "version": "repo-file-v1:sha256:c34a0468ac06f74ba54ea935f0b4149da5dd0b78ef81ee815b20dfea7252cd5d"
+        }
+      ]
+    },
+    {
+      "id": "claim_4c752d1d371243d6a887ea8efa816557",
+      "statement": "suggestGame suggests the game with the most photos taken from one hour before to four hours after its Pacific start time, ignores games without a start time, returns nothing on a tie, and is only shown as a suggestion on the Studio album page when the album has no game.",
+      "evidence": [
+        {
+          "resource": "repo://app/studio/photos/%5Bid%5D/page.tsx",
+          "version": "repo-file-v1:sha256:ee62935b7906bc1c07525b20df67375b825f24b193cd410ddef5d5b9ea10510b"
+        },
+        {
+          "resource": "repo://lib/photos/albums.test.ts",
+          "version": "repo-file-v1:sha256:5032d85e5dc4af19909f78419e6dec529a284c3dbb2c284bdaf9e32e12ea4a07"
+        },
+        {
+          "resource": "repo://lib/photos/albums.ts",
+          "version": "repo-file-v1:sha256:b513a738e4bc4df30c0318ea78e95c95eb8de0217b19369653f43d186058390d"
+        }
+      ]
+    },
+    {
+      "id": "claim_d444f97394574b738cd51ad41d0c0780",
+      "statement": "The roster photo_release_opt_out column exists in the schema, but no runtime code reads it and no code checks jersey numbers in photos, so the jersey-number opt-out hold is not implemented.",
+      "evidence": [
+        {
+          "resource": "repo://lib/db/schema.ts#L465-L470",
+          "version": "repo-lines-v1:sha256:93924180973b357846bdf2683d0cacb1ff331664703df83cd3eb3996e1b1f5c4:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMTAyMjc4MzQxM2ViYjYwYjU1OTMzZjNiNTBmNzkxOTI4YzVlZDI3N2U0MTFjYzM1YTgzMTg0ZmYwZWQzYzYyNSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNTc4NzM3ZmFjYzFmYWFiYmUyMzEyMDU4MjI5ZmI2ODg2MzAxMmM3MTk4MDdjMjE5NTY5Y2E2YzM4NjJiOWRkMyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMmNiMzY0ZDgyYjdmODc4YTg0YzE3MmI0YzEyYzgyMjdlMWI0ODM4YjI2ZDFhMTkzYzc0ZTRiNzBiZTQxMDY1OSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNzhkMGI1N2Q1ZjgzMTI2ZmIyMDMwYmYzZGEwMTY2MzFkMWVkZDU4MzZkMDg0ZTY1OGE0MjViMzk4MWMwZDg0YyJ9"
+        },
+        {
+          "resource": "repo://lib/photos/albums.ts",
+          "version": "repo-file-v1:sha256:b513a738e4bc4df30c0318ea78e95c95eb8de0217b19369653f43d186058390d"
+        }
+      ]
+    },
+    {
+      "id": "claim_cfa02156d82c49cfbe323d5e6d02713c",
+      "statement": "The MCP server exposes no media upload tool; the psd_athletics_media_upload tool is listed only as Draft in the SPEC, so MCP photo upload and its opt-out checks do not exist yet.",
+      "evidence": [
+        {
+          "resource": "repo://docs/SPEC.md#L166-L166",
+          "version": "repo-lines-v1:sha256:5bab9b50e923e013487d3cb1fa19bcdadd0dab73eb91ecf972034143b7106406:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNWJhYjliNTBlOTIzZTAxMzQ4N2QzY2IxZmExOWJjZGFkZDBkYWI3M2ViOTFlY2Y5NzIwMzQxNDNiNzEwNjQwNiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNWJhYjliNTBlOTIzZTAxMzQ4N2QzY2IxZmExOWJjZGFkZDBkYWI3M2ViOTFlY2Y5NzIwMzQxNDNiNzEwNjQwNiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiODFjMWIxMTY0YWYwMjZjMDk4ZTQyMzM1N2U5NGUxYjk3MzFiZmE3YjlkYmZkZDQ4OTJjN2JkMzM3NTBlN2VhNyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMzc0MDdhZWJmNjIyOTdhNjMyZGJiOGIyZDRlMjg0NmM3MTUwNDc4MWNiOWVjYjdkNmRiMzE4MmZlMWQ2NTgxMiJ9"
+        },
+        {
+          "resource": "repo://lib/mcp/tools.ts",
+          "version": "repo-file-v1:sha256:07b7b8ab774f34437f8c4da9018871e93d62a94fef628783bb8d1af1525c4256"
+        }
+      ]
+    },
+    {
+      "id": "claim_04e4045f8d5649919ee4789fa1ab8109",
+      "statement": "Agent assistance for photos is not implemented: the code has no blur or near-duplicate detection, no automated description drafting, and no automated photo selection; game matching via suggestGame is the only automated assist.",
+      "evidence": [
+        {
+          "resource": "repo://lib/photos/albums.ts",
+          "version": "repo-file-v1:sha256:b513a738e4bc4df30c0318ea78e95c95eb8de0217b19369653f43d186058390d"
+        },
+        {
+          "resource": "repo://lib/photos/ingest.ts",
+          "version": "repo-file-v1:sha256:9f1d6ab7741ab056eca0926fe808a1df53e4e86a4040e22d33d171f6dadde0f2"
+        }
+      ]
+    },
+    {
+      "id": "claim_0b08822acb104fe5bb0bbf1338eeb3c8",
+      "statement": "No face recognition is implemented anywhere in the photo code, and the SPEC prohibits it.",
+      "evidence": [
+        {
+          "resource": "repo://docs/SPEC.md",
+          "version": "repo-file-v1:sha256:245793f52271c51a249cbc71a934d42d3e9c6abea2283171c324b595761c02aa"
+        },
+        {
+          "resource": "repo://lib/photos/ingest.ts",
+          "version": "repo-file-v1:sha256:9f1d6ab7741ab056eca0926fe808a1df53e4e86a4040e22d33d171f6dadde0f2"
+        }
+      ]
+    },
+    {
+      "id": "claim_f09a8f76fe0244338bdfc28fef4a3da6",
+      "statement": "The photo credit field is read for display but no write path sets it, so it is always empty for uploaded photos.",
+      "evidence": [
+        {
+          "resource": "repo://lib/db/schema.ts#L373-L373",
+          "version": "repo-lines-v1:sha256:321dfdb3a8e37436b838e94e9e048da49e24ba08807791dbb361eedd1d4b3f42:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMzIxZGZkYjNhOGUzNzQzNmI4MzhlOTRlOWUwNDhkYTQ5ZTI0YmEwODgwNzc5MWRiYjM2MWVlZGQxZDRiM2Y0MiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMzIxZGZkYjNhOGUzNzQzNmI4MzhlOTRlOWUwNDhkYTQ5ZTI0YmEwODgwNzc5MWRiYjM2MWVlZGQxZDRiM2Y0MiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiN2I0MDEyNTZkNzc2YjI2ZDk1OTA5ODYwYTNmZThiZGU4ZDI1OGQ1Mjc3ZTk5NzFhYzEzY2RjMjI3OWFmZjQyNiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZDY3YzAyMzhiNTk3YmQzYmFkNzdmZWE2MWIwMmQ5MDM3OWJhYWZlYjY1NjdhMmQwMDVhNDU4MmJjYzNhOTQwMSJ9"
+        },
+        {
+          "resource": "repo://lib/photos/albums.ts",
+          "version": "repo-file-v1:sha256:b513a738e4bc4df30c0318ea78e95c95eb8de0217b19369653f43d186058390d"
+        }
+      ]
+    },
+    {
+      "id": "claim_c908f251181b443486b7173df7db6db6",
+      "statement": "Album publishing does not send alerts to followers; the photo code paths contain no notification or email call, so the SPEC's follower email on a new album is not implemented.",
+      "evidence": [
+        {
+          "resource": "repo://lib/photos/albums.ts",
+          "version": "repo-file-v1:sha256:b513a738e4bc4df30c0318ea78e95c95eb8de0217b19369653f43d186058390d"
+        }
+      ]
+    },
+    {
+      "id": "claim_a904a8c6523345d0b5c43f3c712791b8",
+      "statement": "The Studio photos page shows the AD albums published this week, fall teams with a published album, and the open family report count, but no inventory of unofficial team social accounts.",
+      "evidence": [
+        {
+          "resource": "repo://app/studio/photos/page.tsx",
+          "version": "repo-file-v1:sha256:738e35e155b4a2e1eb0a9bdf2e38cce0fedba76b2730112bb2257e98c9906c64"
+        }
+      ]
+    },
+    {
+      "id": "claim_4c1225878ef64cd0a4e791145c4e41a6",
+      "statement": "Permissions give photographers photo.upload only, head coaches album.publish, and assistant coaches photo.upload only unless a head-coach publish rule sets assistantsMayPublish for the team.",
+      "evidence": [
+        {
+          "resource": "repo://lib/permissions/index.ts",
+          "version": "repo-file-v1:sha256:1afdf153681e6700373073f18e07e5fa4d2a0ca574816900c3812771346bf926"
+        },
+        {
+          "resource": "repo://lib/permissions/permissions.test.ts",
+          "version": "repo-file-v1:sha256:fac81906c49b02daa8c62b94042c77c2025bbb8ca18ed5ad5f81491b677c2734"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.9.0",
+    "at": "2026-12-28T08:16:14.982Z"
+  }
+}

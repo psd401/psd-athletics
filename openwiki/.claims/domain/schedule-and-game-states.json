@@ -1,0 +1,314 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:9e02ef89314fd1b356d40beb8d0d0f7c525327f6401cf6524dbdf667c1fc6fc1",
+  "claims": [
+    {
+      "id": "claim_38fdb728bf634bc7b250e96ccd7adca1",
+      "statement": "gameState returns the stored status as the display state when it is live, final, postponed or cancelled, regardless of the Pacific date or time; only other statuses fall through to clock rules.",
+      "evidence": [
+        {
+          "resource": "repo://lib/schedule/games.ts",
+          "version": "repo-file-v1:sha256:0949ee48fd8805530e87acb29ea9bf43a0acd44fd5080c44748f56de97e77aed"
+        }
+      ]
+    },
+    {
+      "id": "claim_654ba3ff99fc450e88c045d16e47c9f6",
+      "statement": "For games without a source status override, gameState compares the Pacific date of now with the game's start date: an earlier date is unreported, a later date is upcoming, and the same date is tonight when the start time is null or at or after 17:00:00 and today otherwise.",
+      "evidence": [
+        {
+          "resource": "repo://lib/schedule/games.ts",
+          "version": "repo-file-v1:sha256:0949ee48fd8805530e87acb29ea9bf43a0acd44fd5080c44748f56de97e77aed"
+        }
+      ]
+    },
+    {
+      "id": "claim_9df043f1f2ea4f49bd1b3d8a4b195bd9",
+      "statement": "The stored game_status enum has the values scheduled, live, final, postponed and cancelled, with scheduled as the default; scheduled has no explicit branch in gameState and is placed by the clock.",
+      "evidence": [
+        {
+          "resource": "repo://lib/db/schema.ts",
+          "version": "repo-file-v1:sha256:68c47740c76af232ded33c499c515eb7bfd2fc79995a1747bd8b3f9c0c841e6e"
+        },
+        {
+          "resource": "repo://lib/schedule/games.ts",
+          "version": "repo-file-v1:sha256:0949ee48fd8805530e87acb29ea9bf43a0acd44fd5080c44748f56de97e77aed"
+        }
+      ]
+    },
+    {
+      "id": "claim_f6254f3a130f44418f09f5097689dc3f",
+      "statement": "The database enforces that a final game has a score (game_final_has_score) and that score_us and score_them are both null or both set (game_scores_pair), so gameState's final state never reaches the UI without scores in persisted data.",
+      "evidence": [
+        {
+          "resource": "repo://lib/db/schema.ts",
+          "version": "repo-file-v1:sha256:68c47740c76af232ded33c499c515eb7bfd2fc79995a1747bd8b3f9c0c841e6e"
+        }
+      ]
+    },
+    {
+      "id": "claim_94e37c8f1ab54b3c94f4f91771e64ada",
+      "statement": "result returns W, L or T only when the status is final and both scores are present; otherwise it returns null and no result is inferred.",
+      "evidence": [
+        {
+          "resource": "repo://lib/schedule/games.ts",
+          "version": "repo-file-v1:sha256:0949ee48fd8805530e87acb29ea9bf43a0acd44fd5080c44748f56de97e77aed"
+        }
+      ]
+    },
+    {
+      "id": "claim_3f0116201d8f40afb40684b71a7cfe43",
+      "statement": "The schedule logic in lib/schedule is pure: it does not read the database or the clock, and callers pass now explicitly.",
+      "evidence": [
+        {
+          "resource": "repo://lib/schedule/games.ts",
+          "version": "repo-file-v1:sha256:0949ee48fd8805530e87acb29ea9bf43a0acd44fd5080c44748f56de97e77aed"
+        },
+        {
+          "resource": "repo://lib/schedule/time.ts",
+          "version": "repo-file-v1:sha256:807fffe96559f28d781cd5054f974151dd6d9b1f23a9914e90fc275829d768a8"
+        }
+      ]
+    },
+    {
+      "id": "claim_1c2b1353b6744f839717d3cae9716080",
+      "statement": "All game dates and times are Pacific wall-clock values in America/Los_Angeles; pacificDate derives the Pacific calendar day with Intl, and pacificInstant converts a Pacific date and time to an instant with PDT and PST offsets corrected, including on clock-change days.",
+      "evidence": [
+        {
+          "resource": "repo://lib/schedule/time.test.ts",
+          "version": "repo-file-v1:sha256:cf4df116631202b996b3b1aee5d87556028b6106fd981e3edc2b0c8324dd5484"
+        },
+        {
+          "resource": "repo://lib/schedule/time.ts",
+          "version": "repo-file-v1:sha256:807fffe96559f28d781cd5054f974151dd6d9b1f23a9914e90fc275829d768a8"
+        }
+      ]
+    },
+    {
+      "id": "claim_7c6c23d9f6f04888b65c2755ef1ec3b9",
+      "statement": "currentTime returns the ATHLETICS_NOW value advanced by real elapsed time when that variable is a readable date, and the real clock otherwise; the code comment states it is for tests and demos and never set in production.",
+      "evidence": [
+        {
+          "resource": "repo://lib/schedule/time.test.ts",
+          "version": "repo-file-v1:sha256:cf4df116631202b996b3b1aee5d87556028b6106fd981e3edc2b0c8324dd5484"
+        },
+        {
+          "resource": "repo://lib/schedule/time.ts",
+          "version": "repo-file-v1:sha256:807fffe96559f28d781cd5054f974151dd6d9b1f23a9914e90fc275829d768a8"
+        }
+      ]
+    },
+    {
+      "id": "claim_f99893e95fea498c9082a0ef11f9a86f",
+      "statement": "Unknown start times are displayed as unknown: timeLabel shows Time TBA (or Now for a live game), byStart sorts unknown times after timed games on the same day, and ICS writes an all-day DTSTART with a note that the start time is not listed.",
+      "evidence": [
+        {
+          "resource": "repo://lib/schedule/games.ts",
+          "version": "repo-file-v1:sha256:0949ee48fd8805530e87acb29ea9bf43a0acd44fd5080c44748f56de97e77aed"
+        },
+        {
+          "resource": "repo://lib/schedule/ics.ts",
+          "version": "repo-file-v1:sha256:3b0b0cad26db4d09e3d87612d424b2e256b88ee41432bf4968bd3f2b9a4eefb8"
+        }
+      ]
+    },
+    {
+      "id": "claim_1730fb7ebf274ed497ab0b01f371b990",
+      "statement": "Missing optional values are omitted rather than guessed: a null league flag adds no League or Non-league note, a missing venue address adds no LOCATION line to the ICS event, and missing record figures are left out of the stat tiles.",
+      "evidence": [
+        {
+          "resource": "repo://lib/schedule/gameday.ts",
+          "version": "repo-file-v1:sha256:ed98b21f48d0f7b0a91b1e10680a2766c1fb62b8b803af368ca01009cecf695c"
+        },
+        {
+          "resource": "repo://lib/schedule/ics.ts",
+          "version": "repo-file-v1:sha256:3b0b0cad26db4d09e3d87612d424b2e256b88ee41432bf4968bd3f2b9a4eefb8"
+        },
+        {
+          "resource": "repo://lib/schedule/team.ts",
+          "version": "repo-file-v1:sha256:81c2e46c3fe2750df954c6926abb39c674c5f63c2bec3d7de4793dc632e7cc94"
+        }
+      ]
+    },
+    {
+      "id": "claim_0f0d95eb5f964d77989f37dc0427950b",
+      "statement": "opponentLine writes @ before the opponent for away games and vs for home and neutral games, and the ticker and hero text are built from it.",
+      "evidence": [
+        {
+          "resource": "repo://lib/schedule/games.ts",
+          "version": "repo-file-v1:sha256:0949ee48fd8805530e87acb29ea9bf43a0acd44fd5080c44748f56de97e77aed"
+        }
+      ]
+    },
+    {
+      "id": "claim_20ef6e00d6db4573a186c19290cbc6b8",
+      "statement": "byStart orders games by start date, then places live games first, then orders by start time with unknown times last, then by sport name; groupByDay groups an inclusive date window and drops empty days.",
+      "evidence": [
+        {
+          "resource": "repo://lib/schedule/games.ts",
+          "version": "repo-file-v1:sha256:0949ee48fd8805530e87acb29ea9bf43a0acd44fd5080c44748f56de97e77aed"
+        }
+      ]
+    },
+    {
+      "id": "claim_b2ad3c9c2d014bffbaaf5c6c75425955",
+      "statement": "marqueeGame selects the next varsity game that is not over (live, tonight, today or upcoming), preferring football; tickerItems builds the hub and school ticker from today's games, recent finals and each school's next marquee game with mode-specific wording.",
+      "evidence": [
+        {
+          "resource": "repo://lib/schedule/games.ts",
+          "version": "repo-file-v1:sha256:0949ee48fd8805530e87acb29ea9bf43a0acd44fd5080c44748f56de97e77aed"
+        }
+      ]
+    },
+    {
+      "id": "claim_6db38d49bd1542acb41d0a1f65d25330",
+      "statement": "Filter state lives in URL search parameters: parseFilters falls back to all for unknown values, caps q at 60 characters, accepts only lowercase slug sports, and filterGames combines sport, level, home or away and a case-insensitive search over opponent and sport.",
+      "evidence": [
+        {
+          "resource": "repo://lib/schedule/filters.ts",
+          "version": "repo-file-v1:sha256:39ad9ea85806d8ef7278f35c7e9814c9d1a93f1ad6322c349cd20a52c9bb3a72"
+        },
+        {
+          "resource": "repo://lib/schedule/schedule-lib.test.ts",
+          "version": "repo-file-v1:sha256:8bad52f391abc962e5ca8190447e5420bb760c4d1d682a92e6b416074bea19d6"
+        }
+      ]
+    },
+    {
+      "id": "claim_b101116117bd48aa8eba6fc3e9384cbc",
+      "statement": "teamRows gives each team schedule row one result cell: a final outcome with score, live, unreported, postponed, cancelled, the next game, or upcoming, with the next game chosen among tonight, today and upcoming games.",
+      "evidence": [
+        {
+          "resource": "repo://lib/schedule/team.ts",
+          "version": "repo-file-v1:sha256:81c2e46c3fe2750df954c6926abb39c674c5f63c2bec3d7de4793dc632e7cc94"
+        }
+      ]
+    },
+    {
+      "id": "claim_bfa8d66e70794bfb8b75797e2a0df4b9",
+      "statement": "boardDays builds the week board with every weekday in the window and weekend days only when they have games, and merges games with the same sport, opponent, start time and home or away side into one card with combined level labels.",
+      "evidence": [
+        {
+          "resource": "repo://lib/schedule/board.test.ts",
+          "version": "repo-file-v1:sha256:d570ab96c905908fec4a357839f49c2d604252177db9b9f52c80c3e56c8881da"
+        },
+        {
+          "resource": "repo://lib/schedule/board.ts",
+          "version": "repo-file-v1:sha256:37ac08d2cfcab30ee8b76b2ec278bd2fe5fef9d1c82d6934122dc3c8013bc266"
+        }
+      ]
+    },
+    {
+      "id": "claim_6a215ea3c635443abca30a4cafb67fd3",
+      "statement": "Game-day helpers: upNext lists the school's later games that are still live, tonight, today or upcoming, and startWord says Kickoff for football and Start for other sports.",
+      "evidence": [
+        {
+          "resource": "repo://lib/schedule/gameday.ts",
+          "version": "repo-file-v1:sha256:ed98b21f48d0f7b0a91b1e10680a2766c1fb62b8b803af368ca01009cecf695c"
+        }
+      ]
+    },
+    {
+      "id": "claim_0b7e36d557e4486892a03c57e0987b53",
+      "statement": "monthGrid lays out a month as Sunday-first weeks with out-of-month padding days flagged, and monthsOf lists the YYYY-MM months that contain games.",
+      "evidence": [
+        {
+          "resource": "repo://lib/schedule/month.ts",
+          "version": "repo-file-v1:sha256:c27c392ef9f34ec8ba8e8f6943c0f370ce102d01a68ed8b7b1175b31a9bc7f4f"
+        },
+        {
+          "resource": "repo://lib/schedule/schedule-lib.test.ts",
+          "version": "repo-file-v1:sha256:8bad52f391abc962e5ca8190447e5420bb760c4d1d682a92e6b416074bea19d6"
+        }
+      ]
+    },
+    {
+      "id": "claim_38d627d5539d477193d59cc42b2fb9b6",
+      "statement": "calendar writes RFC 5545 output with one VEVENT per game, a UID made from the game id at athletics.psd401.net, a UTC DTSTAMP from the caller's stamp, a UTC DTSTART from the Pacific start, and no DTEND; only cancelled games get STATUS:CANCELLED, so postponed games are not flagged in ICS.",
+      "evidence": [
+        {
+          "resource": "repo://lib/schedule/ics.test.ts",
+          "version": "repo-file-v1:sha256:df8250c19952e2a86aa5f2a11a1afc003851d50929604905364887a1fa59c392"
+        },
+        {
+          "resource": "repo://lib/schedule/ics.ts",
+          "version": "repo-file-v1:sha256:3b0b0cad26db4d09e3d87612d424b2e256b88ee41432bf4968bd3f2b9a4eefb8"
+        }
+      ]
+    },
+    {
+      "id": "claim_72ff260b106e4aae8ca5b02aa9d2ec88",
+      "statement": "ICS text values are escaped for commas, semicolons, backslashes and newlines, and lines longer than 75 octets are folded without splitting a multi-byte character.",
+      "evidence": [
+        {
+          "resource": "repo://lib/schedule/ics.test.ts",
+          "version": "repo-file-v1:sha256:df8250c19952e2a86aa5f2a11a1afc003851d50929604905364887a1fa59c392"
+        },
+        {
+          "resource": "repo://lib/schedule/ics.ts",
+          "version": "repo-file-v1:sha256:3b0b0cad26db4d09e3d87612d424b2e256b88ee41432bf4968bd3f2b9a4eefb8"
+        }
+      ]
+    },
+    {
+      "id": "claim_078a4c1b63fa490093638073cf3f24fe",
+      "statement": "The school calendar feed route serves only ghh.ics and phs.ics, applies the request's filter parameters, names the calendar from the filters, and returns inline text/calendar with a 900-second public cache lifetime; other feed names return 404.",
+      "evidence": [
+        {
+          "resource": "repo://app/api/calendar/%5Bfeed%5D/route.ts",
+          "version": "repo-file-v1:sha256:ba5c5d003b29664a677ca068ff1e470953ae23672f5016d2b9cdb15dfbc02394"
+        }
+      ]
+    },
+    {
+      "id": "claim_b572d4c9893045f8a0be9a37ed7eb19b",
+      "statement": "The single-game ICS route looks up the game by id, returns 404 for an unknown id, and serves an attachment named by school, sport and date with no-store caching.",
+      "evidence": [
+        {
+          "resource": "repo://app/api/games/%5Bid%5D/ics/route.ts",
+          "version": "repo-file-v1:sha256:d9e50b4315d33c0cce4cef7db6817fa90a90b1433f18cb0fdd4d387093e1a25b"
+        },
+        {
+          "resource": "repo://lib/data/queries.ts",
+          "version": "repo-file-v1:sha256:1c106cec070bc60475d2b2fab368af63528f2dbfaad6493e5d67002bc62f8a2c"
+        }
+      ]
+    },
+    {
+      "id": "claim_c3c67233cabe4141977bc9dc67ac5d49",
+      "statement": "subscribeLinks builds an https feed address, a webcal address, a Google Calendar add-by-URL link and an Outlook web add link, and the school schedule view shows them for the feed matching the current filters.",
+      "evidence": [
+        {
+          "resource": "repo://components/school/schedule-view.tsx",
+          "version": "repo-file-v1:sha256:daca89e60457b342c7d0e5544a2a772b0e05c895c5c9eaa46a812a9fcc66d140"
+        },
+        {
+          "resource": "repo://lib/schedule/calendar-links.ts",
+          "version": "repo-file-v1:sha256:6018ea07962e21c43db68e4b74f311779c515b0f91557fa345b85b3dc6bb861d"
+        },
+        {
+          "resource": "repo://lib/schedule/schedule-lib.test.ts",
+          "version": "repo-file-v1:sha256:8bad52f391abc962e5ca8190447e5420bb760c4d1d682a92e6b416074bea19d6"
+        }
+      ]
+    },
+    {
+      "id": "claim_52b3b56ef6c7411cac7dc5eb7f473cca",
+      "statement": "Schedule rows reach the pages through listGames, which joins game, team, sport, school and venue into the GameView shape; the source field distinguishes fixture from arbiter rows, and the fixture seed derives status only as final when a score exists, live when the note says in progress, and scheduled otherwise.",
+      "evidence": [
+        {
+          "resource": "repo://lib/data/queries.ts",
+          "version": "repo-file-v1:sha256:1c106cec070bc60475d2b2fab368af63528f2dbfaad6493e5d67002bc62f8a2c"
+        },
+        {
+          "resource": "repo://lib/db/seed.ts",
+          "version": "repo-file-v1:sha256:840ddf89c4b99a6f031b86eb29198d43e4f6dfe5a92b3cc43d201cb6812f9280"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.9.0",
+    "at": "2026-12-28T08:16:14.982Z"
+  }
+}

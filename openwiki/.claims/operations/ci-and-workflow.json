@@ -1,0 +1,224 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:a5877dac049b9bc2249bf8ff42c47213957e2050335b68300a58ac1928f9aae1",
+  "claims": [
+    {
+      "id": "claim_0298f30097714f7b8b09eb7ed3081fe7",
+      "statement": "The psd-ci workflow runs only on pull_request events and calls the PSD401/.github reusable psd-ci workflow pinned to commit c911a6a (v1.27.0) with contents: read; the repository itself contains no CI steps.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/psd-ci.yml#L1-L11",
+          "version": "repo-lines-v1:sha256:d003ee14498b240c2d39216696a8f0f9236da28ba8690e1c7843ff8ca05ca34e:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA2ZTFiMzJmYTA5MDc5YWUyZjAwMDFmZmYwZWNhMjdiNDk4NTk1N2Q0ZWI0ODU3OTI5YjNjZjA1OGZhYWU1NDEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk4NjNmMmMwOGNkMDBhYmQ0YjJmZmU5OTEyNWViNTg3NWNhOGJiNDk2OTZkMjM5YTViNWRjYzgxNTNkODBlZjEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_30b2a9697fd6430c98aecce662d9b4fa",
+      "statement": "Every workflow file in .github/workflows is a thin caller of a PSD401/.github reusable workflow pinned by commit SHA, and the gate logic lives in those reusables rather than in this repository.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/openwiki.yml#L13-L22",
+          "version": "repo-lines-v1:sha256:2bcb647507e4f631e7d97476170a7006813a068176e3b6ce34de2d1ae3e3560f:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ3MjJhNTIzNWVmOGQxZmRjNDM1MmY0MDQxMGY2MmY5MjgzYjJhODFlMzk4MmYxYWQ3NTNhYmExNDE1NzEyZjgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNmM2ExYWM3M2M1N2RiYmM5MzAyZGMyOTQxOWQ5MGRmZGQyNWRiYzViYWY3NTQ5NGUzZmI0NjYxNGVmZDlmNzUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImE0ZDdjOTk2MmQ5NTdkNzYzMmRmMjU0MjhlYjgxNjVmZjdmYjA5NzVhYjJiZWM2MTUwMmQwZDcyNTE5MjM0NzQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://.github/workflows/psd-ci.yml#L1-L11",
+          "version": "repo-lines-v1:sha256:d003ee14498b240c2d39216696a8f0f9236da28ba8690e1c7843ff8ca05ca34e:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA2ZTFiMzJmYTA5MDc5YWUyZjAwMDFmZmYwZWNhMjdiNDk4NTk1N2Q0ZWI0ODU3OTI5YjNjZjA1OGZhYWU1NDEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk4NjNmMmMwOGNkMDBhYmQ0YjJmZmU5OTEyNWViNTg3NWNhOGJiNDk2OTZkMjM5YTViNWRjYzgxNTNkODBlZjEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://.github/workflows/security-scan.yml#L10-L17",
+          "version": "repo-lines-v1:sha256:48cc9011f6f13c1111bc44f76a8c890744c58f3203c2360258191b6b0f3e4198:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMzUyNjI0N2VkZTAwNmU5YmRhYjljNjg1MDcyODQyNWQxYjQxNjZjYWY1Y2FjNTBjZjA5NTVjNDRkMjRjMWE4ZCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMTc1NmIxYmRjNTY2OTc2N2RkOWMxYjI0NmUwMWJmNmY2Y2RiNzhiMTVjYjgwOGZiYTQzZmI0YzUyZWFiOGVlNCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYjlkNzJmNWNhYWEwMmZjNWIxZDBiMjBkOGJmOGI3ZjJhOTg3MTMyMTExM2Y1YTdmNzI4NDZjNjdkOWUwMjkxYyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+        },
+        {
+          "resource": "repo://AGENTS.md#L56-L56",
+          "version": "repo-lines-v1:sha256:05f01687b8c93f78b7d70f29ae8db37a27386c3a107b282ef6b5ad9d6ea2ef83:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDVmMDE2ODdiOGM5M2Y3OGI3ZDcwZjI5YWU4ZGIzN2EyNzM4NmMzYTEwN2IyODJlZjZiNWFkOWQ2ZWEyZWY4MyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDVmMDE2ODdiOGM5M2Y3OGI3ZDcwZjI5YWU4ZGIzN2EyNzM4NmMzYTEwN2IyODJlZjZiNWFkOWQ2ZWEyZWY4MyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMjJlN2MzODEzOGY3MjJlMWI4ZmJkZDU0NzZkMGYxNWRiYjFmM2VkMGYzMmFmMTlhYWY1Yzk3ZDc5NWU4MjgwZCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNjU1ZmUzMjcwODRiODNjMTI3Mzk3NjUyMzI5MGMyZThkZGNkMDcwNWQ2MDQzMTcxOWM3MjRhOWFjZTI1Y2MzOCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_64003b664eb54f3da4aafb7e4c17e0c8",
+      "statement": "The claude-review job runs the reusable AI review on pull requests opened, synchronized, marked ready for review or reopened, except for pull requests whose author and actor are both dependabot[bot] and whose head is in the same repository; it grants contents: read, pull-requests: write and issues: read, and no id-token permission, since reusable v1.27.0 posts comments with GITHUB_TOKEN.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/claude-review.yml#L1-L24",
+          "version": "repo-lines-v1:sha256:ee3309093a3d087d0b49947993a3a98d6e27a0c000abb47d916f394ec468e578:eyJzZWxlY3RlZExpbmVDb3VudCI6MjQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA4ZDU2MGRlZDNiZDY2MWU5YmFkMzkxMmU4ZjU0N2RlOTY5NDM5NzAyNDEzODgzZTg0NTcxZjdlYzg2OGI2MjUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImJlZWI5NzZjZWI0ZDNmMTQwYmU5MTYyNTFjOTllNzIxMGJiOTc1ZjJmYTE5YWE4M2FjNDNlYzIxNGQxMjMxYmMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUyMzcwN2RlZTdkZjZlODcyYzQ4OGU1MDIwYzEwZjIwZDJkNDc5NDkyMWU4YWQwNzhhYjczMDkyNjRiMjAzYjUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_1207b9e8f2344fb2ba0324148f300517",
+      "statement": "A same-repository Dependabot PR is routed to a no-op claude-review-dependabot job that has no permissions and is named claude-review, so the required claude-review check still reports a result; a Dependabot branch pushed from a fork is not skipped and goes to the review reusable.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/claude-review.yml#L17-L33",
+          "version": "repo-lines-v1:sha256:04339a8e4a130139cc13ccb43fe821bc977e45f2a776d28898ce566bd8a7a486:eyJzZWxlY3RlZExpbmVDb3VudCI6MTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjEzNWQxOTQ1YTEwZDFkNmI4ZDlmYTJjNzcwYmM5MmI5MzcxNzdkN2RlMjZlNDJhMzNjMDlhYzhlY2RjNDc4NzciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU0YTY1ZWU5ZDZlZWJjYmFkN2FkYjQzNGJlY2U0YmY0NjVmNjliZjE5ZGNiMTdmZmJkZWI3ZDg2ZmRjYjM2ODciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjA5YWVjNDFiOTk0MDQ2OGNhMTk0NTc5N2JhYjllMTg1OGUwYTNhZWNkYTczMTc0NjhlN2M3MGRlM2M2MjVmM2QiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_27f5e0179a56476d97688b552c5b3212",
+      "statement": "The security-scan workflow runs on pull requests, on pushes to main, on a Monday 09:00 cron and on manual dispatch, calling a reusable pinned to v1.29.2 with contents: read; the license check is part of that reusable, and this repository has no separate license-check workflow file.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/security-scan.yml#L1-L17",
+          "version": "repo-lines-v1:sha256:4ca4adb02c4e4b74ee5e90753bf4249a3528cb10da774e03769f36156959ab38:eyJzZWxlY3RlZExpbmVDb3VudCI6MTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImYwY2JlN2NkZGRkZThmYzhiZmJlNzcxY2NlY2I4OGRhNTIwMzBhYTcyY2RhNTZlMDc4MDAyMGJlMDI0ZTE5NTkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE3NTZiMWJkYzU2Njk3NjdkZDljMWIyNDZlMDFiZjZmNmNkYjc4YjE1Y2I4MDhmYmE0M2ZiNGM1MmVhYjhlZTQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://AGENTS.md#L81-L81",
+          "version": "repo-lines-v1:sha256:ee4b42fb5fe54b9165373dfd023d5dedeb270f1cbd1e83e7bc6b1cb6313604b8:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZWU0YjQyZmI1ZmU1NGI5MTY1MzczZGZkMDIzZDVkZWRlYjI3MGYxY2JkMWU4M2U3YmM2YjFjYjYzMTM2MDRiOCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZWU0YjQyZmI1ZmU1NGI5MTY1MzczZGZkMDIzZDVkZWRlYjI3MGYxY2JkMWU4M2U3YmM2YjFjYjYzMTM2MDRiOCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNjBiMDE3ZDYwM2Y4ZTFjZjM0MTJiMjUxZWQyMjcwN2MwNDg5YjIzNDY2NDNmM2IxYTJiMGY0NGE3NWE5ZjMwZiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMmEzMTYzNmQ2MDkzYTViYWNjYzZkYzczMjM0MzU4YzNjYWRhYzdiMDYwNzFkM2FiYTdiNGM0MTQ3MWZhNjFmMiJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_284cba9a9e784043bbe983ca89c27dfe",
+      "statement": "The dependabot-auto-merge workflow runs only for pull requests authored by dependabot[bot], grants the job contents: write and pull-requests: write, and calls the reusable auto-merge workflow with squash merges and psd_reusable_pins enabled; the eligibility rules are enforced in that reusable, not in this repository.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/dependabot-auto-merge.yml#L1-L18",
+          "version": "repo-lines-v1:sha256:06060417be3de5c7e719629e981bdce6a2ba422841b0512cf71fafa23fb06bf9:eyJzZWxlY3RlZExpbmVDb3VudCI6MTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQzMjM0YTIwZjQ3Yjg2NmE1ZmY1MjNhOTQ1NmQxYmE3ZDljMmQzN2Q5OGI0MDZjZGUyNjA1OTIzM2Y5MGE0NWIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVmYzBhYTFhNTkwZjA3YTU1ZTU1NGY0MmVlYWE4NTVjODczODI3ZGQyZjE0MDQ1OTY1MDM5MmIwNTZmMjY5ZTIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_a639ea382fcd4311be005bee31a79a8b",
+      "statement": "Decided (the CIO, 2026-11-26): a Dependabot PR that the auto-merge workflow accepts merges without a human approval, and only when every update is a patch to a development dependency or a patch or minor bump of a PSD401/.github reusable pin, Dependabot signed every commit, and main enforces a required status check; a major bump, any other action, a production dependency, and every PR a person opens still need approval.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/dependabot-auto-merge.yml#L1-L5",
+          "version": "repo-lines-v1:sha256:85cda344cb9abf3efd220d6fd838a21f1dcc65af60adae808856dbf11b4a7230:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNDMyMzRhMjBmNDdiODY2YTVmZjUyM2E5NDU2ZDFiYTdkOWMyZDM3ZDk4YjQwNmNkZTI2MDU5MjMzZjkwYTQ1YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZGZmOTMxMWQ1NzcxNWUzN2ExZWQ0NmVkNWM4NWY2ODM1OWQxODRlYzBjZDI3NzZkY2NhYzIxMzBiM2FkOTNjMCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNWI3YWIzOWU5ZDY0OTVjYjlmMmI0ZmFhZjRmOTdkYzFlYWQ5ZjJhZWMyNTUxMGI3ZGVkYjI1OTQyODdiZDgzNyJ9"
+        },
+        {
+          "resource": "repo://docs/DECISIONS.md#L259-L259",
+          "version": "repo-lines-v1:sha256:5e9d40cd0a845c087149df406852d6b5bb8262ef2064f2a3724054afb68805a7:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNWU5ZDQwY2QwYTg0NWMwODcxNDlkZjQwNjg1MmQ2YjViYjgyNjJlZjIwNjRmMmEzNzI0MDU0YWZiNjg4MDVhNyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNWU5ZDQwY2QwYTg0NWMwODcxNDlkZjQwNjg1MmQ2YjViYjgyNjJlZjIwNjRmMmEzNzI0MDU0YWZiNjg4MDVhNyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZmZmN2M0Zjg2YWFhNjA0Y2FiNTMzNjQ0ZjBlZWFiMmY4ZmM2MTIwZjFiY2IwYzM2ZWM0ZjZjNWFmNDg0MTYxYSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_d5f04ffe041c402089af2263dab82ce7",
+      "statement": "The openwiki workflow runs manually, on pushes to main that do not touch only openwiki/** paths, and on a Monday 08:00 cron; its caller token is read-only (contents: read, pull-requests: read), and the reusable writes through the psd-automation GitHub App using a passed private-key secret rather than GITHUB_TOKEN.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/openwiki.yml#L1-L22",
+          "version": "repo-lines-v1:sha256:87af9b75019cde9740253314dbfb2928059ef991a84025966ea22772026e2891:eyJzZWxlY3RlZExpbmVDb3VudCI6MjIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA2MDI3ODdhZjZkY2MwODM0ZGUxMjFjYmIxY2I5NWY5NDU5YjcyMWVhYjAzNDlmMTA1MDFiOTk2YzFjNzdmZmYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNmM2ExYWM3M2M1N2RiYmM5MzAyZGMyOTQxOWQ5MGRmZGQyNWRiYzViYWY3NTQ5NGUzZmI0NjYxNGVmZDlmNzUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_f3ba6429a87144b69b6d672cfa0a9105",
+      "statement": "Dependabot checks the github-actions ecosystem weekly with a 7-day default cooldown, excluding PSD401/.github/* reusables from the cooldown so central pin bumps are proposed as soon as they are released.",
+      "evidence": [
+        {
+          "resource": "repo://.github/dependabot.yml#L9-L20",
+          "version": "repo-lines-v1:sha256:8c022417b9ab6b3ad8e366e7b66b06e7da41a132a528b921398f1cc177518af8:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE2ZTBkMWFmZDZlOTYwMzZiNzc2YWIyMDY4NGRhMzVmMDc1YzUwZDZmM2MwZmQ1OTlkZGM4MjE4ZWJiZGZiNTYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZkNjNjODcwNDkxOGM4YTIxNmI4NzkzOTVlNTc2NjExYTRlZWI1ZWJhNDk1YWIzOWRhOGZmZjZiZTM4N2I2NWYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImJhNzM0OGMyY2QwYzM4M2JjNGU1MmIxZDQxOTVhZDI2MDQ5ZDczM2JmZjcyNmU5NzYzNmU0YmJkNWJlYzMzY2YiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImE3MDAzMmE5MWIxZWUyZmEzMzc2YTVlZDExMzg4ODE1YWY3YWZlMDM1NzA0N2QxMDQ1NmYwZGY3MDZiMDhmYjUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_1d7d5426a6d74babab67af69fbd7d530",
+      "statement": "Dependabot checks the bun ecosystem weekly rather than npm, groups minor and patch updates into one PR, and ignores all semver-major updates including every typescript major, because an npm-ecosystem update would edit package.json without bun.lock and fail psd-ci's frozen-lockfile install; the bun ecosystem therefore opens no security-update PRs, although alerts still arrive.",
+      "evidence": [
+        {
+          "resource": "repo://.github/dependabot.yml#L1-L38",
+          "version": "repo-lines-v1:sha256:81cac39d9ba92764114a793789611a0d65a9e728e3fd1d1fe9bea1c907e1e70b:eyJzZWxlY3RlZExpbmVDb3VudCI6MzgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImYxNDlhNTdjODIzZjlmZGNhYmE4MWQ5YjMyMzFjMzFmMmMyOWIwN2Q0YmQ5NzZkMWM3ZDlhZmQwNDdhODg5ZDMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQyMjAwNGE4ZTkzNmFmZWI2YTBhYjIyZjY0MWE5YTcwMzYwZjEyNzEyMTMzNjRkODA5MTUyMzBiNjA4YzNjNGUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_932d264ff1e94af79c43b90ba9bd26ff",
+      "statement": "CODEOWNERS assigns review of .github/, .claude/, .mcp.json, CLAUDE.md, AGENTS.md and vendor/nexus/ to the CIO role, so changes to agent configuration and CI require the CIO's review.",
+      "evidence": [
+        {
+          "resource": "repo://.github/CODEOWNERS#L1-L8",
+          "version": "repo-lines-v1:sha256:c44fd188ddbcdf5e6945684e65b4def65ff12a66415031b2d731f110e7358b40:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMTk1ZTI1MGY0NjcxOGQxYmJjOTlkZGVjZjM2YjM4NDQzOGE0N2UwOTNiNjNkOTZmZDc3NDRlZWVhY2Y0ZWRhNCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZTZkNzFkZWUxZGNiM2I4ODQyZTk1OWQxOGYxMjI5MjYyZTFmM2UzYjM5OTEzZGVmZTc5MzUzYjQ2ZTgxZDRhMyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_0591fff118f14499bd8a5d40ba6491ef",
+      "statement": "Tier A requires one human approval other than the PR author once the production ruleset is active, and the identity of the second approver is still an open question for Technology Services.",
+      "evidence": [
+        {
+          "resource": "repo://docs/DECISIONS.md#L8-L8",
+          "version": "repo-lines-v1:sha256:04de4f19a71c7d4cade9b5a873ee1db8471c01e4a6d23ccda3e8429e985c9327:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDRkZTRmMTlhNzFjN2Q0Y2FkZTliNWE4NzNlZTFkYjg0NzFjMDFlNGE2ZDIzY2NkYTNlODQyOWU5ODVjOTMyNyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDRkZTRmMTlhNzFjN2Q0Y2FkZTliNWE4NzNlZTFkYjg0NzFjMDFlNGE2ZDIzY2NkYTNlODQyOWU5ODVjOTMyNyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYjkwMzM0ODQ3MWQ2ODVhNDRjNzcxZDMyN2UwZWJiMjU2ZjViYzc5YjY5YjBiMzdiMmUyZTUwMzkxODE1OTFhMCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNjdiZjhkOTFhOGI0ZmQ2ODgwNTMzYWU3ZTVlNzJhNTMyYzhjNTA1YzQwMzJkZjU0YjI5NjgzZmYzMmNjMzVkYiJ9"
+        },
+        {
+          "resource": "repo://docs/QUESTIONS.md#L24-L24",
+          "version": "repo-lines-v1:sha256:0916482feb5c93a6bfa3ae475a3f668f84fb49a9c6a0abac465a4ebe8585c7e3:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDkxNjQ4MmZlYjVjOTNhNmJmYTNhZTQ3NWEzZjY2OGY4NGZiNDlhOWM2YTBhYmFjNDY1YTRlYmU4NTg1YzdlMyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDkxNjQ4MmZlYjVjOTNhNmJmYTNhZTQ3NWEzZjY2OGY4NGZiNDlhOWM2YTBhYmFjNDY1YTRlYmU4NTg1YzdlMyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNjgxYzk2ZTIyOGZlOWZiZDM4MmJkMDBkMDIxOWFhNjI1NDY5ZmM4MWY1NzIyZmZlMjRjOTFkYWExMDk5YjBjNSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOWU3YTA4NzJjNTJkMzZmZDkwZjQ5MWI1MTlkM2U5YWJmNzZjYzAyYjI1ZmZmY2UxNjBmYTEzYjFhNmM3YzU3YyJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_39db7a1c37684a51bd2c63bcd28ef7f0",
+      "statement": "The E2E suite is not part of psd-ci or any workflow in this repository: bun run test:e2e builds and runs Playwright locally, and until the organization adds a reusable E2E workflow (open as question 18), Playwright output is pasted into PRs as evidence.",
+      "evidence": [
+        {
+          "resource": "repo://docs/QUESTIONS.md#L36-L36",
+          "version": "repo-lines-v1:sha256:ed294dd50b31a9fb6fe20e1c6653bf7285b71e81257cf6a686d63a5fd13a2627:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZWQyOTRkZDUwYjMxYTlmYjZmZTIwZTFjNjY1M2JmNzI4NWI3MWU4MTI1N2NmNmE2ODZkNjNhNWZkMTNhMjYyNyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZWQyOTRkZDUwYjMxYTlmYjZmZTIwZTFjNjY1M2JmNzI4NWI3MWU4MTI1N2NmNmE2ODZkNjNhNWZkMTNhMjYyNyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiODM3NGFmMmUxM2E0NTcyMjEyM2QxNzc5NTUyOTU4YzBhZmFiMzk3ZWFmYjljYTEyZjBmM2M3NjNhOTg2NTdkMyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMDg5ZDEyNTNlMzI5YjJiMjBjZWRjOWFmODUzM2U1YTE0ZDdlZTVhNjY3M2U1ZmVjODhmNWE0MmE4ZWFiNmRlMCJ9"
+        },
+        {
+          "resource": "repo://docs/proposals/e2e-ci.md#L8-L11",
+          "version": "repo-lines-v1:sha256:5da4309f7c66d941cfaa1e301773278306402b878e80951daedf103f1b35ffae:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZTU1MzBjYjA1YzkzMWNkODBkZjIwNzhlMDBkNGMxMGI5NjM5OThhZDhjNDE3Zjg2MDNmN2I3YjUyY2Q4NzMzMiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNWFmNzljNDM4ZTMwYjI0NDBlMDI0NzczMTVhN2M2ZTMyMzhhMDFkN2NkNWFjZTA4OTZhMTYzOTZiNzE1ZDhkZCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNzU5YmU4NTc0N2U4Mjc5YWFlNjY4NDlhMjI0ODcwYjI1MjYwYzI2M2UyNDVjN2MyNGYxZjM3MzJlMmU0ZWFhMSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOTU1ZjgxMjcxZjE5ZmMzOGU2ZDBjM2Y5ZTUyMzY1ODQxNTQxMTU4Y2E1YTVkZGI4OGQxNmZjMjY2Mzc3Y2NiNiJ9"
+        },
+        {
+          "resource": "repo://package.json#L5-L16",
+          "version": "repo-lines-v1:sha256:e5d62456d7027f0f0e94ef01bd19ca8871d5786f2849abb9b410a811c27bd747:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM0ODMzZDU5NDljMDNhNDBjYTk1MjQ5MTYxMGE2NjU5NjQ0YjNhYTQ2NjM2MmY3OTkwMjBkYmYxOTgxNTQ3ZGIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjBkYTgwODNlOWNlYjhhODY2NWQ4MGM3NjExMjNmZDE1NjZhZmU2YmQzMDVlYzA0ZDRkMmFmODZmNTBlZGI2MTQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjVmNmM3MzIzODFkZDQ2ZWQ3OTAyYzkyZjY5N2UxZTI4ZThkNGU0N2JjMTI1ODA2YzBkMjM3ODM2OTUxZjVhNWYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjM0NDM5ZjU1NjQ3OTAyZGIxOTVjYWQ2MjdhZWU1YWJkNWU0ZDkzNzdiZDQxMDA1NGY3MWNiMWJlOTRkMzlkOTQifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_a3d1bd5950c1438ca66062ce5f9d9c3c",
+      "statement": "No workflow in this repository runs the infrastructure checks (Terraform fmt, validate, tflint and Checkov), which were run locally; the org's reusable IaC workflow does not yet exist, and no workflow in the repository applies Terraform.",
+      "evidence": [
+        {
+          "resource": "repo://infra/README.md#L36-L36",
+          "version": "repo-lines-v1:sha256:ad3b2a7167b5eaf75091b2bfc7c8374e96a52afa5bce26ef0c653ad44d3ab299:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYWQzYjJhNzE2N2I1ZWFmNzUwOTFiMmJmYzdjODM3NGU5NmE1MmFmYTViY2UyNmVmMGM2NTNhZDQ0ZDNhYjI5OSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYWQzYjJhNzE2N2I1ZWFmNzUwOTFiMmJmYzdjODM3NGU5NmE1MmFmYTViY2UyNmVmMGM2NTNhZDQ0ZDNhYjI5OSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYTBkMmZmY2RkODFlZTA1YWE2Y2Q5OGQ5OWYxYmNlMTZlYmMwYmZkNjQ2YjFmMDAzMjAyODJjZjk1OTVkYzkwNiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMThmNjUzNTEzMWM0NGQ0MWI5YzM3YzdiZGYxMjNkZDdlY2IyZWUyYjZiNmRjODg0MzU4ZGJlOTcwZDc0M2EyZiJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_3ff6964290af4fb28cfe68fb50423328",
+      "statement": "The MCP scanning and evaluation suite is not run in CI; it is listed as depending on the organization's reusable workflow.",
+      "evidence": [
+        {
+          "resource": "repo://docs/MCP.md#L29-L29",
+          "version": "repo-lines-v1:sha256:7a6f6f63d8e56577492b534c65ed6e7e9456b915f9edf9f968ba737595503842:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiN2E2ZjZmNjNkOGU1NjU3NzQ5MmI1MzRjNjVlZDZlN2U5NDU2YjkxNWY5ZWRmOWY5NjhiYTczNzU5NTUwMzg0MiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiN2E2ZjZmNjNkOGU1NjU3NzQ5MmI1MzRjNjVlZDZlN2U5NDU2YjkxNWY5ZWRmOWY5NjhiYTczNzU5NTUwMzg0MiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYmZjN2EyNDEzNDFkMzA1M2IxM2Q2MThlOGEwOGYxZjFmMGU4MTk4NTEzMjM5NTdiM2JlMWVmYTU2Y2EwZTdhMyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMzc0NDc2MWIwYzg2ZTNlMjcxOWY1ZGUxYjFmOThmYWM2NDYxYTcxODZmYWNhYTBiMWMzMzc5YTFiM2UyZDc2ZCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_f348ea4120ee4ba495ea3c7e04cffda0",
+      "statement": "The repository's callers are pinned to two different reusable releases: psd-ci and the Claude review skip job are at v1.27.0 (c911a6a), while the other callers are at v1.29.2 (a594985), so a pin bump must be applied to every caller in one PR.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/claude-review.yml#L22-L22",
+          "version": "repo-lines-v1:sha256:5f9ad51f489414a176120554b750f4c74cb8d5165b890b2bfa96731a726aaa39:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNWY5YWQ1MWY0ODk0MTRhMTc2MTIwNTU0Yjc1MGY0Yzc0Y2I4ZDUxNjViODkwYjJiZmE5NjczMWE3MjZhYWEzOSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNWY5YWQ1MWY0ODk0MTRhMTc2MTIwNTU0Yjc1MGY0Yzc0Y2I4ZDUxNjViODkwYjJiZmE5NjczMWE3MjZhYWEzOSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNTMzODE2OTE3YjM5NjIzOTlmNjZjYjRiNTUwMGE5MDA2NzEyYjg1ZjYwNzc4NDdiM2M0NWI0OTYxZTNiNThmNSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZWY0OTRiZTFlYjQ1ZTc5MjUxNmJlMTZlM2ZiYTg5OTc1ODk0YjJmNjNkNTYyNjY4MjljMDQ4ZWUyYjdhYTkxNyJ9"
+        },
+        {
+          "resource": "repo://.github/workflows/openwiki.yml#L13-L17",
+          "version": "repo-lines-v1:sha256:0f2e0f303e1ff2a148060dba2ed48fc0e1cb1f4110d4e49ea60061c4e0ef8824:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNDcyMmE1MjM1ZWY4ZDFmZGM0MzUyZjQwNDEwZjYyZjkyODNiMmE4MWUzOTgyZjFhZDc1M2FiYTE0MTU3MTJmOCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZGVmOGQ2OTU5MDg4NmQ0OTQ1NjYzOWJkMGI4ZDliYTQxNWExNmE5ZDI1OGNhMzgzODI2ZmY0NTc0YjllZWE4NiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYTRkN2M5OTYyZDk1N2Q3NjMyZGYyNTQyOGViODE2NWZmN2ZiMDk3NWFiMmJlYzYxNTAyZDBkNzI1MTkyMzQ3NCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYTFiMTY4MjJlYmMyMWUxYmE5ZWFhZDQyYjcwZmQyNmZmMDMyZjU0NDJmODE5ZDFiOGZiMjk1YWUzYjIzMTQwYSJ9"
+        },
+        {
+          "resource": "repo://.github/workflows/psd-ci.yml#L11-L11",
+          "version": "repo-lines-v1:sha256:9863f2c08cd00abd4b2ffe99125eb5875ca8bb49696d239a5b5dcc8153d80ef1:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOTg2M2YyYzA4Y2QwMGFiZDRiMmZmZTk5MTI1ZWI1ODc1Y2E4YmI0OTY5NmQyMzlhNWI1ZGNjODE1M2Q4MGVmMSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOTg2M2YyYzA4Y2QwMGFiZDRiMmZmZTk5MTI1ZWI1ODc1Y2E4YmI0OTY5NmQyMzlhNWI1ZGNjODE1M2Q4MGVmMSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMmJiNWZmNDg2NDMwMTY0ZjFjNzBhNTE4NWFhOWI1MTIxZjcxODExODE2ZDE4NmJiMjU2OWY1MWNhMDJiZjYzOSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_c2ee1c25e1264c4e8dfc7c7284ba21e4",
+      "statement": "The bun run test script is the CI test gate, running vitest run, and a repository with zero tests fails psd-ci.",
+      "evidence": [
+        {
+          "resource": "repo://AGENTS.md#L32-L32",
+          "version": "repo-lines-v1:sha256:0851e0d544e70d9bed44fbe97d8789089eec65839a2c8f703b7ff95e1a249324:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDg1MWUwZDU0NGU3MGQ5YmVkNDRmYmU5N2Q4Nzg5MDg5ZWVjNjU4MzlhMmM4ZjcwM2I3ZmY5NWUxYTI0OTMyNCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDg1MWUwZDU0NGU3MGQ5YmVkNDRmYmU5N2Q4Nzg5MDg5ZWVjNjU4MzlhMmM4ZjcwM2I3ZmY5NWUxYTI0OTMyNCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOGVhNmM2YWVkNDM1Yzc1NGU5N2NlMzEwMWU4Njk3NjY3ZGI0MDkyMDU1MWY1OGJkYzE3MGFlMDE1YThkZDBhZiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYWQ5Y2RkNGY3OTI3MjY1MjA1MjRiZDA3Y2UzMmUzNmYwZTQ3MTkzZDYxOTE4Nzg0NzgxY2FjOWIzNzliZTBlZiJ9"
+        },
+        {
+          "resource": "repo://package.json#L11-L11",
+          "version": "repo-lines-v1:sha256:241fc249efa71b0e7a97f7f4eb8b89494a59cb3f87d71be6aad63aa3ba5e3d3c:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMjQxZmMyNDllZmE3MWIwZTdhOTdmN2Y0ZWI4Yjg5NDk0YTU5Y2IzZjg3ZDcxYmU2YWFkNjNhYTNiYTVlM2QzYyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMjQxZmMyNDllZmE3MWIwZTdhOTdmN2Y0ZWI4Yjg5NDk0YTU5Y2IzZjg3ZDcxYmU2YWFkNjNhYTNiYTVlM2QzYyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMjJkMDIyOGJiNTE3Njg3N2UyYzU2NDdkNTlkMTQxZjhhODVjYzk1YzFiN2RmNDBiMmRkOWIwYzkzZjFjOGRmYiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMzNiYjU5MzU3NjZmNWUxN2IzNmQ0NmJlYWJlMjJhY2NjODQyMWI4OGRjNDIxNzA3MDExYTYxMzc0NWVkMzUxMyJ9"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.9.0",
+    "at": "2026-12-28T08:16:14.982Z"
+  }
+}

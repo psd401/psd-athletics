@@ -1,0 +1,256 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:e4e0deeb3c7348a5eeb3e3a8a6e14cec8b2782eff8b1c974e0d840ef7c569149",
+  "claims": [
+    {
+      "id": "claim_afbb80b571b642dab579a9b47fe613ff",
+      "statement": "isDistrictAccount accepts an identity only when the email is verified (exactly true), is a string with a single @ and non-empty local part, its domain is exactly psd401.net after trimming and lower-casing, and any Google hd claim present equals psd401.net; look-alike and subdomain addresses are rejected.",
+      "evidence": [
+        {
+          "resource": "repo://lib/auth/domain.test.ts",
+          "version": "repo-file-v1:sha256:051929c7dd9ebca9e27ff749cc47528b112bd36a1c330388468bdcfd94ab2578"
+        },
+        {
+          "resource": "repo://lib/auth/domain.ts",
+          "version": "repo-file-v1:sha256:c1ddf49a17f1544f1a431085cfcbe262a83e49eb8f661e9f22ea38a59fe3ff42"
+        }
+      ]
+    },
+    {
+      "id": "claim_8573ab6eb34848d899739c256ecf37d1",
+      "statement": "The district-domain rule is enforced at three points: Google's hd parameter is set to psd401.net, Better Auth's user.validateUserInfo rejects non-district Google identities with district_account_required, and the session create hook refuses a session when the stored person row is not a district account.",
+      "evidence": [
+        {
+          "resource": "repo://lib/auth/server.ts",
+          "version": "repo-file-v1:sha256:a8b3dc9a2bd3f771c5d1776aa7048bb4210baee790af14f1733d2995bcced18d"
+        }
+      ]
+    },
+    {
+      "id": "claim_999b1fcf2a914f7aa52a44cf8d95ed22",
+      "statement": "Session creation is refused for a person row whose email is not a verified psd401.net address; the session-create hook throws a FORBIDDEN error with message district_account_required, as the server tests verify for an outside and an unverified person.",
+      "evidence": [
+        {
+          "resource": "repo://lib/auth/server.test.ts",
+          "version": "repo-file-v1:sha256:6aa643b5bc6a2be6a7773c235452b850b5305f46a2923816f02d80e8f700e640"
+        },
+        {
+          "resource": "repo://lib/auth/server.ts",
+          "version": "repo-file-v1:sha256:a8b3dc9a2bd3f771c5d1776aa7048bb4210baee790af14f1733d2995bcced18d"
+        }
+      ]
+    },
+    {
+      "id": "claim_c9956e18618b4d90ad7b0550ad664210",
+      "statement": "Google is the only production sign-in method. The Google social provider is configured only when both GOOGLE_CLIENT_ID and GOOGLE_CLIENT_SECRET are set; otherwise no social provider is registered and the sign-in page disables its Google button and shows a not-set-up notice. Google OAuth client credentials come from the environment and are not stored in the repository.",
+      "evidence": [
+        {
+          "resource": "repo://app/sign-in/page.tsx",
+          "version": "repo-file-v1:sha256:ed6bab0a864624ae5000d70df504f251f8eaedc630cdafdc915f275810a7543a"
+        },
+        {
+          "resource": "repo://e2e/smoke.spec.ts",
+          "version": "repo-file-v1:sha256:4abc0a32eea27b20e3d610c86c6986b720c1a7722f4e5ae254274e16f5794a86"
+        },
+        {
+          "resource": "repo://lib/auth/server.ts",
+          "version": "repo-file-v1:sha256:a8b3dc9a2bd3f771c5d1776aa7048bb4210baee790af14f1733d2995bcced18d"
+        }
+      ]
+    },
+    {
+      "id": "claim_ffd9b60329a24138b11bf2efd43f9257",
+      "statement": "Google sign-in requests the district Workspace with hd set to psd401.net and prompt select_account, and Google errors and refused identities are sent back to /sign-in, where the page maps district_account_required to a message telling the person to use the district Google account.",
+      "evidence": [
+        {
+          "resource": "repo://app/sign-in/page.tsx",
+          "version": "repo-file-v1:sha256:ed6bab0a864624ae5000d70df504f251f8eaedc630cdafdc915f275810a7543a"
+        },
+        {
+          "resource": "repo://lib/auth/server.ts",
+          "version": "repo-file-v1:sha256:a8b3dc9a2bd3f771c5d1776aa7048bb4210baee790af14f1733d2995bcced18d"
+        }
+      ]
+    },
+    {
+      "id": "claim_fcf747c2ed25434fbf8f7dd0be899978",
+      "statement": "Email and password sign-up is disabled. Staff administration creates person rows with emailVerified false for people added by district address, and account linking with requireLocalEmailVerified false attaches their first Google sign-in to that row, with the domain still checked by validateUserInfo.",
+      "evidence": [
+        {
+          "resource": "repo://lib/auth/server.test.ts",
+          "version": "repo-file-v1:sha256:6aa643b5bc6a2be6a7773c235452b850b5305f46a2923816f02d80e8f700e640"
+        },
+        {
+          "resource": "repo://lib/auth/server.ts",
+          "version": "repo-file-v1:sha256:a8b3dc9a2bd3f771c5d1776aa7048bb4210baee790af14f1733d2995bcced18d"
+        },
+        {
+          "resource": "repo://lib/studio/people.ts",
+          "version": "repo-file-v1:sha256:d00558978214bd3fffef97a45211e2e87781142eb79cabb069afb7f367227f32"
+        }
+      ]
+    },
+    {
+      "id": "claim_7195dd8632404554a43d04b752a51f03",
+      "statement": "Development sign-in is enabled only when ATHLETICS_DEV_SIGN_IN is exactly 1, neither DATABASE_URL nor DATABASE_HOST is set, and the BETTER_AUTH_URL host is localhost or 127.0.0.1; the gate's tests show that a database URL, a database host, a public host or the value true each keep it off.",
+      "evidence": [
+        {
+          "resource": "repo://lib/auth/dev.test.ts",
+          "version": "repo-file-v1:sha256:4fe68bd28b5b21fd7944a447dbe2203f9a57671d124c062a6252bbc70fd56b25"
+        },
+        {
+          "resource": "repo://lib/auth/dev.ts",
+          "version": "repo-file-v1:sha256:75efe0bfa3cf87e216bd46f8ebe1b5a812515b3e2a272af6003a9e1e154fc7f9"
+        }
+      ]
+    },
+    {
+      "id": "claim_24154fd83aca4ddfbe813a78e26de80a",
+      "statement": "Dev sign-in never grants production access: email and password authentication is enabled on the auth instance only when the dev gate is on, the made-up people are seeded only into the in-memory database, and their sessions still pass the same district-account session check.",
+      "evidence": [
+        {
+          "resource": "repo://lib/auth/dev.ts",
+          "version": "repo-file-v1:sha256:75efe0bfa3cf87e216bd46f8ebe1b5a812515b3e2a272af6003a9e1e154fc7f9"
+        },
+        {
+          "resource": "repo://lib/auth/server.test.ts",
+          "version": "repo-file-v1:sha256:6aa643b5bc6a2be6a7773c235452b850b5305f46a2923816f02d80e8f700e640"
+        },
+        {
+          "resource": "repo://lib/auth/server.ts",
+          "version": "repo-file-v1:sha256:a8b3dc9a2bd3f771c5d1776aa7048bb4210baee790af14f1733d2995bcced18d"
+        }
+      ]
+    },
+    {
+      "id": "claim_43701cd4344b45fda89e6d9316a51e6a",
+      "statement": "The development sign-in server action rechecks the gate, accepts only an email belonging to a listed made-up person, and signs in with the fixed local test password, which works only on the in-memory database and is not a secret.",
+      "evidence": [
+        {
+          "resource": "repo://app/sign-in/page.tsx",
+          "version": "repo-file-v1:sha256:ed6bab0a864624ae5000d70df504f251f8eaedc630cdafdc915f275810a7543a"
+        },
+        {
+          "resource": "repo://lib/auth/dev.ts",
+          "version": "repo-file-v1:sha256:75efe0bfa3cf87e216bd46f8ebe1b5a812515b3e2a272af6003a9e1e154fc7f9"
+        }
+      ]
+    },
+    {
+      "id": "claim_cfbd58c86ba643acbac233cb5fda5ff8",
+      "statement": "The Playwright configuration sets ATHLETICS_DEV_SIGN_IN to 1 so end-to-end runs use the development sign-in path against the local server.",
+      "evidence": [
+        {
+          "resource": "repo://playwright.config.ts",
+          "version": "repo-file-v1:sha256:3c48bebd65a3f558ff7498b49b6478e91b00a5ce50cc5458994a570a3d2beba3"
+        }
+      ]
+    },
+    {
+      "id": "claim_9877915834fe4fa7b77932e3ebc28f00",
+      "statement": "requireStudio checks the Better Auth session from the request headers and redirects to /sign-in with a next parameter when there is none; the Studio layout calls it for every Studio page, and the photo upload and post submit route handlers redirect signed-out requests with a 303.",
+      "evidence": [
+        {
+          "resource": "repo://app/studio/layout.tsx",
+          "version": "repo-file-v1:sha256:91bc9b536ba7e3e9b3f84b4c7aeb4393179ea74c9ad1d821bf597b19158bc7df"
+        },
+        {
+          "resource": "repo://app/studio/photos/%5Bid%5D/upload/route.ts",
+          "version": "repo-file-v1:sha256:64a1c34b38d3a1c565ee505eec3b0d57f1bab5477703e9647a411a8949887339"
+        },
+        {
+          "resource": "repo://app/studio/post/submit/route.ts",
+          "version": "repo-file-v1:sha256:f9bfc23ff70ee690601abae3c391f9a0942a425ed58355e2a5b7b8a48519a9a2"
+        },
+        {
+          "resource": "repo://lib/studio/context.ts",
+          "version": "repo-file-v1:sha256:533a80dabc05e008c0cf19a324520afc77664c6caa080ca85309b8badda34f35"
+        }
+      ]
+    },
+    {
+      "id": "claim_30ee74e3a70b473780c89defd5d7cc99",
+      "statement": "Post-sign-in redirects are limited to /studio or paths beneath it by safeNext, which falls back to /studio, so the sign-in page cannot act as an open redirect.",
+      "evidence": [
+        {
+          "resource": "repo://lib/auth/redirect.ts",
+          "version": "repo-file-v1:sha256:082f6dbae427e3957885b0fd78e63d850d55afeafd8868d25bb55254a71f35a4"
+        }
+      ]
+    },
+    {
+      "id": "claim_a2cba14ec9ef4bf7806120cbcccfa0b8",
+      "statement": "currentPerson reads the request headers before creating the auth instance and returns the session user or null, so the route is marked dynamic before runtime secrets are needed.",
+      "evidence": [
+        {
+          "resource": "repo://lib/auth/server.ts",
+          "version": "repo-file-v1:sha256:a8b3dc9a2bd3f771c5d1776aa7048bb4210baee790af14f1733d2995bcced18d"
+        }
+      ]
+    },
+    {
+      "id": "claim_ffa947e5dc9c43f9ac7ced4aa93f1edd",
+      "statement": "Studio sign-out is a server action that calls Better Auth signOut with the request headers and then redirects to /sign-in.",
+      "evidence": [
+        {
+          "resource": "repo://app/studio/layout.tsx",
+          "version": "repo-file-v1:sha256:91bc9b536ba7e3e9b3f84b4c7aeb4393179ea74c9ad1d821bf597b19158bc7df"
+        }
+      ]
+    },
+    {
+      "id": "claim_ba9e17c76a12449888549354a63a4717",
+      "statement": "The MCP plugin is configured with the /sign-in login page, the /connect consent page, and a resource equal to the base URL plus /mcp; dynamic client registration is allowed, and registration grants no access because the person must still sign in and consent.",
+      "evidence": [
+        {
+          "resource": "repo://docs/MCP.md",
+          "version": "repo-file-v1:sha256:db1c314b0966673012eaa183be14bf1a9be66182023aeefe83462a99846a1342"
+        },
+        {
+          "resource": "repo://lib/auth/server.ts",
+          "version": "repo-file-v1:sha256:a8b3dc9a2bd3f771c5d1776aa7048bb4210baee790af14f1733d2995bcced18d"
+        }
+      ]
+    },
+    {
+      "id": "claim_f8c88034d1b449b59127c01ece95159c",
+      "statement": "The /mcp endpoint verifies bearer tokens with requireMcpAuth against the MCP resource and answers unauthenticated requests with a 401 challenge that points clients to the protected-resource metadata; GET and DELETE return 405.",
+      "evidence": [
+        {
+          "resource": "repo://app/mcp/route.ts",
+          "version": "repo-file-v1:sha256:b7174b4863fedc785d9e1567692610cd452d19dc03b08f51ec581bf90466e93b"
+        },
+        {
+          "resource": "repo://e2e/mcp.spec.ts",
+          "version": "repo-file-v1:sha256:7e093ae531b2b92b385cd9769646f298ab7c27306d2034e5609b4ddb8497fdac"
+        }
+      ]
+    },
+    {
+      "id": "claim_72698c6859c14077b988cfea3724fc9f",
+      "statement": "A signed OAuth authorization query is accepted only when verifyOAuthQueryParams confirms its signature with the auth secret; the authorize path rebuilt for the assistant drops the signature fields and a satisfied prompt=login, and the authorization endpoint re-checks client, redirect URI and PKCE.",
+      "evidence": [
+        {
+          "resource": "repo://app/connect/page.tsx",
+          "version": "repo-file-v1:sha256:02ef5183dfeb7a96cce8280b361a1ac0058201f20fdf0f36672fd9c7da402725"
+        },
+        {
+          "resource": "repo://lib/auth/oauth-flow.test.ts",
+          "version": "repo-file-v1:sha256:c85f1d91fbaebb617000c9b6420a20e0a403fd39e23a9a9fb7ee64c4844003d3"
+        },
+        {
+          "resource": "repo://lib/auth/oauth-flow.ts",
+          "version": "repo-file-v1:sha256:1d17fb4a45cf429e5d04a11e1f9a5d7a48c0cd2373a98160948919d9c4e7ded3"
+        },
+        {
+          "resource": "repo://lib/auth/server.ts",
+          "version": "repo-file-v1:sha256:a8b3dc9a2bd3f771c5d1776aa7048bb4210baee790af14f1733d2995bcced18d"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.9.0",
+    "at": "2026-12-28T08:16:14.982Z"
+  }
+}
